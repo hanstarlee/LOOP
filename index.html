@@ -1550,7 +1550,7 @@ const topEl=$('.top'),hds=$$('[data-hd]');
 function hdr(){let m='light';for(const el of hds){const r=el.getBoundingClientRect();if(r.top<=40&&r.bottom>40)m=el.dataset.hd;}topEl.classList.toggle('ink',m==='ink');}
 /* resize */
 function measure(){W=innerWidth;H=innerHeight;docH=Math.max(1,document.documentElement.scrollHeight-H);mobFit();webFit();}
-addEventListener('resize',measure);measure();addEventListener('scroll',()=>checkVis(),{passive:true});
+addEventListener('resize',measure);measure();addEventListener('scroll',()=>{checkVis();hdr();},{passive:true});
 addEventListener('load',measure);
 
 /* main loop */

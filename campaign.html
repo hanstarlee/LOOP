@@ -1344,7 +1344,7 @@ function checkVis(){
 }
 function hdr(){let m='light';for(const el of $$('[data-hd]')){const b=el.getBoundingClientRect();if(b.top<=40&&b.bottom>40&&b.left<=W*.2&&b.right>W*.2)m=el.dataset.hd;}topEl.classList.toggle('ink',m==='ink');}
 function measure(){W=innerWidth;H=innerHeight;hsize();checkVis();}
-addEventListener('resize',measure);addEventListener('load',measure);addEventListener('scroll',checkVis,{passive:true});measure();
+addEventListener('resize',measure);addEventListener('load',measure);addEventListener('scroll',()=>{checkVis();hdr();},{passive:true});measure();
 
 let last=performance.now(),tick=0;
 function frame(t){
