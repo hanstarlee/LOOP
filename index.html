@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LOOP</title>
-<script>window.EMB=/[?&]embed\b/.test(location.search)||location.hash==='#embed'||(function(){try{return !!(window.frameElement&&window.frameElement.id==='mobFrame')}catch(e){return false}})();document.documentElement.classList.add('js');if(EMB)document.documentElement.classList.add('embed');if(matchMedia('(hover:hover) and (pointer:fine)').matches)document.documentElement.classList.add('fine')</script>
+<script>document.documentElement.classList.add('js');if(matchMedia('(hover:hover) and (pointer:fine)').matches)document.documentElement.classList.add('fine')</script>
 <style>
 /*
 Copyright (c) 2021 Kil Hyung-jin, with Reserved Font Name Pretendard.
@@ -941,7 +941,7 @@ VOICE: a fashion-campaign showing — quiet, graphic, lots of air, loud photogra
 IDEA: looking through the LOOP ring: outside it is noise, inside it one moment comes into focus
 PICTURE: the key visual seen sharp only inside a cursor-driven ring lens; the ring returns as mask, button and progress
 COLOUR and TYPE: paper #F2F2F2 and ink #0B0B0B, campaign Deep Red / Deep Blue / Deep Olive as full fields; Helvetica display, Pretendard 16px/150% body
-LAYOUT: full-bleed bands alternating paper and black, sticky reveals, one phone per social section
+LAYOUT: logo-motion opening, full-bleed bands alternating paper and black, sticky reveals, live site inside an iMac and a phone
 */
 :root{--paper:#F2F2F2;--ink:#0B0B0B;--red:#BC0D0D;--blue:#012C73;--olive:#BFCD06;--mute:#7a7a7a;--line:rgba(11,11,11,.16);
 --disp:"Helvetica Neue",Helvetica,Arial,"Pretendard Variable",sans-serif;
@@ -991,45 +991,15 @@ a{color:inherit;text-decoration:none}
 .cur{display:none}
 .fine .cur{display:block;position:fixed;left:0;top:0;width:14px;height:14px;margin:-7px 0 0 -7px;border:1.5px solid #fff;border-radius:50%;mix-blend-mode:difference;pointer-events:none;z-index:95;transition:width .3s,height .3s,margin .3s,opacity .3s}
 .fine .cur.big{width:46px;height:46px;margin:-23px 0 0 -23px}
-.in-hero .cur{opacity:0}
 
-/* intro */
-#intro{position:fixed;inset:0;z-index:100;background:#000;display:grid;place-items:center;--h:0px;
--webkit-mask-image:radial-gradient(circle at 50% 50%,transparent var(--h),#000 calc(var(--h) + 1px));mask-image:radial-gradient(circle at 50% 50%,transparent var(--h),#000 calc(var(--h) + 1px))}
-html:not(.js) #intro,.embed #intro,.embed #mobile{display:none}
-#intro video{width:min(100vw,1280px);height:auto}
-#skip{position:absolute;right:var(--pad);bottom:24px;color:#fff;opacity:.6;min-height:44px;padding:0 4px}
-#skip:hover{opacity:1}
-
-/* hero */
-.hero{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:#000;color:#fff;touch-action:pan-y;--x:50%;--y:48%;--r:0px}
-.fine .hero{cursor:none}
-.h-noise,.h-clear{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%}
-.h-noise{transform:scale(1.08)}
-.h-clear{clip-path:circle(var(--r) at var(--x) var(--y));will-change:clip-path}
-.h-words,.o-words{position:absolute;inset:0;overflow:hidden;pointer-events:none;transition:opacity .9s}
-.nw{position:absolute;white-space:nowrap;font-family:var(--disp);color:#fff;letter-spacing:-.02em;animation:jit 2s steps(3) infinite}
-.nw.chip{font-family:var(--kr);font-weight:500;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22)}
-@keyframes jit{0%{transform:translate(0,0)}33%{transform:translate(2px,-3px)}66%{transform:translate(-3px,1px)}100%{transform:translate(1px,2px)}}
-.grain{position:absolute;inset:-50%;background:url(assets/grain.png);opacity:.17;mix-blend-mode:overlay;animation:grain .7s steps(5) infinite;pointer-events:none}
-@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-4%,3%)}40%{transform:translate(3%,-5%)}60%{transform:translate(-2%,4%)}80%{transform:translate(5%,1%)}100%{transform:translate(0,-3%)}}
-.lens{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none;transition:opacity .6s}
-.lens svg{width:100%;height:100%;overflow:visible;animation:spin 26s linear infinite}
-.lens circle{fill:none;stroke:#fff;stroke-width:.7}
-.lens text{fill:#fff;font-family:var(--disp);font-weight:700;font-size:8.2px;letter-spacing:.04em}
-@keyframes spin{to{transform:rotate(360deg)}}
-.focused .lens{opacity:0}
-.focused .h-words{opacity:0}
+/* hero: logo motion */
+.hv{position:relative;height:100vh;height:100svh;min-height:480px;background:#000;color:#fff;overflow:hidden;display:grid;place-items:center}
+.hv video{width:100%;height:100%;object-fit:contain}
+.hv-cue{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);display:grid;justify-items:center;gap:10px;opacity:0;transition:opacity .9s}
+.hv.done .hv-cue{opacity:.85}
+.hv-cue i{width:1px;height:44px;background:currentColor;transform-origin:top;animation:cue 1.8s cubic-bezier(.6,0,.2,1) infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}45%{transform:scaleY(1);transform-origin:top}55%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.h-foot{position:absolute;left:var(--pad);right:var(--pad);bottom:26px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;pointer-events:none}
-.h-hint{font-size:16px;line-height:1.5;max-width:480px;opacity:.85}
-@keyframes blink{50%{opacity:.2}}
-
-/* meta */
-.meta{padding-block:clamp(36px,4vw,56px);border-bottom:1px solid var(--line)}
-.meta-g{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px}
-.meta-g div{display:grid;gap:8px;align-content:start}
-.meta-g b{font-weight:500;font-size:16px;line-height:1.45}
 
 /* overview */
 .ov-h{font-family:var(--kr);font-weight:600;font-size:clamp(36px,5.4vw,84px);line-height:1.16;letter-spacing:-.035em;word-break:keep-all;max-width:15em}
@@ -1206,30 +1176,24 @@ input[type=range]{width:100%;accent-color:var(--ink);min-height:44px}
 .mob-stage{--s:1;width:calc(440.76px * var(--s));height:calc(956.6px * var(--s));justify-self:center}
 .mob-phone{position:relative;width:440.76px;height:956.6px;transform:scale(var(--s));transform-origin:0 0}
 .mob-phone iframe{position:absolute;left:25.38px;top:95.82px;width:390px;height:820.4px;border:0;border-radius:0 0 52px 52px;background:#000;display:block}
-html.embed{scrollbar-width:none}
-html.embed::-webkit-scrollbar{display:none}
 .mob-frame{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .mob-home{position:absolute;left:50%;bottom:44px;width:128px;height:5px;margin-left:-64px;border-radius:3px;background:#fff;mix-blend-mode:difference;pointer-events:none}
 .in-frame .cur{opacity:0}
-/* outro */
-.outro{position:relative;overflow:hidden;padding:clamp(110px,14vw,200px) var(--pad) 28px;--hp:0}
-.o-words{opacity:calc(1 - var(--hp));filter:blur(calc(var(--hp) * 8px))}
-.quiet .o-words{opacity:0}
-.o-center{position:relative;display:grid;justify-items:center;text-align:center;gap:26px}
-.hold{position:relative;width:132px;height:132px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 18px var(--ink);display:grid;place-items:center;font-family:var(--disp);font-size:16px;color:#fff;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-.hold svg{position:absolute;inset:0;transform:rotate(-90deg)}
-.hold circle{fill:none;stroke-width:14}
-.hb{stroke:rgba(255,255,255,.16)}
-.hp{stroke:#fff}
-.hold:active{transform:scale(.97)}
-.o-h{font-size:clamp(52px,9vw,160px);filter:blur(calc((1 - var(--hp)) * 10px));opacity:calc(.18 + var(--hp) * .82)}
-.quiet .o-h{filter:none;opacity:1}
-.o-sub{font-size:16px;font-weight:500;opacity:calc(var(--hp));transition:opacity .4s}
-.quiet .o-sub{opacity:1}
-.o-wm{position:relative;margin-top:clamp(80px,12vw,180px);color:var(--paper)}
-.o-wm svg{width:100%;height:auto}
-.o-foot{position:relative;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:40px;padding-top:20px;border-top:1px solid rgba(255,255,255,.18)}
-.o-foot a{min-height:44px;display:flex;align-items:center}
+/* website in an iMac */
+.web{position:relative;--sp:60%;--w:1000px;background:linear-gradient(to bottom,var(--paper) 0,var(--paper) var(--sp),var(--red) var(--sp),var(--red) 100%);padding:clamp(24px,4vw,64px) var(--pad) 0;display:flex;justify-content:center}
+.imac{width:var(--w);filter:drop-shadow(0 34px 40px rgba(0,0,0,.28))}
+.im-body{background:#1b1b1d;border-radius:calc(var(--w) * .02) calc(var(--w) * .02) 0 0;padding:calc(var(--w) * .022) calc(var(--w) * .022) calc(var(--w) * .022)}
+.im-screen{position:relative;aspect-ratio:16/9;background:#000;overflow:hidden}
+.im-screen iframe{position:absolute;left:0;top:0;width:1440px;height:810px;border:0;display:block;background:#000;transform-origin:0 0;transform:scale(var(--k,.6))}
+.im-chin{height:calc(var(--w) * .085);background:linear-gradient(#eceeee,#d7dada);border-radius:0 0 calc(var(--w) * .02) calc(var(--w) * .02)}
+.im-neck{width:calc(var(--w) * .27);height:calc(var(--w) * .12);margin:0 auto;background:linear-gradient(90deg,#b9bcbc,#eef0f0 22%,#dcdfdf 50%,#eef0f0 78%,#b5b8b8);clip-path:polygon(9% 0,91% 0,100% 100%,0 100%)}
+.im-foot{width:calc(var(--w) * .27);height:calc(var(--w) * .014);margin:0 auto;background:#cfd2d2;border-radius:0 0 4px 4px}
+
+/* footer */
+.foot{background:var(--ink);color:var(--paper);padding:28px var(--pad)}
+.foot .sub{color:#8f8f8f}
+.foot-g{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.foot a{min-height:44px;display:flex;align-items:center}
 
 @media (max-width:960px){
  .top-nav{display:none}
@@ -1264,32 +1228,19 @@ html.embed::-webkit-scrollbar{display:none}
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="wm" viewBox="0 0 678 180"><path d="M 6.915,171.22 L 6.915,8.78 L 25.585,8.78 L 25.585,153.55 L 115.451,153.55 L 115.451,171.22 L 6.915,171.22 Z"/><path d="M 218.483,173.18 C 206.036,173.18 194.668,171.06 184.379,166.8 C 174.09,162.55 165.211,156.58 157.743,148.89 C 150.441,141.2 144.798,132.37 140.815,122.39 C 136.832,112.25 134.841,101.45 134.841,90 C 134.841,78.38 136.832,67.59 140.815,57.61 C 144.798,47.63 150.441,38.8 157.743,31.11 C 165.211,23.42 174.09,17.45 184.379,13.2 C 194.668,8.94 206.036,6.82 218.483,6.82 C 230.93,6.82 242.298,8.94 252.587,13.2 C 262.877,17.45 271.673,23.42 278.975,31.11 C 286.443,38.8 292.168,47.63 296.151,57.61 C 300.134,67.59 302.126,78.38 302.126,90 C 302.126,101.45 300.134,112.25 296.151,122.39 C 292.168,132.37 286.443,141.2 278.975,148.89 C 271.673,156.58 262.877,162.55 252.587,166.8 C 242.298,171.06 230.93,173.18 218.483,173.18 Z M 218.483,155.27 C 231.926,155.27 243.46,152.41 253.085,146.68 C 262.877,140.79 270.345,132.94 275.49,123.13 C 280.8,113.15 283.455,102.1 283.455,90 C 283.455,77.73 280.8,66.69 275.49,56.87 C 270.345,47.06 262.877,39.29 253.085,33.56 C 243.46,27.67 231.926,24.73 218.483,24.73 C 205.207,24.73 193.673,27.67 183.881,33.56 C 174.09,39.29 166.539,47.06 161.228,56.87 C 156.083,66.69 153.511,77.73 153.511,90 C 153.511,102.1 156.083,113.15 161.228,123.13 C 166.539,132.94 174.09,140.79 183.881,146.68 C 193.673,152.41 205.207,155.27 218.483,155.27 Z"/><path d="M 415.558,173.18 C 403.111,173.18 391.743,171.06 381.454,166.8 C 371.165,162.55 362.286,156.58 354.818,148.89 C 347.516,141.2 341.873,132.37 337.89,122.39 C 333.907,112.25 331.916,101.45 331.916,90 C 331.916,78.38 333.907,67.59 337.89,57.61 C 341.873,47.63 347.516,38.8 354.818,31.11 C 362.286,23.42 371.165,17.45 381.454,13.2 C 391.743,8.94 403.111,6.82 415.558,6.82 C 428.005,6.82 439.373,8.94 449.663,13.2 C 459.952,17.45 468.748,23.42 476.05,31.11 C 483.518,38.8 489.243,47.63 493.23,57.61 C 497.21,67.59 499.2,78.38 499.2,90 C 499.2,101.45 497.21,112.25 493.23,122.39 C 489.243,132.37 483.518,141.2 476.05,148.89 C 468.748,156.58 459.952,162.55 449.663,166.8 C 439.373,171.06 428.005,173.18 415.558,173.18 Z M 415.558,155.27 C 429.001,155.27 440.535,152.41 450.16,146.68 C 459.952,140.79 467.42,132.94 472.565,123.13 C 477.875,113.15 480.531,102.1 480.531,90 C 480.531,77.73 477.875,66.69 472.565,56.87 C 467.42,47.06 459.952,39.29 450.16,33.56 C 440.535,27.67 429.001,24.73 415.558,24.73 C 402.282,24.73 390.748,27.67 380.956,33.56 C 371.165,39.29 363.614,47.06 358.303,56.87 C 353.158,66.69 350.586,77.73 350.586,90 C 350.586,102.1 353.158,113.15 358.303,123.13 C 363.614,132.94 371.165,140.79 380.956,146.68 C 390.748,152.41 402.282,155.27 415.558,155.27 Z"/><path d="M 532.45,171.22 L 532.45,8.78 L 614.33,8.78 C 631.92,8.78 645.78,13.52 655.9,23.01 C 666.02,32.34 671.08,45.01 671.08,61.04 C 671.08,77.08 666.02,89.84 655.9,99.32 C 645.78,108.65 631.92,113.31 614.33,113.31 L 551.12,113.31 L 551.12,171.22 L 532.45,171.22 Z M 551.12,96.13 L 613.08,96.13 C 626.03,96.13 635.82,93.03 642.46,86.81 C 649.1,80.59 652.41,72 652.41,61.04 C 652.41,50.25 649.1,41.74 642.46,35.53 C 635.82,29.31 626.03,26.2 613.08,26.2 L 551.12,26.2 L 551.12,96.13 Z"/></symbol></svg>
 
-<div id="intro" aria-hidden="true">
- <video id="introV" src="assets/loop_motion.mp4" muted playsinline preload="auto"></video>
- <button id="skip" class="lab" tabindex="-1">Skip</button>
-</div>
-
 <header class="top">
  <a href="#hero" class="top-logo" aria-label="LOOP 처음으로"><svg viewBox="0 0 678 180" class="wm"><use href="#wm"/></svg></a>
  <div class="top-r">
-  <nav class="top-nav" aria-label="섹션"><a href="#concept">Concept</a><a href="#identity">Identity</a><a href="#campaign">Campaign</a><a href="#social">Social</a></nav>
-  <button id="snd" class="snd" aria-pressed="false"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="snd-t">Sound off</span></button>
+  <nav class="top-nav" aria-label="섹션"><a href="#concept">Concept</a><a href="#identity">Identity</a><a href="#campaign">Campaign</a><a href="#social">Social</a><a href="#web">Website</a></nav>
  </div>
 </header>
 <div class="cur" id="cur" aria-hidden="true"></div>
-<div class="toast" id="toast" role="status"></div>
 
 <main>
-<section class="hero" id="hero" data-hd="light" aria-label="Focus on your moment">
- <img class="h-noise" src="assets/hero_noise.jpg" alt="">
- <div class="h-words" id="hWords" aria-hidden="true"></div>
- <div class="grain" aria-hidden="true"></div>
- <img class="h-clear" src="assets/hero.jpg" width="1920" height="1080" alt="서로 다른 색의 LOOP 이어플러그를 낀 채 함께 웃는 세 사람">
- <div class="lens" id="lens" aria-hidden="true"><svg viewBox="-110 -110 220 220"><defs><path id="lp" d="M-100,0a100,100 0 1,1 200,0a100,100 0 1,1 -200,0"/></defs><circle r="88"/><text><textPath href="#lp" textLength="620" lengthAdjust="spacing">FOCUS ON YOUR MOMENT — FOCUS ON YOUR MOMENT — FOCUS ON YOUR MOMENT — </textPath></text></svg></div>
+<section class="hv" id="hero" data-hd="light" aria-label="LOOP">
+ <video id="heroV" src="assets/loop_motion.mp4" muted playsinline preload="auto" aria-label="LOOP 로고 모션"></video>
  <h1 class="sr">LOOP — Focus on your moment</h1>
- <div class="h-foot">
-  <p class="h-hint" id="hint">링을 움직여 소음 속 선명한 순간을 찾아보세요. 클릭하면 LOOP IN.</p>
- </div>
+ <a class="hv-cue lab" href="#overview"><span>Scroll</span><i></i></a>
 </section>
 
 <section class="band" id="overview" data-hd="ink">
@@ -1450,17 +1401,26 @@ html.embed::-webkit-scrollbar{display:none}
  </div>
 </section>
 
+<section class="web" id="web" data-hd="ink" aria-label="캠페인 웹사이트">
+ <div class="imac" id="imac">
+  <div class="im-body"><div class="im-screen"><iframe id="webFrame" title="LOOP 캠페인 웹사이트"></iframe></div></div>
+  <div class="im-chin"></div>
+  <div class="im-neck"></div>
+  <div class="im-foot"></div>
+ </div>
+</section>
+
 <section class="band mob" id="mobile" data-hd="light">
  <div class="wrap mob-g">
   <div class="mob-txt" data-r>
    <span class="lab">Mobile</span>
    <h2 class="h2">손안에서도,<br>나만의 순간에</h2>
-   <p>링 렌즈와 슬로건 인터랙션을 세로 화면에 맞춰 재구성한 모바일 전용 화면.</p>
+   <p>캠페인 웹사이트를 세로 화면에 맞춰 재구성한 모바일 화면.</p>
    <span class="sub">화면 안을 스크롤해 보세요</span>
   </div>
   <div class="mob-stage" id="mobStage">
    <div class="mob-phone" id="mobPhone">
-    <iframe id="mobFrame" title="LOOP 모바일 화면" loading="lazy"></iframe>
+    <iframe id="mobFrame" title="LOOP 캠페인 웹사이트 모바일 화면"></iframe>
     <img class="mob-frame" src="assets/phone_frame.webp" width="851" height="1847" alt="">
     <i class="mob-home" aria-hidden="true"></i>
    </div>
@@ -1468,17 +1428,9 @@ html.embed::-webkit-scrollbar{display:none}
  </div>
 </section>
 
-<section class="outro dark" id="outro" data-hd="light" aria-label="Closing">
- <div class="o-words" id="oWords" aria-hidden="true"></div>
- <div class="o-center">
-  <span class="sub">길게 눌러 소음을 덜어내세요</span>
-  <button class="hold" id="hold" type="button" aria-label="길게 눌러 집중하기"><svg viewBox="0 0 132 132" aria-hidden="true"><circle class="hb" cx="66" cy="66" r="52"/><circle class="hp" id="holdP" cx="66" cy="66" r="52" stroke-dasharray="326.73" stroke-dashoffset="326.73"/></svg><span id="holdT">Hold</span></button>
-  <h2 class="o-h disp">Focus on<br>your moment.</h2>
-  <p class="o-sub">소음은 줄고, 나만의 순간이 남는다.</p>
- </div>
- <div class="o-wm" aria-hidden="true"><svg viewBox="0 0 678 180" class="wm"><use href="#wm"/></svg></div>
- <footer class="o-foot"><span class="lab">LOOP — Focus on your moment.</span><span class="sub">Experience Design 과제로 제작한 캠페인 제안이며, LOOP 공식 사이트가 아닙니다. · Lee Hanbyeol · 2026</span><a class="lab" href="#hero">Back to top ↑</a></footer>
-</section>
+<footer class="foot" data-hd="light">
+ <div class="wrap foot-g"><span class="lab">LOOP — Focus on your moment.</span><span class="sub">Experience Design 과제로 제작한 캠페인 제안이며, LOOP 공식 사이트가 아닙니다. · Lee Hanbyeol · 2026</span><a class="lab" href="#hero">Back to top ↑</a></div>
+</footer>
 </main>
 
 <script>
@@ -1491,92 +1443,13 @@ const easeIO=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
 let W=innerWidth, H=innerHeight, docH=1;
 const vis={};
 
-/* noise words */
-const NOISE=['띵동','알림 99+','빵빵—','웅성웅성','드르륵','BEEP','BUZZ','새 메시지 3','다음 역은','ㅋㅋㅋㅋ','공사 중','띠리링','지금 확인하세요','Ding!','!!!','택배 도착','회의 5분 전','Ring ring','쿵쿵','마감 임박','읽지 않음 12','Hey—','Hello?','시끌시끌','지잉—','Notification'];
-function scatter(el,n,seed){
- let s=seed;const rnd=()=>(s=(s*9301+49297)%233280)/233280;let h='';
- for(let i=0;i<n;i++){const w=NOISE[(i*7+seed)%NOISE.length];const chip=rnd()<.3;const size=chip?14+rnd()*3:15+Math.pow(rnd(),2)*44;
-  h+=`<span class="nw${chip?' chip':''}" style="left:${(rnd()*90).toFixed(1)}%;top:${(3+rnd()*90).toFixed(1)}%;font-size:${size.toFixed(0)}px;font-weight:${rnd()<.5?700:400};animation-duration:${(1.4+rnd()*2.6).toFixed(2)}s;animation-delay:-${(rnd()*3).toFixed(2)}s;opacity:${(.22+rnd()*.5).toFixed(2)}">${w}</span>`;}
- el.innerHTML=h;
-}
-scatter($('#hWords'),W<700?16:30,7);
-scatter($('#oWords'),W<700?14:26,3);
-
-/* sound */
-let focused=false, done=false;
-const audio={ctx:null,on:false,lp:null,g:null,
- init(){const A=window.AudioContext||window.webkitAudioContext;const c=this.ctx=new A();
-  const len=c.sampleRate*4,buf=c.createBuffer(1,len,c.sampleRate),d=buf.getChannelData(0);let l=0;
-  for(let i=0;i<len;i++){const w=Math.random()*2-1;l=(l+.02*w)/1.02;d[i]=l*3+w*.1;}
-  this.lp=c.createBiquadFilter();this.lp.type='lowpass';this.lp.frequency.value=12000;
-  this.g=c.createGain();this.g.gain.value=0;this.lp.connect(this.g);this.g.connect(c.destination);
-  const a=c.createBufferSource();a.buffer=buf;a.loop=true;a.connect(this.lp);a.start();
-  const b=c.createBufferSource();b.buffer=buf;b.loop=true;b.playbackRate.value=2.6;const bp=c.createBiquadFilter();bp.type='bandpass';bp.frequency.value=950;bp.Q.value=1.3;
-  const cg=c.createGain();cg.gain.value=.3;const lfo=c.createOscillator();lfo.frequency.value=2.7;const lg=c.createGain();lg.gain.value=.22;lfo.connect(lg);lg.connect(cg.gain);
-  b.connect(bp);bp.connect(cg);cg.connect(this.lp);b.start();lfo.start();this.blip();},
- level(){if(done)return 1;if(focused)return .9;return vis.hero?0:.6},
- blip(){const c=this.ctx;if(this.on&&this.level()<.5){const t=c.currentTime;const n=Math.random()<.5?2:1;for(let k=0;k<n;k++){const o=c.createOscillator(),g=c.createGain(),t0=t+k*.16;o.frequency.value=[880,1318,1046,1568][Math.random()*4|0];g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.07,t0+.01);g.gain.exponentialRampToValueAtTime(.0001,t0+.22);o.connect(g);g.connect(this.lp);o.start(t0);o.stop(t0+.25);}}
-  setTimeout(()=>this.blip(),1300+Math.random()*2400);},
- set(){if(!this.ctx)return;const t=this.ctx.currentTime,f=this.level();
-  this.lp.frequency.setTargetAtTime(Math.exp(lerp(Math.log(13000),Math.log(300),f)),t,.3);
-  this.g.gain.setTargetAtTime(!this.on||done?0:lerp(.2,.06,f),t,.35);}
-};
-const snd=$('#snd');
-snd.addEventListener('click',()=>{
- try{if(!audio.ctx)audio.init();audio.on=!audio.on;if(audio.ctx.state==='suspended')audio.ctx.resume();}catch(e){audio.on=false;toast('이 브라우저에서는 사운드를 재생할 수 없어요');}
- snd.setAttribute('aria-pressed',audio.on);$('.snd-t').textContent=audio.on?'Sound on':'Sound off';audio.set();
-});
-
-/* toast */
-const tEl=$('#toast');let tT;
-function toast(m){tEl.textContent=m;tEl.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>tEl.classList.remove('on'),1800);}
-
-/* intro */
-let introDone=false;
-const intro=$('#intro'), iv=$('#introV');
-function openIntro(){
- if(introDone)return;introDone=true;document.body.classList.remove('lock');
- if(RM||!intro){intro&&intro.remove();return;}
- const t0=performance.now(),D=1250,M=Math.hypot(W,H)/2+30;
- const step=t=>{const k=clamp((t-t0)/D,0,1);intro.style.setProperty('--h',(easeIO(k)*M).toFixed(1)+'px');if(k<1)requestAnimationFrame(step);else intro.remove();};
- requestAnimationFrame(step);
-}
-if(intro&&window.EMB){introDone=true;intro.remove();}
-else if(intro){
- if(RM){openIntro();}
- else{
-  document.body.classList.add('lock');
-  iv.addEventListener('ended',()=>setTimeout(openIntro,200));
-  $('#skip').addEventListener('click',openIntro);
-  intro.addEventListener('click',openIntro);
-  const pr=iv.play();if(pr&&pr.catch)pr.catch(()=>setTimeout(openIntro,700));
-  setTimeout(openIntro,6500);
- }
-}
-
-/* hero lens */
-const hero=$('#hero'), lens=$('#lens'), hint=$('#hint');
-let hw=1,hh=1,x=0,y=0,tx=0,ty=0,r=0,inHero=false;
-function hsize(){hw=hero.clientWidth;hh=hero.clientHeight;}
-hsize();x=tx=hw*.5;y=ty=hh*.46;
-const R0=()=>clamp(Math.min(hw,hh)*.21,92,220);
-hero.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const b=hero.getBoundingClientRect();tx=e.clientX-b.left;ty=e.clientY-b.top;});
-hero.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch'){inHero=true;document.body.classList.add('in-hero');}});
-hero.addEventListener('pointerleave',()=>{inHero=false;document.body.classList.remove('in-hero');});
-hero.addEventListener('click',e=>{
- if(e.target.closest('a,button'))return;
- const b=hero.getBoundingClientRect();tx=e.clientX-b.left;ty=e.clientY-b.top;
- focused=!focused;hero.classList.toggle('focused',focused);
- hint.textContent=focused?'소음이 걷히고 순간만 남았어요. 다시 클릭하면 LOOP OUT.':'링을 움직여 소음 속 선명한 순간을 찾아보세요. 클릭하면 LOOP IN.';
- audio.set();
-});
-function heroFrame(t){
- if(!(FINE&&inHero)){const k=t/1000;tx=hw*(.5+.25*Math.cos(k*.42));ty=hh*(.44+.15*Math.sin(k*.61));}
- const rt=!introDone?0:focused?Math.hypot(hw,hh)+40:R0();
- x=lerp(x,tx,.12);y=lerp(y,ty,.12);r=lerp(r,rt,focused?.055:.09);
- hero.style.setProperty('--x',x.toFixed(1)+'px');hero.style.setProperty('--y',y.toFixed(1)+'px');hero.style.setProperty('--r',r.toFixed(1)+'px');
- const S=Math.min(r,R0()*1.6)*2.5;lens.style.width=lens.style.height=S.toFixed(1)+'px';lens.style.transform=`translate(${(x-S/2).toFixed(1)}px,${(y-S/2).toFixed(1)}px)`;
-}
+/* hero: logo motion, replays when you come back up */
+const hv=$('#hero'),heroV=$('#heroV');
+function heroEnd(){hv.classList.add('done');}
+function heroPlay(){hv.classList.remove('done');if(RM){heroShowEnd();return;}try{heroV.currentTime=0;}catch(e){}const q=heroV.play();if(q&&q.catch)q.catch(heroShowEnd);}
+function heroShowEnd(){const go=()=>{try{heroV.currentTime=Math.max(0,heroV.duration-.05);}catch(e){}heroEnd();};if(heroV.readyState>=1)go();else heroV.addEventListener('loadedmetadata',go,{once:true});}
+heroV.addEventListener('ended',heroEnd);
+heroPlay();
 
 /* overview: words come into focus */
 const ft=$('#focusText');
@@ -1640,44 +1513,43 @@ const fdSet=i=>{fa=i;fdB.forEach((b,j)=>b.setAttribute('aria-pressed',j===i));fd
 }));
 fdB.forEach((b,i)=>{b.addEventListener('focus',()=>fdSet(i));b.addEventListener('blur',()=>fdSet(-1));});
 
-/* outro hold */
-const hold=$('#hold'),holdP=$('#holdP'),holdT=$('#holdT'),outro=$('#outro');const HC=2*Math.PI*52;let hp=0,holding=false;
-const hStart=e=>{if(done){done=false;hp=0;outro.style.setProperty('--hp','0');holdP.style.strokeDashoffset=HC.toFixed(2);outro.classList.remove('quiet');holdT.textContent='Hold';audio.set();return;}holding=true;if(e.pointerId!==undefined&&hold.setPointerCapture)try{hold.setPointerCapture(e.pointerId);}catch(_){}}
-hold.addEventListener('pointerdown',hStart);['pointerup','pointercancel','lostpointercapture'].forEach(ev=>hold.addEventListener(ev,()=>{holding=false;}));
-hold.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat){e.preventDefault();hStart(e);}});
-hold.addEventListener('keyup',e=>{if(e.key===' '||e.key==='Enter')holding=false;});
-hold.addEventListener('contextmenu',e=>e.preventDefault());
-
 /* cursor */
 const curEl=$('#cur');let cx=-99,cy=-99,px=-99,py=-99;
-if(FINE)addEventListener('pointermove',e=>{cx=e.clientX;cy=e.clientY;const t=e.target.closest&&e.target.closest('a,button,input,.kw-i,.sw-i,.fd-rows i');curEl.classList.toggle('big',!!t);},{passive:true});
+if(FINE)addEventListener('pointermove',e=>{cx=e.clientX;cy=e.clientY;const t=e.target.closest&&e.target.closest('a,button,input,.kw-i,.sw-i,.fd-rows i,.hv');curEl.classList.toggle('big',!!t);},{passive:true});
 
 /* reveal + visibility */
 const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target);}}),{threshold:.12});
 $$('[data-r]').forEach(el=>ro.observe(el));
 /* visibility by measuring (works even where IntersectionObserver is throttled) */
-const pend=$$('[data-r]'),watch=['hero','concept','slogan','social','feed','outro'].map(id=>$('#'+id));let mvOn=false;
+const pend=$$('[data-r]'),watch=['hero','concept','slogan','social','feed'].map(id=>$('#'+id));let mvOn=false;
 function checkVis(){
  for(let i=pend.length-1;i>=0;i--){const r=pend[i].getBoundingClientRect();if(r.top<H*.94&&r.bottom>0){pend[i].classList.add('in');pend.splice(i,1);}}
- for(const el of watch){const r=el.getBoundingClientRect(),v=r.bottom>-60&&r.top<H+60;if(vis[el.id]!==v){vis[el.id]=v;if(el.id==='hero')audio.set();}}
+ for(const el of watch){const r=el.getBoundingClientRect(),v=r.bottom>-60&&r.top<H+60;if(vis[el.id]!==v){const was=vis[el.id];vis[el.id]=v;if(el.id==='hero'&&v&&was===false)heroPlay();}}
  const mr=mv.getBoundingClientRect(),mvis=mr.bottom>0&&mr.top<H;
  if(mvis!==mvOn){mvOn=mvis;if(mvis&&!RM){const q=mv.play();q&&q.catch&&q.catch(()=>{});}else mv.pause();}
- if(mobFrame&&!window.EMB&&!mobFrame.getAttribute('src')){const r=mobFrame.getBoundingClientRect();if(r.top<H+900)mobFrame.src='index.html?embed=1';}
+ for(const f of [webFrame,mobFrame]){if(f&&!f.getAttribute('src')){const r=f.getBoundingClientRect();if(r.top<H+900)f.src='campaign.html';}}
 }
 if(RM){mv.removeAttribute('loop');}
 
 /* mobile phone with the live page inside */
-const mobStage=$('#mobStage'),mobFrame=$('#mobFrame');
+const mobStage=$('#mobStage'),mobFrame=$('#mobFrame'),web=$('#web'),imac=$('#imac'),webFrame=$('#webFrame');
 function mobFit(){if(!mobStage)return;const s=Math.min(1,(innerHeight-120)/956.6,(mobStage.parentElement.clientWidth)/440.76);mobStage.style.setProperty('--s',Math.max(.5,s).toFixed(3));}
-if(mobFrame&&!window.EMB){
- mobFrame.addEventListener('pointerenter',()=>document.body.classList.add('in-frame'));
- mobFrame.addEventListener('pointerleave',()=>document.body.classList.remove('in-frame'));
+function webFit(){
+ const avail=web.clientWidth-2*Math.max(innerWidth*.05,20);
+ const w=Math.max(280,Math.min(1200,avail,(innerHeight-90)/.82));
+ web.style.setProperty('--w',w.toFixed(1)+'px');
+ const sc=w*(1-.044);webFrame.style.setProperty('--k',(sc/1440).toFixed(4));
+ const split=imac.offsetTop+imac.offsetHeight*.44;web.style.setProperty('--sp',split.toFixed(0)+'px');
+}
+for(const f of [mobFrame,webFrame]){
+ f.addEventListener('pointerenter',()=>document.body.classList.add('in-frame'));
+ f.addEventListener('pointerleave',()=>document.body.classList.remove('in-frame'));
 }
 /* header colour per section */
 const topEl=$('.top'),hds=$$('[data-hd]');
 function hdr(){let m='light';for(const el of hds){const r=el.getBoundingClientRect();if(r.top<=40&&r.bottom>40)m=el.dataset.hd;}topEl.classList.toggle('ink',m==='ink');}
 /* resize */
-function measure(){W=innerWidth;H=innerHeight;docH=Math.max(1,document.documentElement.scrollHeight-H);hsize();mobFit();}
+function measure(){W=innerWidth;H=innerHeight;docH=Math.max(1,document.documentElement.scrollHeight-H);mobFit();webFit();}
 addEventListener('resize',measure);measure();addEventListener('scroll',()=>checkVis(),{passive:true});
 addEventListener('load',measure);
 
@@ -1686,11 +1558,8 @@ let last=performance.now(),tick=0;
 function frame(t){
  if(tick++%8===0)checkVis();
  const dt=Math.min(64,t-last);last=t;
- if(vis.hero!==false)heroFrame(t);
  slogan();focusText();hdr();
  if(vis.social&&!paused&&!RM){sp+=dt/DUR;if(sp>=1)stShow(si+1);else sbars[si].style.transform=`scaleX(${sp.toFixed(3)})`;}
- if(!done&&(holding||hp>0)){hp=clamp(hp+(holding?dt/1500:-dt/650),0,1);outro.style.setProperty('--hp',hp.toFixed(3));holdP.style.strokeDashoffset=(HC*(1-hp)).toFixed(2);
-  if(hp>=1){done=true;holding=false;outro.classList.add('quiet');holdT.textContent='Again';audio.set();}}
  if(FINE){px=lerp(px,cx,.28);py=lerp(py,cy,.28);curEl.style.transform=`translate(${px.toFixed(1)}px,${py.toFixed(1)}px)`;}
  requestAnimationFrame(frame);
 }
