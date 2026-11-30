@@ -959,8 +959,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 a{color:inherit;text-decoration:none}
 :focus-visible{outline:2px solid currentColor;outline-offset:4px}
 .disp{font-family:var(--disp);font-weight:700;letter-spacing:-.04em;line-height:.9;text-transform:uppercase}
-.lab{font-family:var(--disp);font-size:14px;line-height:1.3;text-transform:uppercase}
-.sub{font-family:var(--kr);font-size:14px;line-height:1.4;color:var(--mute);text-transform:none}
+.lab{font-family:var(--disp);font-size:18px;line-height:1.4;text-transform:uppercase}
+.sub{font-family:var(--kr);font-size:18px;line-height:1.5;color:var(--mute);text-transform:none}
 .dark{background:var(--ink);color:var(--paper)}
 .dark .sub{color:#8f8f8f}
 .band{position:relative;padding:clamp(80px,11vw,168px) var(--pad)}
@@ -973,23 +973,21 @@ a{color:inherit;text-decoration:none}
 .wm{fill:currentColor;stroke:currentColor;stroke-width:13.83;stroke-linejoin:miter;display:block}
 
 /* header */
-.top{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:16px var(--pad);color:#fff;mix-blend-mode:difference;pointer-events:none}
+.top{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:16px var(--pad);color:#fff;text-shadow:0 1px 14px rgba(0,0,0,.22);transition:color .35s;pointer-events:none}
+.top.ink{color:var(--ink);text-shadow:none}
 .top a,.top button{pointer-events:auto}
 .top-logo{width:74px;padding:10px 0}
 .top-nav{display:flex;gap:clamp(18px,3vw,44px)}
-.top-nav a{font-family:var(--disp);font-size:14px;padding:12px 0;position:relative}
+.top-nav a{font-family:var(--disp);font-size:18px;padding:10px 0;position:relative}
 .top-nav a::after{content:"";position:absolute;left:0;right:0;bottom:8px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .4s}
 .top-nav a:hover::after{transform:none}
-.top-r{display:flex;align-items:center;gap:18px}
-.snd{display:flex;align-items:center;gap:8px;font-family:var(--disp);font-size:14px;min-height:44px}
+.top-r{display:flex;align-items:center;gap:clamp(18px,2.6vw,40px)}
+.snd{display:flex;align-items:center;gap:8px;font-family:var(--disp);font-size:18px;min-height:44px}
 .bars{display:flex;align-items:flex-end;gap:2px;height:12px}
 .bars i{width:2px;height:3px;background:currentColor;transition:height .3s}
 .snd[aria-pressed=true] .bars i{animation:eq .9s ease-in-out infinite alternate}
 .snd[aria-pressed=true] .bars i:nth-child(2){animation-delay:-.3s}.snd[aria-pressed=true] .bars i:nth-child(3){animation-delay:-.6s}.snd[aria-pressed=true] .bars i:nth-child(4){animation-delay:-.15s}
 @keyframes eq{from{height:2px}to{height:12px}}
-.prog{width:26px;height:26px;transform:rotate(-90deg)}
-.prog circle{fill:none;stroke:currentColor;stroke-width:2.4}
-.prog circle:first-child{opacity:.3}
 .cur{display:none}
 .fine .cur{display:block;position:fixed;left:0;top:0;width:14px;height:14px;margin:-7px 0 0 -7px;border:1.5px solid #fff;border-radius:50%;mix-blend-mode:difference;pointer-events:none;z-index:95;transition:width .3s,height .3s,margin .3s,opacity .3s}
 .fine .cur.big{width:46px;height:46px;margin:-23px 0 0 -23px}
@@ -1024,7 +1022,7 @@ html:not(.js) #intro{display:none}
 .focused .h-words{opacity:0}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .h-foot{position:absolute;left:var(--pad);right:var(--pad);bottom:26px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;pointer-events:none}
-.h-hint{font-size:15px;line-height:1.45;max-width:420px;opacity:.85}
+.h-hint{font-size:18px;line-height:1.5;max-width:520px;opacity:.85}
 .h-state{display:flex;align-items:center;gap:10px}
 .h-state i{width:10px;height:10px;border-radius:50%;background:#ff3b30;animation:blink 1s steps(2) infinite}
 .focused .h-state i{background:#fff;animation:none;box-shadow:0 0 0 4px rgba(255,255,255,.25)}
@@ -1051,7 +1049,7 @@ html:not(.js) .w{filter:none;opacity:1}
 .kw-i{display:grid;gap:14px;align-content:start;outline-offset:8px;cursor:pointer}
 .ring{position:relative;aspect-ratio:1;border-radius:50%;background:#1d1d1d;margin-bottom:22px;transition:background .6s,transform .8s cubic-bezier(.2,.7,.1,1)}
 .ring img{position:absolute;inset:23.1%;width:53.8%;height:53.8%;border-radius:50%;object-fit:cover;filter:grayscale(1) blur(6px) brightness(.45);transform:scale(.92);transition:filter .8s,transform .8s cubic-bezier(.2,.7,.1,1)}
-.ring .ko{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(18px,1.6vw,24px);font-weight:600;color:#fff;transition:opacity .5s}
+.ring .ko{position:absolute;inset:0;display:grid;place-items:center;font-size:18px;font-weight:600;color:#fff;transition:opacity .5s}
 .kw-i.on .ring{background:var(--c);transform:scale(1.03)}
 .kw-i.on .ring img{filter:none;transform:scale(1)}
 .kw-i.on .ring .ko{opacity:0}
@@ -1072,18 +1070,16 @@ html:not(.js) .w{filter:none;opacity:1}
 .sl-text .l2{left:var(--pad);top:50%;margin-top:-.45em;transform:translateX(calc(var(--p) * 5vw))}
 .sl-text .l3{right:var(--pad);bottom:9vh;transform:translateX(calc(var(--p) * 9vw))}
 .sl-cap{position:absolute;inset:auto 0 0 0;padding:120px var(--pad) clamp(32px,6vh,64px);display:grid;gap:12px;opacity:0;background:linear-gradient(to top,rgba(0,0,0,.55),transparent)}
-.sl-cap p{font-size:clamp(22px,2.6vw,38px);font-weight:600;line-height:1.3;letter-spacing:-.02em;max-width:20em}
+.sl-cap p{font-size:18px;font-weight:500;line-height:1.5}
 .sl-lab{position:absolute;left:var(--pad);bottom:clamp(32px,6vh,64px);display:flex;gap:16px;mix-blend-mode:difference}
 
 /* identity */
 .logo-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(24px,3vw,40px)}
 .card{background:#fff;border-radius:22px;padding:clamp(22px,2.6vw,40px);display:grid;gap:20px;align-content:space-between;position:relative;overflow:hidden}
 .sym{width:min(72%,340px);margin:clamp(24px,4vw,56px) auto;display:block;color:var(--ink);overflow:visible}
-.sym .ph{transform-box:fill-box;transform-origin:center;transform:scale(.2);opacity:0;transition:transform .9s cubic-bezier(.2,.7,.1,1),opacity .5s}
-.sym-card:hover .ph,.sym-card:focus-within .ph,.sym-card.on .ph{transform:none;opacity:1}
 .wm-tools{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
 .seg{display:inline-flex;background:var(--paper);border-radius:999px;padding:4px}
-.seg button{font-family:var(--disp);font-size:14px;padding:0 18px;min-height:40px;border-radius:999px;transition:background .3s,color .3s}
+.seg button{font-family:var(--disp);font-size:18px;padding:0 18px;min-height:40px;border-radius:999px;transition:background .3s,color .3s}
 .seg button[aria-pressed=true]{background:var(--ink);color:#fff}
 .wmBig{width:100%;height:auto;overflow:visible;margin:clamp(20px,4vw,64px) 0}
 .lp{fill:var(--ink);stroke:var(--ink);stroke-width:13.83;stroke-linejoin:miter;transition:fill .6s,stroke-width .6s}
@@ -1093,10 +1089,8 @@ html:not(.js) .w{filter:none;opacity:1}
 .gd.c{stroke-dasharray:4 5}
 .gdt{fill:var(--red);font-family:var(--disp);font-size:10px;opacity:0;transition:opacity .6s}
 .wmBig.grid .gd,.wmBig.grid .gdt{opacity:1}
-.motion{margin-top:clamp(24px,3vw,40px);background:#000;color:#fff;border-radius:22px;overflow:hidden;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);align-items:end}
+.motion{margin-top:clamp(24px,3vw,40px);background:#000;border-radius:22px;overflow:hidden}
 .motion video{width:100%;aspect-ratio:16/9;object-fit:cover}
-.motion-cap{padding:clamp(22px,2.6vw,40px);display:grid;gap:14px}
-.motion-cap p{color:#cfcfcf}
 
 /* colour */
 .col{padding-bottom:0}
@@ -1104,31 +1098,32 @@ html:not(.js) .w{filter:none;opacity:1}
 .sw-i{position:relative;flex:1;background:var(--c);color:#fff;text-align:left;padding:clamp(20px,2.6vw,40px);display:flex;flex-direction:column;justify-content:space-between;transition:flex .8s cubic-bezier(.2,.7,.1,1);overflow:hidden}
 .sw-i:hover,.sw-i:focus-visible{flex:2.3}
 .sw-i.olive{color:var(--ink)}
-.sw-hex{font-size:clamp(30px,4.4vw,72px);white-space:nowrap}
+.sw-hex{font-family:var(--disp);font-size:18px;font-weight:400;white-space:nowrap}
 .sw-b{display:grid;gap:4px}
-.sw-b b{font-family:var(--disp);font-size:clamp(20px,1.8vw,28px);font-weight:700;letter-spacing:-.02em}
-.sw-b span{font-size:15px;opacity:.8}
-.sw-copy{position:absolute;right:clamp(20px,2.6vw,40px);bottom:clamp(20px,2.6vw,40px);opacity:0;transition:opacity .4s}
-.sw-i:hover .sw-copy,.sw-i:focus-visible .sw-copy{opacity:.9}
-.toast{position:fixed;left:50%;bottom:28px;z-index:96;transform:translate(-50%,20px);background:var(--ink);color:#fff;font-family:var(--disp);font-size:14px;padding:12px 18px;border-radius:999px;opacity:0;transition:opacity .3s,transform .3s;pointer-events:none}
+.sw-b b{font-family:var(--disp);font-size:18px;font-weight:500}
+.sw-b span{font-size:18px;opacity:.85}
+.toast{position:fixed;left:50%;bottom:28px;z-index:96;transform:translate(-50%,20px);background:var(--ink);color:#fff;font-family:var(--disp);font-size:18px;padding:12px 18px;border-radius:999px;opacity:0;transition:opacity .3s,transform .3s;pointer-events:none}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 
 /* type */
 .tt-ctrl{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px 32px;align-items:end;margin-bottom:24px}
 .tt-ctrl label{display:block;margin-bottom:10px}
-.tt-ctrl input[type=text]{width:100%;font:500 16px/1.4 var(--kr);padding:14px 18px;border-radius:14px;border:1px solid var(--line);background:#fff;color:var(--ink);min-height:48px}
+.tt-ctrl input[type=text]{width:100%;font:500 18px/1.4 var(--kr);padding:14px 18px;border-radius:14px;border:1px solid var(--line);background:#fff;color:var(--ink);min-height:48px}
 input[type=range]{width:100%;accent-color:var(--ink);min-height:44px}
 .tt-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2vw,24px)}
 .tt-card{background:#fff;border-radius:22px;padding:clamp(22px,2.6vw,40px);display:grid;gap:24px;min-height:540px;align-content:space-between}
-.tag{justify-self:start;border:1px solid var(--ink);border-radius:999px;padding:2px 10px;font-family:var(--disp);font-size:12px}
+.tag{justify-self:start;border:1px solid var(--ink);border-radius:999px;padding:2px 12px;font-family:var(--disp);font-size:18px}
 .tt-glyph{font-size:clamp(120px,15vw,240px);line-height:1;letter-spacing:-.04em;transition:font-weight .2s}
 .tt-glyph.kr,.tt-sample.kr,.tt-w.kr b{font-family:var(--kr)}
 .tt-glyph.en,.tt-sample.en,.tt-w.en b{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}
 .tt-sample{font-size:clamp(22px,2.2vw,32px);line-height:1.25;letter-spacing:-.02em;min-height:2.5em;word-break:keep-all;overflow-wrap:anywhere}
 .tt-w{list-style:none;margin:0;padding:18px 0 0;border-top:1px solid var(--line);display:grid;gap:8px}
-.tt-w li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;font-size:14px;color:var(--mute)}
+.tt-w li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;font-size:18px;color:var(--mute)}
 .tt-w b{font-size:clamp(22px,2vw,30px);color:var(--ink);letter-spacing:-.02em}
 
+#campaign{padding-bottom:0}
+.full{background:var(--ink)}
+.full img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
 /* posters */
 .posters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,36px)}
 .pst{margin:0;display:grid;gap:14px;transition:opacity .5s,filter .5s}
@@ -1159,7 +1154,6 @@ input[type=range]{width:100%;accent-color:var(--ink);min-height:44px}
 .st-g{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(40px,8vw,140px);align-items:center}
 .st-txt{display:grid;gap:22px;max-width:560px}
 .st-txt p{color:#d6dcf0}
-.st-txt .sub{color:#9fb0de}
 .phone{width:min(348px,82vw);border-radius:56px;background:#050505;padding:11px;box-shadow:0 0 0 2px #9da3ad,0 0 0 4px #e7e9ec,0 40px 80px -20px rgba(0,0,0,.6);justify-self:center}
 .ph-screen{container-type:inline-size;border-radius:46px;overflow:hidden;background:#000;display:flex;flex-direction:column}
 .ph-status{height:13cqw;display:flex;align-items:center;justify-content:space-between;padding:1.5cqw 8cqw 0;color:#fff;font-family:var(--disp);font-size:4.4cqw;font-weight:700;position:relative}
@@ -1198,20 +1192,26 @@ input[type=range]{width:100%;accent-color:var(--ink);min-height:44px}
 .fd-steps b{font-weight:500;font-size:18px;line-height:1.5}
 .fd-steps i{width:14px;height:14px;border-radius:50%;border:1.5px solid currentColor;justify-self:end;transition:background .3s}
 .fd-steps button[aria-pressed=true] i{background:currentColor}
-.fd-steps button[aria-pressed=false]{color:#a6a6a6}
+.fd-g.sel .fd-steps button[aria-pressed=false]{color:#a6a6a6}
 .fd-phone{position:relative;width:min(400px,82vw);justify-self:center}
-.fd-phone img{width:100%;height:auto;filter:drop-shadow(0 40px 50px rgba(0,0,0,.22))}
-.fd-rows{position:absolute;left:5.64%;right:5.76%;top:37.5%;height:49.8%;pointer-events:none}
-.fd-rows i{position:absolute;left:0;right:0;height:33.34%;opacity:0;background:rgba(11,11,11,.18);-webkit-backdrop-filter:blur(4px) grayscale(1);backdrop-filter:blur(4px) grayscale(1);transition:opacity .6s}
-.fd-rows i:nth-child(1){top:0}.fd-rows i:nth-child(2){top:33.33%}.fd-rows i:nth-child(3){top:66.66%}
+.fd-phone img{width:100%;height:auto}
+.fd-rows{position:absolute;left:5.758%;right:5.758%;top:37.574%;height:49.702%}
+.fd-rows i{position:absolute;left:0;right:0;opacity:0;background:rgba(11,11,11,.18);-webkit-backdrop-filter:blur(4px) grayscale(1);backdrop-filter:blur(4px) grayscale(1);transition:opacity .6s}
+.fd-rows i:nth-child(1){top:0;height:33.66%}.fd-rows i:nth-child(2){top:33.66%;height:33.55%}.fd-rows i:nth-child(3){top:67.21%;height:32.79%}
 .fd-phone.sel .fd-rows i:not(.on){opacity:1}
 
+/* mobile */
+.mob{background:var(--red);color:#fff}
+.mob .sh p{color:#f3d2d2}
+.mob-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,56px);align-items:start}
+.mob-g img{width:100%;max-width:380px;height:auto;justify-self:center}
+.mob-g img:nth-child(2){margin-top:clamp(0px,6vw,96px)}
 /* outro */
 .outro{position:relative;overflow:hidden;padding:clamp(110px,14vw,200px) var(--pad) 28px;--hp:0}
 .o-words{opacity:calc(1 - var(--hp));filter:blur(calc(var(--hp) * 8px))}
 .quiet .o-words{opacity:0}
 .o-center{position:relative;display:grid;justify-items:center;text-align:center;gap:26px}
-.hold{position:relative;width:132px;height:132px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 18px var(--ink);display:grid;place-items:center;font-family:var(--disp);font-size:15px;color:#fff;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.hold{position:relative;width:132px;height:132px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 18px var(--ink);display:grid;place-items:center;font-family:var(--disp);font-size:18px;color:#fff;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .hold svg{position:absolute;inset:0;transform:rotate(-90deg)}
 .hold circle{fill:none;stroke-width:14}
 .hb{stroke:rgba(255,255,255,.16)}
@@ -1219,7 +1219,7 @@ input[type=range]{width:100%;accent-color:var(--ink);min-height:44px}
 .hold:active{transform:scale(.97)}
 .o-h{font-size:clamp(52px,9vw,160px);filter:blur(calc((1 - var(--hp)) * 10px));opacity:calc(.18 + var(--hp) * .82)}
 .quiet .o-h{filter:none;opacity:1}
-.o-sub{font-size:clamp(20px,2vw,28px);font-weight:500;opacity:calc(var(--hp));transition:opacity .4s}
+.o-sub{font-size:18px;font-weight:500;opacity:calc(var(--hp));transition:opacity .4s}
 .quiet .o-sub{opacity:1}
 .o-wm{position:relative;margin-top:clamp(80px,12vw,180px);color:var(--paper)}
 .o-wm svg{width:100%;height:auto}
@@ -1228,11 +1228,15 @@ input[type=range]{width:100%;accent-color:var(--ink);min-height:44px}
 
 @media (max-width:960px){
  .top-nav{display:none}
- .sh,.ov-g,.logo-g,.motion,.st-g,.fd-g,.tt-ctrl{grid-template-columns:minmax(0,1fr)}
+ .sh,.ov-g,.logo-g,.st-g,.fd-g,.tt-ctrl{grid-template-columns:minmax(0,1fr)}
  .meta-g{grid-template-columns:repeat(2,minmax(0,1fr))}
  .kw{grid-template-columns:minmax(0,1fr);max-width:520px;margin:0 auto}
  .tt-g{grid-template-columns:minmax(0,1fr)}
  .tt-card{min-height:0}
+ .mob-g{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(var(--pad) * -1);padding:0 var(--pad);scrollbar-width:none}
+ .mob-g::-webkit-scrollbar{display:none}
+ .mob-g img{flex:0 0 62vw;max-width:320px;scroll-snap-align:center}
+ .mob-g img:nth-child(2){margin-top:0}
  .st-txt,.fd-txt{max-width:none}
 }
 @media (max-width:760px){
@@ -1243,8 +1247,7 @@ input[type=range]{width:100%;accent-color:var(--ink);min-height:44px}
  .sw{flex-direction:column;height:auto}
  .sw-i{min-height:150px;flex:none}
  .sw-i:hover,.sw-i:focus-visible{flex:none}
- .sw-copy{opacity:.8}
- .h-hint{font-size:14px;max-width:240px}
+ .h-hint{max-width:250px}
  .sl-text .l2{left:auto;right:var(--pad);top:auto;bottom:30vh}
  .sl-text .l1{top:14vh}
  .sl-text .l3{bottom:16vh}
@@ -1266,17 +1269,16 @@ input[type=range]{width:100%;accent-color:var(--ink);min-height:44px}
 
 <header class="top">
  <a href="#hero" class="top-logo" aria-label="LOOP 처음으로"><svg viewBox="0 0 678 180" class="wm"><use href="#wm"/></svg></a>
- <nav class="top-nav" aria-label="섹션"><a href="#concept">Concept</a><a href="#identity">Identity</a><a href="#campaign">Campaign</a><a href="#social">Social</a></nav>
  <div class="top-r">
+  <nav class="top-nav" aria-label="섹션"><a href="#concept">Concept</a><a href="#identity">Identity</a><a href="#campaign">Campaign</a><a href="#social">Social</a></nav>
   <button id="snd" class="snd" aria-pressed="false"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="snd-t">Sound off</span></button>
-  <svg class="prog" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="10"/><circle id="progC" cx="13" cy="13" r="10" stroke-dasharray="62.83" stroke-dashoffset="62.83"/></svg>
  </div>
 </header>
 <div class="cur" id="cur" aria-hidden="true"></div>
 <div class="toast" id="toast" role="status"></div>
 
 <main>
-<section class="hero" id="hero" aria-label="Focus on your moment">
+<section class="hero" id="hero" data-hd="light" aria-label="Focus on your moment">
  <img class="h-noise" src="assets/hero_noise.jpg" alt="">
  <div class="h-words" id="hWords" aria-hidden="true"></div>
  <div class="grain" aria-hidden="true"></div>
@@ -1289,12 +1291,12 @@ input[type=range]{width:100%;accent-color:var(--ink);min-height:44px}
  </div>
 </section>
 
-<section class="band" id="overview">
+<section class="band" id="overview" data-hd="ink">
  <div class="wrap">
   <div class="sh"><span class="lab">Overview</span><span class="sub">캠페인 방향성</span></div>
   <h2 class="ov-h" data-r>단순한 소음 차단을 넘어, 소중한 순간을 더욱 선명하게.</h2>
   <div class="ov-g">
-   <p class="ov-en disp" data-r>Less noise.<br><span>More focus.</span></p>
+   <p class="ov-en disp" data-r>Focus on<br>your moment.</p>
    <div class="ov-txt" id="focusText">
     <p>현대인은 일상 속 수많은 소음과 자극에 노출되어, 정작 자신에게 중요한 순간에 온전히 집중하기 어렵다. LOOP 캠페인은 불필요한 소음을 덜어내고, 놓치고 싶지 않은 나만의 순간에 온전히 몰입하는 것의 가치를 전한다.</p>
     <p>제품의 소음 감소 기능 자체보다, 소음이 줄어든 뒤 더욱 선명해지는 개인의 순간에 주목한다. 기능적 효과를 감각적인 시각 경험으로 바꾸어, 이어플러그를 청각 보호 도구가 아닌 일상 속 집중을 위한 자연스러운 선택으로 제안한다.</p>
@@ -1303,7 +1305,7 @@ input[type=range]{width:100%;accent-color:var(--ink);min-height:44px}
  </div>
 </section>
 
-<section class="band dark" id="concept">
+<section class="band dark" id="concept" data-hd="light">
  <div class="wrap">
   <div class="sh"><span class="lab">Campaign keywords</span><div><h2 class="h2">몰입, 선명함, 그리고 개성.</h2><p>브랜드의 가치를 바탕으로 캠페인이 전할 세 가지 키워드를 도출했다. 링 안의 순간만이 선명해진다.</p></div></div>
   <div class="kw" id="kw">
@@ -1326,7 +1328,7 @@ input[type=range]{width:100%;accent-color:var(--ink);min-height:44px}
  </div>
 </section>
 
-<section class="slogan" id="slogan" aria-label="Campaign slogan">
+<section class="slogan" id="slogan" data-hd="light" aria-label="Campaign slogan">
  <div class="sl-pin">
   <div class="sl-clip"><img class="sl-img" src="assets/green.jpg" alt="초록 니트를 입고 머리칼을 휘날리며 웃는 사람, 귀에 초록 LOOP"></div>
   <div class="sl-text disp" aria-hidden="true"><span class="l1">Focus on</span><span class="l2">your</span><span class="l3">moment.</span></div>
@@ -1335,48 +1337,47 @@ input[type=range]{width:100%;accent-color:var(--ink);min-height:44px}
  </div>
 </section>
 
-<section class="band" id="identity">
+<section class="band" id="identity" data-hd="ink">
  <div class="wrap">
-  <div class="sh"><span class="lab">Logo</span><div><h2 class="h2">링은 그대로, 워드마크는 새롭게.</h2><p>기존 로고의 원형 심볼은 유지하고, 대문자를 이용해 원형 링의 형태에 맞춘 타이포 로고를 새로 제작했다.</p></div></div>
+  <div class="sh"><span class="lab">Logo</span><div><h2 class="h2">링은 그대로, 로고타입은 새롭게.</h2><p>기존 로고의 원형 심볼은 유지하고, 대문자를 이용해 원형 링의 형태에 맞춘 로고타입을 새로 제작했다.</p></div></div>
   <div class="logo-g">
-   <div class="card sym-card" tabindex="0" data-r>
-    <span class="sub">Symbol</span>
-    <svg class="sym" viewBox="0 0 442 442" aria-label="LOOP 원형 심볼"><defs><clipPath id="hole"><circle cx="221" cy="221" r="119"/></clipPath></defs><g clip-path="url(#hole)"><image class="ph" href="assets/car.jpg" x="40" y="102" width="356" height="238" preserveAspectRatio="xMidYMid slice"/></g><circle cx="221" cy="221" r="170" fill="none" stroke="currentColor" stroke-width="102"/></svg>
-    <p>심볼 형태는 원형을 유지한다. 링의 안쪽은 언제나, 나만의 순간을 위한 자리.</p>
+   <div class="card" data-r>
+    <span class="lab">Symbol</span>
+    <svg class="sym" viewBox="0 0 442 442" role="img" aria-label="LOOP 원형 심볼"><circle cx="221" cy="221" r="170" fill="none" stroke="currentColor" stroke-width="102"/></svg>
+    <p>기존 로고의 심볼 형태는 원형을 유지한다.</p>
    </div>
    <div class="card" data-r>
-    <div class="wm-tools"><span class="sub">Wordmark</span><div class="seg" role="group" aria-label="워드마크 보기 방식"><button type="button" aria-pressed="true" data-m="solid">Solid</button><button type="button" aria-pressed="false" data-m="grid">Construction</button></div></div>
-    <svg id="wmBig" class="wmBig" viewBox="-44 -30 766 240" role="img" aria-label="LOOP 워드마크">
+    <div class="wm-tools"><span class="lab">Logo type</span><div class="seg" role="group" aria-label="로고타입 보기 방식"><button type="button" aria-pressed="true" data-m="solid">Solid</button><button type="button" aria-pressed="false" data-m="grid">Construction</button></div></div>
+    <svg id="wmBig" class="wmBig" viewBox="-44 -30 766 240" role="img" aria-label="LOOP 로고타입">
      <line class="gd" x1="-44" x2="722" y1="8.78" y2="8.78"/><line class="gd" x1="-44" x2="722" y1="90" y2="90"/><line class="gd" x1="-44" x2="722" y1="171.22" y2="171.22"/>
      <line class="gd" x1="6.9" x2="6.9" y1="-30" y2="210"/><line class="gd" x1="671.1" x2="671.1" y1="-30" y2="210"/>
      <circle class="gd c" cx="218.5" cy="90" r="90"/><circle class="gd c" cx="415.6" cy="90" r="90"/>
      <text class="gdt" x="-42" y="4">Cap height</text><text class="gdt" x="-42" y="86">Center</text><text class="gdt" x="-42" y="186">Baseline</text>
      <path class="lp" d="M 6.915,171.22 L 6.915,8.78 L 25.585,8.78 L 25.585,153.55 L 115.451,153.55 L 115.451,171.22 L 6.915,171.22 Z"/><path class="lp" d="M 218.483,173.18 C 206.036,173.18 194.668,171.06 184.379,166.8 C 174.09,162.55 165.211,156.58 157.743,148.89 C 150.441,141.2 144.798,132.37 140.815,122.39 C 136.832,112.25 134.841,101.45 134.841,90 C 134.841,78.38 136.832,67.59 140.815,57.61 C 144.798,47.63 150.441,38.8 157.743,31.11 C 165.211,23.42 174.09,17.45 184.379,13.2 C 194.668,8.94 206.036,6.82 218.483,6.82 C 230.93,6.82 242.298,8.94 252.587,13.2 C 262.877,17.45 271.673,23.42 278.975,31.11 C 286.443,38.8 292.168,47.63 296.151,57.61 C 300.134,67.59 302.126,78.38 302.126,90 C 302.126,101.45 300.134,112.25 296.151,122.39 C 292.168,132.37 286.443,141.2 278.975,148.89 C 271.673,156.58 262.877,162.55 252.587,166.8 C 242.298,171.06 230.93,173.18 218.483,173.18 Z M 218.483,155.27 C 231.926,155.27 243.46,152.41 253.085,146.68 C 262.877,140.79 270.345,132.94 275.49,123.13 C 280.8,113.15 283.455,102.1 283.455,90 C 283.455,77.73 280.8,66.69 275.49,56.87 C 270.345,47.06 262.877,39.29 253.085,33.56 C 243.46,27.67 231.926,24.73 218.483,24.73 C 205.207,24.73 193.673,27.67 183.881,33.56 C 174.09,39.29 166.539,47.06 161.228,56.87 C 156.083,66.69 153.511,77.73 153.511,90 C 153.511,102.1 156.083,113.15 161.228,123.13 C 166.539,132.94 174.09,140.79 183.881,146.68 C 193.673,152.41 205.207,155.27 218.483,155.27 Z"/><path class="lp" d="M 415.558,173.18 C 403.111,173.18 391.743,171.06 381.454,166.8 C 371.165,162.55 362.286,156.58 354.818,148.89 C 347.516,141.2 341.873,132.37 337.89,122.39 C 333.907,112.25 331.916,101.45 331.916,90 C 331.916,78.38 333.907,67.59 337.89,57.61 C 341.873,47.63 347.516,38.8 354.818,31.11 C 362.286,23.42 371.165,17.45 381.454,13.2 C 391.743,8.94 403.111,6.82 415.558,6.82 C 428.005,6.82 439.373,8.94 449.663,13.2 C 459.952,17.45 468.748,23.42 476.05,31.11 C 483.518,38.8 489.243,47.63 493.23,57.61 C 497.21,67.59 499.2,78.38 499.2,90 C 499.2,101.45 497.21,112.25 493.23,122.39 C 489.243,132.37 483.518,141.2 476.05,148.89 C 468.748,156.58 459.952,162.55 449.663,166.8 C 439.373,171.06 428.005,173.18 415.558,173.18 Z M 415.558,155.27 C 429.001,155.27 440.535,152.41 450.16,146.68 C 459.952,140.79 467.42,132.94 472.565,123.13 C 477.875,113.15 480.531,102.1 480.531,90 C 480.531,77.73 477.875,66.69 472.565,56.87 C 467.42,47.06 459.952,39.29 450.16,33.56 C 440.535,27.67 429.001,24.73 415.558,24.73 C 402.282,24.73 390.748,27.67 380.956,33.56 C 371.165,39.29 363.614,47.06 358.303,56.87 C 353.158,66.69 350.586,77.73 350.586,90 C 350.586,102.1 353.158,113.15 358.303,123.13 C 363.614,132.94 371.165,140.79 380.956,146.68 C 390.748,152.41 402.282,155.27 415.558,155.27 Z"/><path class="lp" d="M 532.45,171.22 L 532.45,8.78 L 614.33,8.78 C 631.92,8.78 645.78,13.52 655.9,23.01 C 666.02,32.34 671.08,45.01 671.08,61.04 C 671.08,77.08 666.02,89.84 655.9,99.32 C 645.78,108.65 631.92,113.31 614.33,113.31 L 551.12,113.31 L 551.12,171.22 L 532.45,171.22 Z M 551.12,96.13 L 613.08,96.13 C 626.03,96.13 635.82,93.03 642.46,86.81 C 649.1,80.59 652.41,72 652.41,61.04 C 652.41,50.25 649.1,41.74 642.46,35.53 C 635.82,29.31 626.03,26.2 613.08,26.2 L 551.12,26.2 L 551.12,96.13 Z"/>
     </svg>
-    <p>두 개의 O는 심볼과 같은 정원(正圓)에서 출발해, 워드마크 전체가 하나의 링처럼 읽히도록 했다.</p>
+    <p>기존 로고와 달리 대문자를 이용해, 원형 링 심볼의 형태에 맞추어 새로 제작한 로고타입.</p>
    </div>
   </div>
   <div class="motion" data-r>
    <video id="motionV" src="assets/loop_motion.mp4" muted playsinline loop preload="metadata" aria-label="LOOP 로고 모션"></video>
-   <div class="motion-cap"><span class="lab">Logo motion</span><p>선이 링을 그리고, 링이 워드마크로 펼쳐진다. 웹 쇼잉의 인트로로도 사용했다.</p></div>
   </div>
  </div>
 </section>
 
-<section class="band col" id="color">
- <div class="wrap"><div class="sh"><span class="lab">Color</span><div><h2 class="h2">선명한 몰입의 순간</h2><p>가볍고 산뜻한 톤 대신, 선명하고 무거운 톤의 세 가지 컬러로 몰입의 순간을 극대화한다. 컬러를 클릭하면 HEX 값이 복사된다.</p></div></div></div>
- <div class="sw" id="sw">
-  <button class="sw-i" style="--c:#BC0D0D" data-hex="#BC0D0D"><span class="sw-hex disp">#BC0D0D</span><span class="sw-b"><b>Deep Red</b><span>선명 · RGB 188 13 13</span></span><span class="sw-copy lab">Copy</span></button>
-  <button class="sw-i" style="--c:#012C73" data-hex="#012C73"><span class="sw-hex disp">#012C73</span><span class="sw-b"><b>Deep Blue</b><span>몰입 · RGB 1 44 115</span></span><span class="sw-copy lab">Copy</span></button>
-  <button class="sw-i olive" style="--c:#BFCD06" data-hex="#BFCD06"><span class="sw-hex disp">#BFCD06</span><span class="sw-b"><b>Deep Olive</b><span>집중 · RGB 191 205 6</span></span><span class="sw-copy lab">Copy</span></button>
+<section class="band col" id="color" data-hd="ink">
+ <div class="wrap"><div class="sh"><span class="lab">Color</span><div><h2 class="h2">선명한 몰입의 순간</h2><p>가볍고 산뜻한 톤 대신, 선명하고 무거운 톤의 세 가지 컬러로 몰입의 순간을 극대화한다.</p></div></div></div>
+ <div class="sw" id="sw" data-hd="light">
+  <div class="sw-i" style="--c:#BC0D0D" tabindex="0"><span class="sw-hex">#BC0D0D</span><span class="sw-b"><b>Deep Red</b><span>선명</span></span></div>
+  <div class="sw-i" style="--c:#012C73" tabindex="0"><span class="sw-hex">#012C73</span><span class="sw-b"><b>Deep Blue</b><span>몰입</span></span></div>
+  <div class="sw-i olive" style="--c:#BFCD06" tabindex="0"><span class="sw-hex">#BFCD06</span><span class="sw-b"><b>Deep Olive</b><span>집중</span></span></div>
  </div>
 </section>
 
-<section class="band" id="type">
+<section class="band" id="type" data-hd="ink">
  <div class="wrap">
   <div class="sh"><span class="lab">Typography</span><div><h2 class="h2">Helvetica &amp; Pretendard</h2><p>간결하고 정제된 형태와 높은 가독성으로, 불필요한 소음을 줄이고 중요한 순간에 집중한다는 메시지를 명확하게 전달한다. 두 서체의 균형 잡힌 형태는 리퀴드 크롬의 유기적인 비주얼과 조화를 이룬다.</p></div></div>
   <div class="tt-ctrl" data-r>
-   <div><label class="sub" for="ttIn">문장을 직접 입력해 보세요</label><input id="ttIn" type="text" value="Focus on your moment. 지금, 나의 순간." maxlength="60" autocomplete="off"></div>
+   <div><label class="sub" for="ttIn">Sample</label><input id="ttIn" type="text" value="Focus on your moment. 지금, 나의 순간." maxlength="60" autocomplete="off"></div>
    <div><label class="sub" for="ttW">Weight <output id="ttWo">500</output></label><input id="ttW" type="range" min="100" max="900" step="1" value="500"></div>
   </div>
   <div class="tt-g">
@@ -1396,36 +1397,23 @@ input[type=range]{width:100%;accent-color:var(--ink);min-height:44px}
  </div>
 </section>
 
-<section class="band dark" id="campaign">
+<section class="band dark" id="campaign" data-hd="light">
  <div class="wrap">
   <div class="sh"><span class="lab">Poster</span><div><h2 class="h2">세 장의 포스터, 세 개의 순간</h2><p>슬로건을 중심으로 세 장의 포스터에 일관된 시각 언어를 적용했다. 낮은 앵글과 선명한 원색 속에서, 소음에서 벗어나 자신의 순간에 몰입한 얼굴을 담았다.</p></div></div>
-  <div class="posters" id="posters">
-   <figure class="pst" data-tilt data-r><div class="pst-in"><img src="assets/poster1.jpg" alt="포스터 1: 빨간 차에 기댄 사람과 상단의 LOOP 로고"><i class="glare"></i></div><figcaption><span class="lab">Poster 01</span><span class="sub">Red loop</span></figcaption></figure>
-   <figure class="pst" data-tilt data-r><div class="pst-in"><img src="assets/poster2.jpg" alt="포스터 2: 함께 웃는 사람들 위의 FOCUS ON YOUR MOMENT. 슬로건과 하단 LOOP 로고"><i class="glare"></i></div><figcaption><span class="lab">Poster 02</span><span class="sub">Slogan</span></figcaption></figure>
-   <figure class="pst" data-tilt data-r><div class="pst-in"><img src="assets/poster3.jpg" alt="포스터 3: 머리칼을 휘날리며 웃는 사람과 상단의 LOOP 로고"><i class="glare"></i></div><figcaption><span class="lab">Poster 03</span><span class="sub">Green loop</span></figcaption></figure>
-  </div>
  </div>
 </section>
-
-<section class="band ooh" id="ooh">
- <div class="wrap">
-  <div class="sh"><span class="lab">Out of home</span><div><h2 class="h2">도시의 소음 한가운데에서</h2><p>포스터는 거리의 외벽과 빌보드로 확장된다. 수많은 자극이 지나가는 도심 속에서, 한 사람의 고요한 순간이 가장 선명하게 보이도록.</p></div></div>
-  <div class="ooh-bar"><span class="sub">드래그하거나 화살표로 넘겨보세요</span><div class="ooh-nav"><button id="oPrev" type="button" aria-label="이전 이미지">←</button><span id="oCount" class="lab">1 / 3</span><button id="oNext" type="button" aria-label="다음 이미지">→</button></div></div>
- </div>
- <div class="ooh-track" id="oTrack" tabindex="0" aria-label="OOH 목업 갤러리">
-  <figure><img src="assets/ooh_car.jpg" alt="건물 외벽 빌보드에 걸린 빨간 차 키비주얼" draggable="false"><figcaption class="sub">Billboard — Red loop</figcaption></figure>
-  <figure><img src="assets/ooh_trio.jpg" alt="건물 외벽 빌보드에 걸린 세 사람 키비주얼" draggable="false"><figcaption class="sub">Billboard — Three loops</figcaption></figure>
-  <figure><img src="assets/ooh_triptych.jpg" alt="거리 벽면에 나란히 붙은 포스터 3종" draggable="false"><figcaption class="sub">Poster wall — 3 posters</figcaption></figure>
- </div>
+<section class="full" data-hd="light" aria-label="포스터와 빌보드 목업">
+ <img src="assets/poster_wall.jpg" width="1920" height="1080" alt="거리 벽면에 나란히 걸린 LOOP 포스터 3종" loading="lazy">
+ <img src="assets/ooh_car.jpg" width="1920" height="1080" alt="건물 외벽 전광판에 걸린 빨간 차 키비주얼" loading="lazy">
+ <img src="assets/ooh_trio.jpg" width="1920" height="1080" alt="건물 외벽 전광판에 걸린 세 사람 키비주얼" loading="lazy">
 </section>
 
-<section class="band story" id="social">
+<section class="band story" id="social" data-hd="light">
  <div class="wrap st-g">
   <div class="st-txt" data-r>
    <span class="lab">Instagram story</span>
    <h2 class="h2">넘기던 손이<br>멈추는 순간</h2>
    <p>빠르게 넘어가는 스토리 위에 슬로건을 올렸다. 리퀴드 크롬처럼 빛나는 그라데이션 타이포가, 소음 같은 피드 속에서 나만의 순간으로 시선을 옮긴다.</p>
-   <span class="sub">화면 좌우를 탭해 넘기고, 누르고 있으면 멈춰요.</span>
   </div>
   <div class="phone" data-r>
    <div class="ph-screen">
@@ -1445,7 +1433,7 @@ input[type=range]{width:100%;accent-color:var(--ink);min-height:44px}
  </div>
 </section>
 
-<section class="band" id="feed">
+<section class="band" id="feed" data-hd="ink">
  <div class="wrap fd-g">
   <div class="fd-txt" data-r>
    <span class="lab">Instagram feed</span>
@@ -1461,13 +1449,24 @@ input[type=range]{width:100%;accent-color:var(--ink);min-height:44px}
  </div>
 </section>
 
-<section class="outro dark" id="outro" aria-label="Closing">
+<section class="band mob" id="mobile" data-hd="light">
+ <div class="wrap">
+  <div class="sh"><span class="lab">Mobile</span><div><h2 class="h2">손안에서도, 나만의 순간에</h2><p>링 렌즈와 슬로건 인터랙션을 세로 화면에 맞춰 재구성한 모바일 전용 화면.</p></div></div>
+  <div class="mob-g">
+   <img src="assets/mobile_1.webp" width="851" height="1847" alt="모바일 첫 화면: 소음 속 링 렌즈" loading="lazy" data-r>
+   <img src="assets/mobile_2.webp" width="851" height="1847" alt="모바일 키워드 화면: 몰입 링" loading="lazy" data-r>
+   <img src="assets/mobile_3.webp" width="851" height="1847" alt="모바일 슬로건 화면: 링 안의 초록 LOOP" loading="lazy" data-r>
+  </div>
+ </div>
+</section>
+
+<section class="outro dark" id="outro" data-hd="light" aria-label="Closing">
  <div class="o-words" id="oWords" aria-hidden="true"></div>
  <div class="o-center">
   <span class="sub">길게 눌러 소음을 덜어내세요</span>
   <button class="hold" id="hold" type="button" aria-label="길게 눌러 집중하기"><svg viewBox="0 0 132 132" aria-hidden="true"><circle class="hb" cx="66" cy="66" r="52"/><circle class="hp" id="holdP" cx="66" cy="66" r="52" stroke-dasharray="326.73" stroke-dashoffset="326.73"/></svg><span id="holdT">Hold</span></button>
   <h2 class="o-h disp">Focus on<br>your moment.</h2>
-  <p class="o-sub">소음은 줄고, 나만의 순간이 남는다. #FocusOnYourMoment</p>
+  <p class="o-sub">소음은 줄고, 나만의 순간이 남는다.</p>
  </div>
  <div class="o-wm" aria-hidden="true"><svg viewBox="0 0 678 180" class="wm"><use href="#wm"/></svg></div>
  <footer class="o-foot"><span class="lab">LOOP — Focus on your moment.</span><span class="sub">Experience Design 과제로 제작한 캠페인 제안이며, LOOP 공식 사이트가 아닙니다. · Lee Hanbyeol · 2026</span><a class="lab" href="#hero">Back to top ↑</a></footer>
@@ -1605,36 +1604,15 @@ const wmBig=$('#wmBig');
 $$('.lp',wmBig).forEach(p=>{try{p.style.setProperty('--len',Math.ceil(p.getTotalLength()));}catch(e){}});
 const segs=$$('.seg button');
 segs.forEach(b=>b.addEventListener('click',()=>{segs.forEach(s=>s.setAttribute('aria-pressed',s===b));wmBig.classList.toggle('grid',b.dataset.m==='grid');}));
-const symCard=$('.sym-card');symCard.addEventListener('click',()=>symCard.classList.toggle('on'));
 const mv=$('#motionV');
 
 /* colour */
-$$('.sw-i').forEach(b=>b.addEventListener('click',async()=>{const hex=b.dataset.hex;try{await navigator.clipboard.writeText(hex);toast(hex+' 복사됨');}catch(e){toast(hex);}}));
 
 /* type tester */
 const ttIn=$('#ttIn'),ttW=$('#ttW');
 function tt(){const v=ttIn.value.trim()||'Focus on your moment.';$('#ttKr').textContent=v;$('#ttEn').textContent=v;const w=+ttW.value;$('#ttWo').textContent=w;
  $('#ttKr').style.fontWeight=w;$('#gKr').style.fontWeight=w;const hw2=w<350?300:w<600?400:700;$('#ttEn').style.fontWeight=hw2;$('#gEn').style.fontWeight=hw2;}
 ttIn.addEventListener('input',tt);ttW.addEventListener('input',tt);tt();
-
-/* posters tilt */
-$$('[data-tilt]').forEach(f=>{const i=$('.pst-in',f);
- f.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||RM)return;const b=f.getBoundingClientRect();const px=(e.clientX-b.left)/b.width-.5,py=(e.clientY-b.top)/b.height-.5;
-  i.style.transform=`perspective(1000px) rotateY(${(px*14).toFixed(2)}deg) rotateX(${(-py*14).toFixed(2)}deg) scale(1.03)`;i.style.setProperty('--gx',((px+.5)*100).toFixed(1)+'%');i.style.setProperty('--gy',((py+.5)*100).toFixed(1)+'%');f.classList.add('t');});
- f.addEventListener('pointerleave',()=>{i.style.transform='';f.classList.remove('t');});});
-
-/* ooh carousel */
-const tr=$('#oTrack'),figs=$$('figure',tr),oc=$('#oCount');
-const cur=()=>{const c=tr.scrollLeft+tr.clientWidth/2;let best=0,bd=1e9;figs.forEach((f,i)=>{const d=Math.abs(f.offsetLeft+f.offsetWidth/2-c);if(d<bd){bd=d;best=i;}});return best;};
-const goTo=i=>{i=clamp(i,0,figs.length-1);const f=figs[i];tr.scrollTo({left:f.offsetLeft-(tr.clientWidth-f.offsetWidth)/2,behavior:RM?'auto':'smooth'});};
-tr.addEventListener('scroll',()=>{oc.textContent=`${cur()+1} / ${figs.length}`;},{passive:true});
-$('#oPrev').addEventListener('click',()=>goTo(cur()-1));$('#oNext').addEventListener('click',()=>goTo(cur()+1));
-tr.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();goTo(cur()+1);}if(e.key==='ArrowLeft'){e.preventDefault();goTo(cur()-1);}});
-let drag=null;
-tr.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;drag={x:e.clientX,s:tr.scrollLeft};tr.classList.add('drag');tr.setPointerCapture(e.pointerId);});
-tr.addEventListener('pointermove',e=>{if(drag)tr.scrollLeft=drag.s-(e.clientX-drag.x);});
-const endDrag=()=>{if(!drag)return;drag=null;tr.classList.remove('drag');goTo(cur());};
-tr.addEventListener('pointerup',endDrag);tr.addEventListener('pointercancel',endDrag);
 
 /* story */
 const st=$('#story'),frs=$$('.fr',st),sbars=$$('.ph-bars b',st);let si=0,sp=0,paused=false;const DUR=4300;
@@ -1645,10 +1623,14 @@ let pT;st.addEventListener('pointerdown',()=>{pT=setTimeout(()=>paused=true,180)
 st.addEventListener('contextmenu',e=>e.preventDefault());
 
 /* feed rows */
-const fdB=$$('#fdSteps button'),rows=$$('.fd-rows i'),fdP=$('#fdPhone');let fa=-1,fdHold=false;
-const fdSet=i=>{fa=i;fdB.forEach((b,j)=>b.setAttribute('aria-pressed',j===i));fdP.classList.toggle('sel',i>=0);rows.forEach((r2,j)=>r2.classList.toggle('on',j===i));};
-fdB.forEach((b,i)=>{b.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch'){fdHold=true;fdSet(i);}});b.addEventListener('pointerleave',()=>{fdHold=false;});b.addEventListener('click',()=>fdSet(i));b.addEventListener('focus',()=>fdSet(i));});
-setInterval(()=>{if(vis.feed&&!fdHold&&!RM)fdSet((fa+1)%3);},2800);
+const fdB=$$('#fdSteps button'),rows=$$('.fd-rows i'),fdP=$('#fdPhone'),fdG=$('.fd-g');let fa=-1;
+const fdSet=i=>{fa=i;fdB.forEach((b,j)=>b.setAttribute('aria-pressed',j===i));fdP.classList.toggle('sel',i>=0);fdG.classList.toggle('sel',i>=0);rows.forEach((r2,j)=>r2.classList.toggle('on',j===i));};
+[fdB,rows].forEach(list=>list.forEach((el,i)=>{
+ el.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch')fdSet(i);});
+ el.addEventListener('pointerleave',e=>{if(e.pointerType!=='touch')fdSet(-1);});
+ el.addEventListener('click',()=>fdSet(fa===i?-1:i));
+}));
+fdB.forEach((b,i)=>{b.addEventListener('focus',()=>fdSet(i));b.addEventListener('blur',()=>fdSet(-1));});
 
 /* outro hold */
 const hold=$('#hold'),holdP=$('#holdP'),holdT=$('#holdT'),outro=$('#outro');const HC=2*Math.PI*52;let hp=0,holding=false;
@@ -1660,7 +1642,7 @@ hold.addEventListener('contextmenu',e=>e.preventDefault());
 
 /* cursor */
 const curEl=$('#cur');let cx=-99,cy=-99,px=-99,py=-99;
-if(FINE)addEventListener('pointermove',e=>{cx=e.clientX;cy=e.clientY;const t=e.target.closest&&e.target.closest('a,button,input,.kw-i,.pst,.sym-card,.ooh-track');curEl.classList.toggle('big',!!t);},{passive:true});
+if(FINE)addEventListener('pointermove',e=>{cx=e.clientX;cy=e.clientY;const t=e.target.closest&&e.target.closest('a,button,input,.kw-i,.sw-i,.fd-rows i');curEl.classList.toggle('big',!!t);},{passive:true});
 
 /* reveal + visibility */
 const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target);}}),{threshold:.12});
@@ -1671,8 +1653,10 @@ const vo=new IntersectionObserver(es=>es.forEach(e=>{vis[e.target.id]=e.isInters
 ['hero','concept','slogan','social','feed','outro'].forEach(id=>vo.observe($('#'+id)));vo.observe(mv);
 if(RM){mv.removeAttribute('loop');}
 
-/* progress + resize */
-const progC=$('#progC');const PC=2*Math.PI*10;
+/* header colour per section */
+const topEl=$('.top'),hds=$$('[data-hd]');
+function hdr(){let m='light';for(const el of hds){const r=el.getBoundingClientRect();if(r.top<=40&&r.bottom>40)m=el.dataset.hd;}topEl.classList.toggle('ink',m==='ink');}
+/* resize */
 function measure(){W=innerWidth;H=innerHeight;docH=Math.max(1,document.documentElement.scrollHeight-H);hsize();}
 addEventListener('resize',measure);measure();
 addEventListener('load',measure);
@@ -1682,8 +1666,7 @@ let last=performance.now();
 function frame(t){
  const dt=Math.min(64,t-last);last=t;
  if(vis.hero!==false)heroFrame(t);
- slogan();focusText();
- progC.style.strokeDashoffset=(PC*(1-clamp(scrollY/docH,0,1))).toFixed(2);
+ slogan();focusText();hdr();
  if(vis.social&&!paused&&!RM){sp+=dt/DUR;if(sp>=1)stShow(si+1);else sbars[si].style.transform=`scaleX(${sp.toFixed(3)})`;}
  if(!done&&(holding||hp>0)){hp=clamp(hp+(holding?dt/1500:-dt/650),0,1);outro.style.setProperty('--hp',hp.toFixed(3));holdP.style.strokeDashoffset=(HC*(1-hp)).toFixed(2);
   if(hp>=1){done=true;holding=false;outro.classList.add('quiet');holdT.textContent='Again';audio.set();}}
