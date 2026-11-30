@@ -1189,11 +1189,21 @@ input[type=range]{width:100%;accent-color:var(--ink);min-height:44px}
 .im-neck{width:calc(var(--w) * .27);height:calc(var(--w) * .12);margin:0 auto;background:linear-gradient(90deg,#b9bcbc,#eef0f0 22%,#dcdfdf 50%,#eef0f0 78%,#b5b8b8);clip-path:polygon(9% 0,91% 0,100% 100%,0 100%)}
 .im-foot{width:calc(var(--w) * .27);height:calc(var(--w) * .014);margin:0 auto;background:#cfd2d2;border-radius:0 0 4px 4px}
 
-/* footer */
-.foot{background:var(--ink);color:var(--paper);padding:28px var(--pad)}
-.foot .sub{color:#8f8f8f}
-.foot-g{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
-.foot a{min-height:44px;display:flex;align-items:center}
+/* footer: slogan comes into focus, the logotype rises */
+.fin{background:var(--ink);color:var(--paper);padding:clamp(120px,15vw,240px) var(--pad) 28px;overflow:hidden}
+.fin .sub{color:#8f8f8f}
+.fin-c{display:grid;justify-items:center;text-align:center;gap:clamp(20px,2.4vw,32px)}
+.fin-h{font-size:clamp(56px,10vw,184px);line-height:.88}
+.fin-kr{font-size:clamp(17px,1.5vw,22px);font-weight:500;color:#cfcfcf}
+.js .fin-h[data-r],.js .fin-kr[data-r]{transform:none;opacity:.12;filter:blur(14px);transition:filter 1.8s cubic-bezier(.2,.7,.1,1),opacity 1.8s cubic-bezier(.2,.7,.1,1)}
+.js .fin-kr[data-r]{transition-delay:.5s}
+.js .fin-h[data-r].in,.js .fin-kr[data-r].in{opacity:1;filter:none}
+.fin-wm{max-width:1480px;margin:clamp(96px,13vw,200px) auto 0;overflow:hidden}
+.fin-wm svg{width:100%;height:auto;transform:translateY(72%);transition:transform 1.6s cubic-bezier(.2,.7,.1,1)}
+.js .fin-wm[data-r]{opacity:1;transform:none}
+.fin-wm.in svg,html:not(.js) .fin-wm svg{transform:none}
+.fin-foot{display:flex;justify-content:space-between;align-items:center;gap:8px 24px;flex-wrap:wrap;margin-top:36px;padding-top:18px;border-top:1px solid rgba(255,255,255,.18)}
+.fin-foot a{min-height:44px;display:flex;align-items:center}
 
 @media (max-width:960px){
  .top-nav{display:none}
@@ -1428,8 +1438,13 @@ input[type=range]{width:100%;accent-color:var(--ink);min-height:44px}
  </div>
 </section>
 
-<footer class="foot" data-hd="light">
- <div class="wrap foot-g"><span class="lab">LOOP — Focus on your moment.</span><span class="sub">Experience Design 과제로 제작한 캠페인 제안이며, LOOP 공식 사이트가 아닙니다. · Lee Hanbyeol · 2026</span><a class="lab" href="#hero">Back to top ↑</a></div>
+<footer class="fin" id="fin" data-hd="light" aria-label="LOOP — Focus on your moment.">
+ <div class="fin-c">
+  <h2 class="fin-h disp" data-r>Focus on<br>your moment.</h2>
+  <p class="fin-kr" data-r>소음은 줄고, 나만의 순간이 남는다.</p>
+ </div>
+ <div class="fin-wm" data-r aria-hidden="true"><svg viewBox="0 0 678 180" class="wm"><use href="#wm"/></svg></div>
+ <div class="wrap fin-foot"><span class="lab">LOOP — Focus on your moment.</span><span class="sub">Experience Design 과제로 제작한 캠페인 제안이며, LOOP 공식 사이트가 아닙니다. · Lee Hanbyeol · 2026</span><a class="lab" href="#hero">Back to top ↑</a></div>
 </footer>
 </main>
 
