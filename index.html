@@ -1655,17 +1655,21 @@ if(FINE)addEventListener('pointermove',e=>{cx=e.clientX;cy=e.clientY;const t=e.t
 /* reveal + visibility */
 const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target);}}),{threshold:.12});
 $$('[data-r]').forEach(el=>ro.observe(el));
-const vo=new IntersectionObserver(es=>es.forEach(e=>{vis[e.target.id]=e.isIntersecting;
- if(e.target===mv){if(e.isIntersecting&&!RM){const q=mv.play();q&&q.catch&&q.catch(()=>{});}else mv.pause();}
- if(e.target.id==='hero')audio.set();}),{rootMargin:'60px'});
-['hero','concept','slogan','social','feed','outro'].forEach(id=>vo.observe($('#'+id)));vo.observe(mv);
+/* visibility by measuring (works even where IntersectionObserver is throttled) */
+const pend=$$('[data-r]'),watch=['hero','concept','slogan','social','feed','outro'].map(id=>$('#'+id));let mvOn=false;
+function checkVis(){
+ for(let i=pend.length-1;i>=0;i--){const r=pend[i].getBoundingClientRect();if(r.top<H*.94&&r.bottom>0){pend[i].classList.add('in');pend.splice(i,1);}}
+ for(const el of watch){const r=el.getBoundingClientRect(),v=r.bottom>-60&&r.top<H+60;if(vis[el.id]!==v){vis[el.id]=v;if(el.id==='hero')audio.set();}}
+ const mr=mv.getBoundingClientRect(),mvis=mr.bottom>0&&mr.top<H;
+ if(mvis!==mvOn){mvOn=mvis;if(mvis&&!RM){const q=mv.play();q&&q.catch&&q.catch(()=>{});}else mv.pause();}
+ if(mobFrame&&!window.EMB&&!mobFrame.getAttribute('src')){const r=mobFrame.getBoundingClientRect();if(r.top<H+900)mobFrame.src='index.html?embed=1';}
+}
 if(RM){mv.removeAttribute('loop');}
 
 /* mobile phone with the live page inside */
 const mobStage=$('#mobStage'),mobFrame=$('#mobFrame');
 function mobFit(){if(!mobStage)return;const s=Math.min(1,(innerHeight-120)/956.6,(mobStage.parentElement.clientWidth)/440.76);mobStage.style.setProperty('--s',Math.max(.5,s).toFixed(3));}
 if(mobFrame&&!window.EMB){
- const mo=new IntersectionObserver(es=>{if(es[0].isIntersecting){mobFrame.src='index.html?embed=1';mo.disconnect();}},{rootMargin:'800px'});mo.observe(mobFrame);
  mobFrame.addEventListener('pointerenter',()=>document.body.classList.add('in-frame'));
  mobFrame.addEventListener('pointerleave',()=>document.body.classList.remove('in-frame'));
 }
@@ -1674,12 +1678,13 @@ const topEl=$('.top'),hds=$$('[data-hd]');
 function hdr(){let m='light';for(const el of hds){const r=el.getBoundingClientRect();if(r.top<=40&&r.bottom>40)m=el.dataset.hd;}topEl.classList.toggle('ink',m==='ink');}
 /* resize */
 function measure(){W=innerWidth;H=innerHeight;docH=Math.max(1,document.documentElement.scrollHeight-H);hsize();mobFit();}
-addEventListener('resize',measure);measure();
+addEventListener('resize',measure);measure();addEventListener('scroll',()=>checkVis(),{passive:true});
 addEventListener('load',measure);
 
 /* main loop */
-let last=performance.now();
+let last=performance.now(),tick=0;
 function frame(t){
+ if(tick++%8===0)checkVis();
  const dt=Math.min(64,t-last);last=t;
  if(vis.hero!==false)heroFrame(t);
  slogan();focusText();hdr();
