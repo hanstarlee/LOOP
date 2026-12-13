@@ -1741,7 +1741,7 @@ html:not(.js) .fin-k{opacity:1;filter:none;transform:none}
 .fin{padding:clamp(120px,13vw,200px) var(--pad) 28px}
 .fin-s{min-height:0;display:block;padding:0}
 .fin-foot{margin-top:clamp(88px,9vw,150px)}
-.fin-mv{left:0;transform:translateX(0);transition:transform 1.5s cubic-bezier(.37,0,.63,1)}
+.fin-mv{left:0;transform:translateX(0);transition:transform 1s cubic-bezier(.45,0,.2,1)}
 .fin-s.go .fin-mv{left:0;transform:translateX(var(--dx,0px))}
 html:not(.js) .fin-mv{left:0;transform:none;margin-left:auto}
 .fin-k,.fin-s.go .fin-k{opacity:1;filter:none;transform:none;transition:none;min-height:1.5em;white-space:nowrap}
@@ -2342,9 +2342,9 @@ if(finS){const fIn=$('.fin-in',finS),fMv=$('.fin-mv',finS),fT=$('.fin-t',finS),k
  const fDx=()=>finS.style.setProperty('--dx',Math.max(0,fIn.clientWidth-fMv.offsetWidth)+'px');
  const kClear=()=>{kT.forEach(clearTimeout);kT=[];fT.textContent='';finS.classList.remove('typing','typed');};
  const kType=()=>{kClear();if(RM){fT.textContent=kTxt;finS.classList.add('typed');return;}
-  kT.push(setTimeout(()=>finS.classList.add('typing'),1400));
-  [...kTxt].forEach((ch,i)=>kT.push(setTimeout(()=>{fT.textContent+=ch;},1550+i*72)));
-  kT.push(setTimeout(()=>{finS.classList.remove('typing');finS.classList.add('typed');},1550+kTxt.length*72+900));};
+  kT.push(setTimeout(()=>finS.classList.add('typing'),950));
+  [...kTxt].forEach((ch,i)=>kT.push(setTimeout(()=>{fT.textContent+=ch;},1100+i*72)));
+  kT.push(setTimeout(()=>{finS.classList.remove('typing');finS.classList.add('typed');},1100+kTxt.length*72+900));};
  const fg=()=>{const r=fIn.getBoundingClientRect(),h=innerHeight;
   if(!fOn&&r.bottom<=h*.92&&r.bottom>0){fOn=true;fDx();finS.classList.add('go');kType();}
   else if(fOn&&r.top>h){fOn=false;finS.classList.remove('go');kClear();}};
