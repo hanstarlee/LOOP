@@ -1781,34 +1781,24 @@ html:not(.js) .fin-mv{left:0;transform:none;margin-left:auto}
 .kvf:hover::after,.kvf:focus::after,.kvf:hover .kvf-wm,.kvf:focus .kvf-wm,.kvf:hover .kvf-sl,.kvf:focus .kvf-sl{opacity:1}
 .kvf:focus{outline:none}
 
-/* ---------- lock screen (404) until 14:00 KST ---------- */
+/* ---------- lock screen (plain 404) until 14:00 KST ---------- */
 #lock{display:none}
 html.lk{overflow:hidden}
 html.lk body>*:not(#lock):not(#cur):not(svg):not(script){display:none!important}
-html.lk #lock,#lock.fade{display:flex;position:fixed;inset:0;z-index:90;flex-direction:column;background:#f2f2f2;color:#0b0b0b;padding:clamp(20px,3.4vw,48px) var(--pad)}
+html.lk #lock,#lock.fade{display:block;position:fixed;inset:0;z-index:90;background:#fff;color:#000;padding:22px 8px;font-family:"Times New Roman",Times,serif;letter-spacing:normal}
 #lock.fade{opacity:0;transition:opacity .9s cubic-bezier(.4,0,.2,1);pointer-events:none}
-.lk-logo{width:74px;height:auto;fill:#0b0b0b;padding:10px 0;box-sizing:content-box}
-.lk-c{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:18px;padding-bottom:clamp(40px,6vh,80px)}
-.lk-c p{margin:0}
-.lk-404{display:flex;align-items:center;gap:.02em;font-family:var(--disp);font-weight:700;font-size:clamp(132px,24vw,340px);line-height:.8;letter-spacing:-.05em;margin-bottom:clamp(12px,2vw,28px)!important}
-.lk-ring{width:.74em;height:.74em;margin:0 .03em;overflow:visible}
-.lk-gap{transform-origin:50px 50px;animation:lkspin 5s linear infinite}
-@keyframes lkspin{to{transform:rotate(360deg)}}
-.lk-en{font-family:var(--disp);font-weight:700;font-size:18px;letter-spacing:0;text-transform:uppercase}
-.lk-kr{font-size:18px;line-height:1.5;letter-spacing:-.02em}
-.lk-t{display:flex;gap:14px;font-family:var(--disp);font-size:16px;color:#555;font-variant-numeric:tabular-nums;text-transform:uppercase;margin-top:6px!important}
-@media (prefers-reduced-motion:reduce){.lk-gap{animation:none}}
+.lk-h{margin:0 0 22px;text-align:center;font-size:32px;font-weight:700;line-height:1.2;font-family:inherit;letter-spacing:normal}
+.lk-hr{margin:0;border:0;border-top:1px solid #a0a0a0;border-bottom:1px solid #eee}
+.lk-s{margin:14px 0 0;text-align:center;font-family:"Times New Roman",Times,serif;font-size:16px;line-height:1.3;letter-spacing:normal}
+.lk-r{position:absolute;left:0;right:0;bottom:28px;margin:0;text-align:center;font-family:"Courier New",Courier,monospace;font-size:14px;color:#6b6b6b;font-variant-numeric:tabular-nums}
 </style>
 </head>
 <body>
-<div id="lock" role="main" aria-label="LOOP 쇼잉은 2026년 12월 14일 오후 2시에 공개됩니다">
- <svg class="lk-logo" viewBox="0 0 678 180" role="img" aria-label="LOOP"><use href="#wm"/></svg>
- <div class="lk-c">
-  <p class="lk-404" aria-label="404"><span aria-hidden="true">4</span><svg class="lk-ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="41" fill="none" stroke="currentColor" stroke-width="18"/><circle class="lk-gap" cx="50" cy="50" r="41" fill="none" stroke="#f2f2f2" stroke-width="20" stroke-dasharray="26 232"/></svg><span aria-hidden="true">4</span></p>
-  <p class="lk-en">Not found</p>
-  <p class="lk-kr">찾으시는 순간은 아직 오지 않았습니다.<br>오후 2시에 다시 와 주세요.</p>
-  <p class="lk-t"><span>Open 14:00</span><span id="lkT">--:--:--</span></p>
- </div>
+<div id="lock" role="main" aria-label="404 Not Found. LOOP 쇼잉은 2026년 12월 14일 오후 2시에 공개됩니다">
+ <h1 class="lk-h">404 Not Found</h1>
+ <hr class="lk-hr">
+ <p class="lk-s">LOOP/14:00</p>
+ <p class="lk-r">retry in <span id="lkT">--:--:--</span></p>
 </div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="wm" viewBox="0 0 678 180"><path d="M 6.915,171.22 L 6.915,8.78 L 25.585,8.78 L 25.585,153.55 L 115.451,153.55 L 115.451,171.22 L 6.915,171.22 Z"/><path d="M 218.483,173.18 C 206.036,173.18 194.668,171.06 184.379,166.8 C 174.09,162.55 165.211,156.58 157.743,148.89 C 150.441,141.2 144.798,132.37 140.815,122.39 C 136.832,112.25 134.841,101.45 134.841,90 C 134.841,78.38 136.832,67.59 140.815,57.61 C 144.798,47.63 150.441,38.8 157.743,31.11 C 165.211,23.42 174.09,17.45 184.379,13.2 C 194.668,8.94 206.036,6.82 218.483,6.82 C 230.93,6.82 242.298,8.94 252.587,13.2 C 262.877,17.45 271.673,23.42 278.975,31.11 C 286.443,38.8 292.168,47.63 296.151,57.61 C 300.134,67.59 302.126,78.38 302.126,90 C 302.126,101.45 300.134,112.25 296.151,122.39 C 292.168,132.37 286.443,141.2 278.975,148.89 C 271.673,156.58 262.877,162.55 252.587,166.8 C 242.298,171.06 230.93,173.18 218.483,173.18 Z M 218.483,155.27 C 231.926,155.27 243.46,152.41 253.085,146.68 C 262.877,140.79 270.345,132.94 275.49,123.13 C 280.8,113.15 283.455,102.1 283.455,90 C 283.455,77.73 280.8,66.69 275.49,56.87 C 270.345,47.06 262.877,39.29 253.085,33.56 C 243.46,27.67 231.926,24.73 218.483,24.73 C 205.207,24.73 193.673,27.67 183.881,33.56 C 174.09,39.29 166.539,47.06 161.228,56.87 C 156.083,66.69 153.511,77.73 153.511,90 C 153.511,102.1 156.083,113.15 161.228,123.13 C 166.539,132.94 174.09,140.79 183.881,146.68 C 193.673,152.41 205.207,155.27 218.483,155.27 Z"/><path d="M 415.558,173.18 C 403.111,173.18 391.743,171.06 381.454,166.8 C 371.165,162.55 362.286,156.58 354.818,148.89 C 347.516,141.2 341.873,132.37 337.89,122.39 C 333.907,112.25 331.916,101.45 331.916,90 C 331.916,78.38 333.907,67.59 337.89,57.61 C 341.873,47.63 347.516,38.8 354.818,31.11 C 362.286,23.42 371.165,17.45 381.454,13.2 C 391.743,8.94 403.111,6.82 415.558,6.82 C 428.005,6.82 439.373,8.94 449.663,13.2 C 459.952,17.45 468.748,23.42 476.05,31.11 C 483.518,38.8 489.243,47.63 493.23,57.61 C 497.21,67.59 499.2,78.38 499.2,90 C 499.2,101.45 497.21,112.25 493.23,122.39 C 489.243,132.37 483.518,141.2 476.05,148.89 C 468.748,156.58 459.952,162.55 449.663,166.8 C 439.373,171.06 428.005,173.18 415.558,173.18 Z M 415.558,155.27 C 429.001,155.27 440.535,152.41 450.16,146.68 C 459.952,140.79 467.42,132.94 472.565,123.13 C 477.875,113.15 480.531,102.1 480.531,90 C 480.531,77.73 477.875,66.69 472.565,56.87 C 467.42,47.06 459.952,39.29 450.16,33.56 C 440.535,27.67 429.001,24.73 415.558,24.73 C 402.282,24.73 390.748,27.67 380.956,33.56 C 371.165,39.29 363.614,47.06 358.303,56.87 C 353.158,66.69 350.586,77.73 350.586,90 C 350.586,102.1 353.158,113.15 358.303,123.13 C 363.614,132.94 371.165,140.79 380.956,146.68 C 390.748,152.41 402.282,155.27 415.558,155.27 Z"/><path d="M 532.45,171.22 L 532.45,8.78 L 614.33,8.78 C 631.92,8.78 645.78,13.52 655.9,23.01 C 666.02,32.34 671.08,45.01 671.08,61.04 C 671.08,77.08 666.02,89.84 655.9,99.32 C 645.78,108.65 631.92,113.31 614.33,113.31 L 551.12,113.31 L 551.12,171.22 L 532.45,171.22 Z M 551.12,96.13 L 613.08,96.13 C 626.03,96.13 635.82,93.03 642.46,86.81 C 649.1,80.59 652.41,72 652.41,61.04 C 652.41,50.25 649.1,41.74 642.46,35.53 C 635.82,29.31 626.03,26.2 613.08,26.2 L 551.12,26.2 L 551.12,96.13 Z"/></symbol></svg>
 
@@ -2401,13 +2391,13 @@ $$('.top-logo,.fin-foot a[href="#hero"]').forEach(a=>a.addEventListener('click',
 </script>
 <script>
 /* lock until 14:00 KST: checked against the server clock (HTTP Date header), opens by itself */
-(function(){var html=document.documentElement,OPEN=window.LOOP_OPEN,off=0,lock=document.getElementById('lock'),t=document.getElementById('lkT'),done=false;
+(function(){var T0=document.title,html=document.documentElement,OPEN=window.LOOP_OPEN,off=0,lock=document.getElementById('lock'),t=document.getElementById('lkT'),done=false;
  if(!lock)return;
  if(Date.now()>OPEN+36e5&&!html.classList.contains('lk')){lock.remove();return;}
  function p(n){return String(n).padStart(2,'0');}
- function unlock(){if(done)return;done=true;lock.classList.add('fade');requestAnimationFrame(function(){html.classList.remove('lk');scrollTo(0,0);dispatchEvent(new Event('resize'));if(window.__heroPlay)window.__heroPlay();});setTimeout(function(){lock.remove();},1000);}
+ function unlock(){if(done)return;done=true;document.title=T0;lock.classList.add('fade');requestAnimationFrame(function(){html.classList.remove('lk');scrollTo(0,0);dispatchEvent(new Event('resize'));if(window.__heroPlay)window.__heroPlay();});setTimeout(function(){lock.remove();},1000);}
  function tick(){var now=Date.now()+off,d=OPEN-now;if(d<=0){unlock();return;}
-  html.classList.add('lk');t.textContent=p(Math.floor(d/36e5))+':'+p(Math.floor(d%36e5/6e4))+':'+p(Math.floor(d%6e4/1e3));
+  html.classList.add('lk');document.title='404 Not Found';t.textContent=p(Math.floor(d/36e5))+':'+p(Math.floor(d%36e5/6e4))+':'+p(Math.floor(d%6e4/1e3));
   setTimeout(tick,1000-(now%1000)+5);}
  var go=function(){tick();};
  fetch(location.href.split('#')[0],{method:'HEAD',cache:'no-store'}).then(function(r){var d=Date.parse(r.headers.get('Date')||'');if(d)off=d-Date.now();}).catch(function(){}).then(go,go);
