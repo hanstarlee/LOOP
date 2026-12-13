@@ -2173,9 +2173,12 @@ const vis={};
 /* hero: logo motion, replays when you come back up */
 const hv=$('#hero'),heroV=$('#heroV');
 function heroEnd(){hv.classList.add('done','sl');}
-function heroPlay(){hv.classList.remove('done','sl');if(RM){heroShowEnd();return;}try{heroV.currentTime=0;}catch(e){}const q=heroV.play();if(q&&q.catch)q.catch(heroShowEnd);}
+let heroT;
+function heroPlay(){clearTimeout(heroT);hv.classList.remove('done','sl');if(RM){heroShowEnd();return;}try{heroV.currentTime=0;}catch(e){}const q=heroV.play();if(q&&q.catch)q.catch(heroShowEnd);}
 function heroShowEnd(){const go=()=>{try{heroV.currentTime=Math.max(0,heroV.duration-.05);}catch(e){}heroEnd();};if(heroV.readyState>=1)go();else heroV.addEventListener('loadedmetadata',go,{once:true});}
-heroV.addEventListener('ended',heroEnd);heroV.addEventListener('timeupdate',()=>{if(heroV.currentTime>3.05)hv.classList.add('sl');});
+heroV.addEventListener('ended',()=>{heroEnd();if(RM)return;clearTimeout(heroT);
+ heroT=setTimeout(()=>{if(!vis.hero)return;try{heroV.pause();heroV.currentTime=0;}catch(e){}hv.classList.remove('done','sl');
+  heroT=setTimeout(()=>{if(!vis.hero)return;const q=heroV.play();if(q&&q.catch)q.catch(heroShowEnd);},700);},3000);});heroV.addEventListener('timeupdate',()=>{if(heroV.currentTime>3.05)hv.classList.add('sl');});
 heroPlay();
 
 /* overview: words come into focus */
