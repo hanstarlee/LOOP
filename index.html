@@ -1772,6 +1772,13 @@ html:not(.js) .fin-mv{left:0;transform:none;margin-left:auto}
 .mob-stage{margin-bottom:calc(var(--mobO,440px) * -1);position:relative;z-index:2}
 .mob-phone iframe{border-radius:0;-webkit-mask:url(assets/phone_screen_mask.png) 0 0/100% 100% no-repeat;mask:url(assets/phone_screen_mask.png) 0 0/100% 100% no-repeat}
 #store{z-index:1;padding-top:calc(var(--mobO,440px) + clamp(128px,12vw,220px))}
+
+/* key visual: plain image; logo + slogan over a dim layer only on hover / tap */
+.kvf::after{content:"";position:absolute;inset:0;background:rgba(10,10,10,.38);opacity:0;transition:opacity .6s cubic-bezier(.4,0,.2,1);pointer-events:none;z-index:1}
+.kvf-wm,.kvf-sl{z-index:2;opacity:0;transition:opacity .6s cubic-bezier(.4,0,.2,1)}
+.kvf-sl{transition:opacity .6s cubic-bezier(.4,0,.2,1) .08s}
+.kvf:hover::after,.kvf:focus::after,.kvf:hover .kvf-wm,.kvf:focus .kvf-wm,.kvf:hover .kvf-sl,.kvf:focus .kvf-sl{opacity:1}
+.kvf:focus{outline:none}
 </style>
 </head>
 <body>
@@ -2044,7 +2051,7 @@ html:not(.js) .fin-mv{left:0;transform:none;margin-left:auto}
 <section class="band" id="kv" data-hd="ink">
  <div class="wrap">
   <div class="sh"><span class="lab">Key visual</span><div><h2 class="h2">소음이 줄어들고, 나에게 집중하는 순간</h2><p>캠페인의 모든 접점에서 기준이 되는 이미지.</p></div></div>
-  <figure class="kvf" data-r>
+  <figure class="kvf" data-r tabindex="0" aria-label="키비주얼: 마우스를 올리면 로고와 슬로건이 나타남">
    <img src="assets/hero.jpg" width="1920" height="1080" alt="하늘 아래 웃는 세 사람, 귀에 각각 올리브·블루·레드 LOOP" loading="lazy">
    <svg class="wm kvf-wm" viewBox="0 0 678 180" aria-label="LOOP"><use href="#wm"/></svg>
    <p class="kvf-sl disp" aria-hidden="true">Focus on your moment.</p>
