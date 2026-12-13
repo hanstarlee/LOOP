@@ -1726,6 +1726,32 @@ html:not(.js) .fin-k{opacity:1;filter:none;transform:none}
  .fin-k{position:static;margin-top:28px}
 }
 @media (prefers-reduced-motion:reduce){.fin-mv,.fin-k{transition:none}}
+
+/* ---------- v15: closing tighter, calm slide + typing, centred core values, tighter chapter gaps ---------- */
+/* chapter divider blocks hidden: kept only as anchors for the contents links and the header chapter label */
+.chm{height:0;padding:0;margin:0;overflow:hidden;border:0}
+.chm-r{display:none}
+.chm+.band:not(.dark):not(.msg-b){padding-top:clamp(80px,11vw,168px)}
+.cv-g{gap:clamp(24px,4vw,72px)}
+.cv{justify-items:center;text-align:center;gap:10px}
+.cv svg{width:min(100%,220px);margin:0 auto clamp(16px,2vw,28px)}
+.cv p{color:inherit;max-width:22em}
+.ig{display:flex;justify-content:center;align-items:flex-start;gap:clamp(64px,11vw,220px)}
+.ig-c{flex:none}
+.fin{padding:clamp(120px,13vw,200px) var(--pad) 28px}
+.fin-s{min-height:0;display:block;padding:0}
+.fin-foot{margin-top:clamp(88px,9vw,150px)}
+.fin-mv{left:0;transform:translateX(0);transition:transform .8s cubic-bezier(.25,1,.5,1)}
+.fin-s.go .fin-mv{left:0;transform:translateX(var(--dx,0px))}
+html:not(.js) .fin-mv{left:0;transform:none;margin-left:auto}
+.fin-k,.fin-s.go .fin-k{opacity:1;filter:none;transform:none;transition:none;min-height:1.5em;white-space:nowrap}
+.fin-c{display:inline-block;width:2px;height:1.05em;margin-left:3px;vertical-align:-.15em;background:#fff;opacity:0}
+.fin-s.typing .fin-c{opacity:1;animation:caret .9s steps(1) infinite}
+@keyframes caret{50%{opacity:0}}
+@media (max-width:640px){
+ .ig{flex-direction:column;align-items:center;gap:48px}
+ .fin-k{white-space:normal}
+}
 </style>
 </head>
 <body>
@@ -1846,12 +1872,12 @@ html:not(.js) .fin-k{opacity:1;filter:none;transform:none}
 
 <section class="chm" id="ch3" data-hd="ink" data-ch="03" data-name="Brand Language"><div class="wrap chm-r"><span>03</span><span>Brand Language</span></div></section>
 
-<section class="band dark" id="values" data-hd="light">
+<section class="band" id="values" data-hd="ink">
  <div class="wrap">
   <div class="sh"><span class="lab">Core value</span><div><h2 class="h2">조절하고, 집중하고, 표현한다</h2></div></div>
   <div class="cv-g">
-   <div class="cv" data-r><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="76" fill="none" stroke="#3a3a3a" stroke-width="30"/><circle class="rot" cx="100" cy="100" r="76" fill="none" stroke="var(--red)" stroke-width="30" stroke-dasharray="300 478" stroke-linecap="butt"/></svg><h3 class="disp">Control</h3><span class="sub">조절</span><p>상황에 맞게 소리의 크기를 스스로 조절한다.</p></div>
-   <div class="cv" data-r><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="88" fill="none" stroke="#3a3a3a" stroke-width="2"/><circle cx="100" cy="100" r="62" fill="none" stroke="#5a5a5a" stroke-width="2"/><circle cx="100" cy="100" r="36" fill="none" stroke="var(--blue)" stroke-width="22"/></svg><h3 class="disp">Focus</h3><span class="sub">집중</span><p>불필요한 자극을 줄여 중요한 순간에 집중한다.</p></div>
+   <div class="cv" data-r><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="76" fill="none" stroke="#dedede" stroke-width="30"/><circle class="rot" cx="100" cy="100" r="76" fill="none" stroke="var(--red)" stroke-width="30" stroke-dasharray="300 478" stroke-linecap="butt"/></svg><h3 class="disp">Control</h3><span class="sub">조절</span><p>상황에 맞게 소리의 크기를 스스로 조절한다.</p></div>
+   <div class="cv" data-r><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="88" fill="none" stroke="#d4d4d4" stroke-width="2"/><circle cx="100" cy="100" r="62" fill="none" stroke="#b9b9b9" stroke-width="2"/><circle cx="100" cy="100" r="36" fill="none" stroke="var(--blue)" stroke-width="22"/></svg><h3 class="disp">Focus</h3><span class="sub">집중</span><p>불필요한 자극을 줄여 중요한 순간에 집중한다.</p></div>
    <div class="cv" data-r><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="70" cy="80" r="46" fill="none" stroke="var(--red)" stroke-width="16"/><circle cx="130" cy="80" r="46" fill="none" stroke="var(--blue)" stroke-width="16"/><circle cx="100" cy="132" r="46" fill="none" stroke="var(--olive)" stroke-width="16"/></svg><h3 class="disp">Expression</h3><span class="sub">표현</span><p>원형 디자인과 컬러로 나의 취향을 드러낸다.</p></div>
   </div>
  </div>
@@ -2044,7 +2070,7 @@ html:not(.js) .fin-k{opacity:1;filter:none;transform:none}
 </section>
 <section class="band" id="social" data-hd="ink">
  <div class="wrap">
-  <div class="sh"><span class="lab">Instagram</span><div><p>스토리와 피드에 슬로건과 메인 컬러를 이어, 소음이 줄고 나만의 순간이 남는 흐름을 만들었다.</p></div></div>
+  <div class="sh"><span class="lab">Instagram</span></div>
   <div class="ig">
    <figure class="ig-c" data-r>
     <div class="phone">
@@ -2061,11 +2087,11 @@ html:not(.js) .fin-k{opacity:1;filter:none;transform:none}
     </div>
     <div class="ph-bottom"><span class="msg">Send message...</span><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/></svg><svg viewBox="0 0 24 24"><path d="M21 3L3 10.5l7 2.5 2.5 7L21 3zM10 13l5-5"/></svg></div>
    </div>
-    <figcaption><span class="lab">Story</span></figcaption>
+    
    </figure>
    <figure class="ig-c fd-g" data-r>
     <div class="fd-phone" id="fdPhone"><img src="assets/feed_ph.webp" width="812" height="1751" alt="LOOP 인스타그램 프로필과 3×3 피드: LOOP 그래픽, 키비주얼 사진, 서로 다른 인물의 귀 착용 클로즈업이 번갈아 배치됨"><div class="fd-rows"><i></i><i></i><i></i></div></div>
-    <figcaption><span class="lab">Feed</span></figcaption>
+    
    </figure>
   </div>
  </div>
@@ -2114,7 +2140,7 @@ html:not(.js) .fin-k{opacity:1;filter:none;transform:none}
   <div class="fin-s" id="finS">
    <div class="wrap fin-in">
     <h2 class="fin-big disp"><span class="fin-l1">Focus on</span> <span class="fin-mv">Your<br>moment.</span></h2>
-    <p class="fin-k">소음은 흐리게, 소중한 순간은 선명하게.</p>
+    <p class="fin-k" aria-label="소음은 흐리게, 소중한 순간은 선명하게."><span class="fin-t" aria-hidden="true">소음은 흐리게, 소중한 순간은 선명하게.</span><i class="fin-c" aria-hidden="true"></i></p>
    </div>
   </div>
   <div class="wrap fin-foot"><span class="lab">LOOP</span><span class="sub">Experience Design 과제로 제작한 캠페인 제안이며, LOOP 공식 사이트가 아닙니다. · Lee Hanbyeol · 2026</span><a class="lab" href="#hero">Back to top ↑</a></div>
@@ -2299,7 +2325,17 @@ requestAnimationFrame(frame);
 
 /* ending: YOUR MOMENT. slides over once the frame is in view */
 const finS=document.getElementById('finS');
-if(finS){const fg=()=>{const r=finS.getBoundingClientRect(),h=innerHeight;if(r.top<=h*.2&&r.bottom>=h*.5)finS.classList.add('go');else if(r.top>h*.55)finS.classList.remove('go');};addEventListener('scroll',fg,{passive:true});addEventListener('resize',fg);fg();}
+if(finS){const fIn=$('.fin-in',finS),fMv=$('.fin-mv',finS),fT=$('.fin-t',finS),kTxt=fT.textContent;let fOn=false,kT=[];fT.textContent='';
+ const fDx=()=>finS.style.setProperty('--dx',Math.max(0,fIn.clientWidth-fMv.offsetWidth)+'px');
+ const kClear=()=>{kT.forEach(clearTimeout);kT=[];fT.textContent='';finS.classList.remove('typing','typed');};
+ const kType=()=>{kClear();if(RM){fT.textContent=kTxt;finS.classList.add('typed');return;}
+  kT.push(setTimeout(()=>finS.classList.add('typing'),650));
+  [...kTxt].forEach((ch,i)=>kT.push(setTimeout(()=>{fT.textContent+=ch;},780+i*72)));
+  kT.push(setTimeout(()=>{finS.classList.remove('typing');finS.classList.add('typed');},780+kTxt.length*72+900));};
+ const fg=()=>{const r=fIn.getBoundingClientRect(),h=innerHeight;
+  if(!fOn&&r.bottom<=h*.92&&r.bottom>0){fOn=true;fDx();finS.classList.add('go');kType();}
+  else if(fOn&&r.top>h){fOn=false;finS.classList.remove('go');kClear();}};
+ fDx();addEventListener('resize',()=>{fDx();});addEventListener('scroll',fg,{passive:true});fg();}
 /* logo + back to top: jump to the top and replay the logo motion */
 $$('.top-logo,.fin-foot a[href="#hero"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();try{scrollTo({top:0,left:0,behavior:'instant'});}catch(_){scrollTo(0,0);}if(scrollY>0){const de=document.documentElement;de.style.scrollBehavior='auto';scrollTo(0,0);setTimeout(()=>de.style.scrollBehavior='',50);}vis.hero=true;heroPlay();if(history.replaceState)history.replaceState(null,'',location.pathname+location.search);}));
 }
