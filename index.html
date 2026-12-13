@@ -1671,6 +1671,34 @@ input[type=range]{width:100%;accent-color:var(--ink);min-height:44px}
  .ig{grid-template-columns:minmax(0,1fr);gap:56px}
  .bt th{width:36%}
 }
+
+/* ---------- v13: breathing room under chapter markers, framed KV, collage mockups ---------- */
+:root{--rad:clamp(12px,1.4vw,24px)}
+.chm{padding-bottom:clamp(48px,6vw,96px)}
+.chm+.band:not(.dark):not(.msg-b){padding-top:clamp(32px,4vw,72px)}
+.kvf{position:relative;margin:clamp(48px,5vw,88px) 0 0;border-radius:var(--rad);overflow:hidden;background:#ddd;color:#fff;container-type:inline-size}
+.kvf img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.kvf-wm{position:absolute;left:50%;top:6.5%;width:6.4cqw;transform:translateX(-50%);color:#fff}
+.kvf-sl{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);margin:0;text-align:center;font-size:3.6cqw;line-height:1;text-shadow:0 2px 24px rgba(0,0,0,.25)}
+.clg{display:grid;grid-template-columns:minmax(0,41.4fr) minmax(0,52fr);column-gap:6.5%;row-gap:clamp(16px,3.2vw,56px);align-items:center;margin-top:clamp(48px,5vw,88px)}
+.clg+.clg{margin-top:clamp(72px,8vw,144px)}
+.clg figure{margin:0;border-radius:var(--rad);overflow:hidden;background:#e6e6e6}
+.clg img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.clg figure:hover img{transform:scale(1.03)}
+.clg-a{grid-column:1;grid-row:1/3}
+.clg-b{grid-column:2;grid-row:1}
+.clg-c{grid-column:2;grid-row:2;width:65.4%;align-self:start}
+.clg-b{align-self:end}
+.clg.rev{grid-template-columns:minmax(0,52fr) minmax(0,41.4fr)}
+.clg.rev .clg-a{grid-column:2}
+.clg.rev .clg-b,.clg.rev .clg-c{grid-column:1}
+.clg.rev .clg-c{justify-self:end}
+@media (max-width:640px){
+ .clg,.clg.rev{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px;row-gap:12px}
+ .clg .clg-b,.clg.rev .clg-b{grid-column:1/-1;grid-row:1}
+ .clg .clg-a,.clg.rev .clg-a{grid-column:1;grid-row:2}
+ .clg .clg-c,.clg.rev .clg-c{grid-column:2;grid-row:2;width:100%}
+}
 </style>
 </head>
 <body>
@@ -1944,45 +1972,35 @@ input[type=range]{width:100%;accent-color:var(--ink);min-height:44px}
 
 <section class="chm" id="ch6" data-hd="ink" data-ch="06" data-name="Key Visual"><div class="wrap chm-r"><span>06</span><span>Key Visual</span></div></section>
 
-<section class="band dark" id="kv" data-hd="light" style="padding-bottom:clamp(40px,5vw,72px)">
+<section class="band" id="kv" data-hd="ink">
  <div class="wrap">
-  <div class="sh"><span class="lab">Key visual</span><div><h2 class="h2">세 사람, 세 개의 링, 하나의 순간</h2><p>캠페인의 모든 접점에서 기준이 되는 이미지. 번호를 눌러 구성 요소를 볼 수 있다.</p></div></div>
+  <div class="sh"><span class="lab">Key visual</span><div><h2 class="h2">소음이 줄어들고, 나에게 집중하는 순간</h2><p>캠페인의 모든 접점에서 기준이 되는 이미지.</p></div></div>
+  <figure class="kvf" data-r>
+   <img src="assets/hero.jpg" width="1920" height="1080" alt="하늘 아래 웃는 세 사람, 귀에 각각 올리브·블루·레드 LOOP" loading="lazy">
+   <svg class="wm kvf-wm" viewBox="0 0 678 180" aria-label="LOOP"><use href="#wm"/></svg>
+   <p class="kvf-sl disp" aria-hidden="true">Focus on your moment.</p>
+  </figure>
  </div>
 </section>
-<section class="kv" data-hd="light" aria-label="메인 키비주얼">
- <img src="assets/hero.jpg" width="1920" height="1080" alt="하늘 아래 웃는 세 사람, 귀에 각각 올리브·블루·레드 LOOP" loading="lazy">
- <svg class="wm kv-wm" viewBox="0 0 678 180" aria-label="LOOP"><use href="#wm"/></svg>
- <p class="kv-sl disp" aria-hidden="true">Focus on your moment.</p>
-  <button class="pin " type="button" style="--x:0.62;--y:0.12" aria-expanded="false" aria-label="1. Low angle · Sky"><span>1</span><span class="pin-c" role="tooltip"><b>Low angle · Sky</b>하늘을 배경으로 올려다본 낮은 앵글. 일상의 소음에서 벗어난 해방감을 담는다.</span></button>
-  <button class="pin " type="button" style="--x:0.53;--y:0.44" aria-expanded="false" aria-label="2. Three LOOPs"><span>2</span><span class="pin-c" role="tooltip"><b>Three LOOPs</b>세 사람이 각자 다른 컬러의 LOOP를 착용한다. 각자의 방식으로 몰입하는 개성.</span></button>
-  <button class="pin up" type="button" style="--x:0.46;--y:0.78" aria-expanded="false" aria-label="3. Deep primary"><span>3</span><span class="pin-c" role="tooltip"><b>Deep primary</b>의상의 레드·블루·올리브가 캠페인 컬러와 그대로 이어진다.</span></button>
-  <button class="pin " type="button" style="--x:0.1;--y:0.34" aria-expanded="false" aria-label="4. Motion"><span>4</span><span class="pin-c" role="tooltip"><b>Motion</b>흩날리는 머리칼과 웃음, 움직임 속에서 포착한 몰입의 순간.</span></button>
-</section>
-<section class="band" id="apply" data-hd="ink">
- <div class="wrap">
-  <div class="sh"><span class="lab">Application</span><div><h2 class="h2">하나의 규칙, 여러 개의 화면</h2><p>로고는 상단 중앙, 슬로건은 정중앙. 비율이 달라도 얼굴과 링이 중심에 오도록 크롭한다.</p></div></div>
-  <div class="ap-g"><figure class="ap bb" data-r><div class="ap-c"><img src="assets/hero.jpg" alt="" loading="lazy" style="object-position:50% 40%"><svg class="wm apw" style="top:7%" viewBox="0 0 678 180" aria-hidden="true"><use href="#wm"/></svg><span class="s">Focus on your moment.</span><i class="gd2"></i></div><figcaption><span class="lab">Billboard 16:9</span><span class="sub">전광판 · 웹 메인</span></figcaption></figure><figure class="ap ps" data-r><div class="ap-c"><img src="assets/car.jpg" alt="" loading="lazy" style="object-position:30% 40%"><svg class="wm apw" style="top:6%" viewBox="0 0 678 180" aria-hidden="true"><use href="#wm"/></svg><span class="s">Focus on your moment.</span><i class="gd2"></i></div><figcaption><span class="lab">Poster 2:3</span><span class="sub">포스터</span></figcaption></figure><figure class="ap st2" data-r><div class="ap-c"><img src="assets/green.jpg" alt="" loading="lazy" style="object-position:58% 40%"><svg class="wm apw" style="top:9%" viewBox="0 0 678 180" aria-hidden="true"><use href="#wm"/></svg><span class="s">Focus on your moment.</span><i class="gd2"></i></div><figcaption><span class="lab">Story 9:16</span><span class="sub">인스타 스토리</span></figcaption></figure><figure class="ap fd" data-r><div class="ap-c"><img src="assets/trio.jpg" alt="" loading="lazy" style="object-position:20% 30%"><svg class="wm apw" style="top:8%" viewBox="0 0 678 180" aria-hidden="true"><use href="#wm"/></svg><span class="s">Focus on your moment.</span><i class="gd2"></i></div><figcaption><span class="lab">Feed 1:1</span><span class="sub">인스타 피드</span></figcaption></figure><figure class="ap fd2" data-r><div class="ap-c"><img src="assets/trio.jpg" alt="" loading="lazy" style="object-position:86% 20%"><svg class="wm apw" style="top:8%" viewBox="0 0 678 180" aria-hidden="true"><use href="#wm"/></svg><span class="s">Focus on your moment.</span><i class="gd2"></i></div><figcaption><span class="lab">Feed 1:1</span><span class="sub">인스타 피드</span></figcaption></figure></div>
- </div>
-</section>
-
 <section class="chm" id="ch7" data-hd="ink" data-ch="07" data-name="Contents &amp; Mockup"><div class="wrap chm-r"><span>07</span><span>Contents &amp; Mockup</span></div></section>
 
-<section class="band dark" id="package" data-hd="light">
+<section class="band" id="package" data-hd="ink">
  <div class="wrap">
   <div class="sh"><span class="lab">Packaging · Signage</span><div><h2 class="h2">손에 쥐는 순간부터, 거리의 사인까지</h2><p>메인 컬러와 링, 로고를 패키지와 사이니지에 그대로 옮겼다.</p></div></div>
+  <div class="clg" aria-label="패키지 목업">
+   <figure class="clg-a" data-r><img src="assets/mock_pkg_flatlay.jpg" width="1920" height="1080" alt="위에서 내려다본 LOOP 패키지 3종 플랫레이 목업" loading="lazy"></figure>
+   <figure class="clg-b" data-r><img src="assets/mock_pkg_lineup.jpg" width="1920" height="1080" alt="빨강, 파랑, 올리브 세 가지 LOOP 패키지 박스가 나란히 선 목업" loading="lazy"></figure>
+   <figure class="clg-c" data-r><img src="assets/mock_pkg_stack.jpg" width="1920" height="1080" alt="눕혀 쌓은 LOOP 패키지와 세워 둔 파란 패키지 목업" loading="lazy"></figure>
+  </div>
+  <div class="clg rev" aria-label="사이니지 목업">
+   <figure class="clg-a" data-r><img src="assets/mock_sign_banner.jpg" width="1920" height="1080" alt="천장에서 늘어뜨린 LOOP 패브릭 배너 3종" loading="lazy"></figure>
+   <figure class="clg-b" data-r><img src="assets/mock_sign_totem.jpg" width="1920" height="1080" alt="창으로 들어온 빛 속에 선 LOOP 토템 사인 3종" loading="lazy"></figure>
+   <figure class="clg-c" data-r><img src="assets/mock_sign_blade.jpg" width="1920" height="1080" alt="건물 외벽에 걸린 원형 LOOP 돌출 사인" loading="lazy"></figure>
+  </div>
  </div>
 </section>
 
-<section class="full" data-hd="ink" aria-label="패키지와 사이니지 목업">
- <img src="assets/mock_pkg_lineup.jpg" width="1920" height="1080" alt="빨강, 파랑, 올리브 세 가지 LOOP 패키지 박스가 나란히 선 목업" loading="lazy">
- <img src="assets/mock_pkg_stack.jpg" width="1920" height="1080" alt="눕혀 쌓은 LOOP 패키지와 세워 둔 파란 패키지 목업" loading="lazy">
- <img src="assets/mock_pkg_flatlay.jpg" width="1920" height="1080" alt="위에서 내려다본 LOOP 패키지 3종 플랫레이 목업" loading="lazy">
- <img src="assets/mock_sign_totem.jpg" width="1920" height="1080" alt="창으로 들어온 빛 속에 선 LOOP 토템 사인 3종" loading="lazy">
- <img src="assets/mock_sign_banner.jpg" width="1920" height="1080" alt="천장에서 늘어뜨린 LOOP 패브릭 배너 3종" loading="lazy">
- <img src="assets/mock_sign_blade.jpg" width="1920" height="1080" alt="건물 외벽에 걸린 원형 LOOP 돌출 사인" loading="lazy">
-</section>
-
-<section class="band dark" id="campaign" data-hd="light">
+<section class="band" id="campaign" data-hd="ink">
  <div class="wrap">
   <div class="sh"><span class="lab">Poster</span><div><h2 class="h2">세 장의 포스터, 세 개의 순간</h2><p>세 장의 포스터에 같은 시각 언어를 적용했다.</p></div></div>
  </div>
