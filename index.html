@@ -1767,10 +1767,11 @@ html:not(.js) .fin-mv{left:0;transform:none;margin-left:auto}
 .stat-n small:first-child{margin:0 .1em 0 0}
 
 /* ---------- v17: phone straddles the red band and the flagship store band ---------- */
-.mob{z-index:2;padding:clamp(64px,7vw,120px) var(--pad) 0}
+.mob{z-index:2;padding:clamp(120px,11vw,200px) var(--pad) 0}
 .mob-g{grid-template-columns:minmax(0,1fr);justify-items:center}
 .mob-stage{margin-bottom:calc(var(--mobO,440px) * -1);position:relative;z-index:2}
-#store{z-index:1;padding-top:calc(var(--mobO,440px) + clamp(64px,7vw,120px))}
+.mob-phone iframe{border-radius:0;-webkit-mask:url(assets/phone_screen_mask.png) 0 0/100% 100% no-repeat;mask:url(assets/phone_screen_mask.png) 0 0/100% 100% no-repeat}
+#store{z-index:1;padding-top:calc(var(--mobO,440px) + clamp(128px,12vw,220px))}
 </style>
 </head>
 <body>
@@ -2117,7 +2118,7 @@ html:not(.js) .fin-mv{left:0;transform:none;margin-left:auto}
 
 <section class="band webhd" id="webhd" data-hd="ink">
  <div class="wrap">
-  <div class="sh" style="padding-bottom:0"><span class="lab">Web / App</span><div><h2 class="h2">화면 안에서 직접 조작하는 캠페인 사이트</h2><p>캠페인 웹사이트를 아이맥과 모바일 화면에 그대로 넣었다.</p></div></div>
+  <div class="sh" style="padding-bottom:0"><span class="lab">Web / App</span><div><h2 class="h2">화면 안에서 직접 조작하는 캠페인 사이트</h2><p>선명해지는 순간을 직접 체험해볼 수 있는 인터랙티브 캠페인 사이트</p></div></div>
  </div>
 </section>
 
