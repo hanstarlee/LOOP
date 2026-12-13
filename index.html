@@ -1593,8 +1593,10 @@ input[type=range]{width:100%;accent-color:var(--ink);min-height:44px}
 .hv-box{position:relative;width:min(100vw,177.78vh);aspect-ratio:16/9}
 .hv-box video{width:100%;height:100%;object-fit:contain}
 .motion{position:relative}
-.mslog{position:absolute;left:0;right:0;top:72%;text-align:center;color:#fff;font-family:var(--disp);font-weight:700;font-size:18px;letter-spacing:.02em;text-transform:uppercase;opacity:0;filter:blur(6px);transition:opacity 1.2s cubic-bezier(.2,.7,.1,1),filter 1.2s cubic-bezier(.2,.7,.1,1);pointer-events:none}
-.hv.sl .mslog,.motion.sl .mslog{opacity:1;filter:none}
+.mslog{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;color:#fff;font-family:var(--disp);font-weight:700;font-size:18px;line-height:1.5;letter-spacing:.02em;text-transform:uppercase;opacity:0;filter:blur(6px);transition:opacity 1.1s cubic-bezier(.2,.7,.1,1),filter 1.1s cubic-bezier(.2,.7,.1,1);pointer-events:none}
+.hv-box video,.motion video{transition:opacity .7s cubic-bezier(.4,0,.2,1)}
+.hv.sl .hv-box video,.motion.sl video{opacity:0}
+.hv.sl .mslog,.motion.sl .mslog{opacity:1;filter:none;transition-delay:.55s}
 /* slider */
 .sld-b{padding-bottom:clamp(56px,6vw,96px);overflow:hidden}
 .sld{position:relative;--cw:min(64vw,calc(68vh * 16 / 9));--sc:.25;--dx:calc(var(--cw) * .625 + 2vw);outline:none;touch-action:pan-y;user-select:none;-webkit-user-select:none}
@@ -1635,7 +1637,6 @@ input[type=range]{width:100%;accent-color:var(--ink);min-height:44px}
 <section class="hv" id="hero" data-hd="light" aria-label="LOOP">
  <div class="hv-box"><video id="heroV" src="assets/loop_motion.mp4" muted playsinline preload="auto" aria-label="LOOP 로고 모션"></video><p class="mslog" aria-hidden="true">Focus on your moment.</p></div>
  <h1 class="sr">LOOP — Focus on your moment</h1>
- <a class="hv-cue lab" href="#overview"><span>Scroll</span><i></i></a>
 </section>
 
 <section class="band" id="index" data-hd="ink">
@@ -2059,7 +2060,7 @@ const hv=$('#hero'),heroV=$('#heroV');
 function heroEnd(){hv.classList.add('done','sl');}
 function heroPlay(){hv.classList.remove('done','sl');if(RM){heroShowEnd();return;}try{heroV.currentTime=0;}catch(e){}const q=heroV.play();if(q&&q.catch)q.catch(heroShowEnd);}
 function heroShowEnd(){const go=()=>{try{heroV.currentTime=Math.max(0,heroV.duration-.05);}catch(e){}heroEnd();};if(heroV.readyState>=1)go();else heroV.addEventListener('loadedmetadata',go,{once:true});}
-heroV.addEventListener('ended',heroEnd);heroV.addEventListener('timeupdate',()=>{if(heroV.currentTime>2.7)hv.classList.add('sl');});
+heroV.addEventListener('ended',heroEnd);heroV.addEventListener('timeupdate',()=>{if(heroV.currentTime>3.05)hv.classList.add('sl');});
 heroPlay();
 
 /* overview: words come into focus */
@@ -2097,7 +2098,7 @@ $$('.lp',wmBig).forEach(p=>{try{p.style.setProperty('--len',Math.ceil(p.getTotal
 const segs=$$('.seg button');
 segs.forEach(b=>b.addEventListener('click',()=>{segs.forEach(s=>s.setAttribute('aria-pressed',s===b));wmBig.classList.toggle('grid',b.dataset.m==='grid');}));
 const mv=$('#motionV'),mvBox=mv.parentElement;let mvT;
-mv.addEventListener('timeupdate',()=>{if(mv.currentTime>2.7)mvBox.classList.add('sl');});
+mv.addEventListener('timeupdate',()=>{if(mv.currentTime>3.05)mvBox.classList.add('sl');});
 mv.addEventListener('ended',()=>{mvBox.classList.add('sl');clearTimeout(mvT);mvT=setTimeout(()=>{mvBox.classList.remove('sl');if(mvOn&&!RM){try{mv.currentTime=0;}catch(e){}const q=mv.play();q&&q.catch&&q.catch(()=>{});}},2600);});
 
 /* colour */
