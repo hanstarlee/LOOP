@@ -1752,6 +1752,13 @@ html:not(.js) .fin-mv{left:0;transform:none;margin-left:auto}
  .ig{flex-direction:column;align-items:center;gap:48px}
  .fin-k{white-space:normal}
 }
+
+/* ---------- v16: one ink colour, centred message, essence as a plain headline, tighter footer ---------- */
+.gl .n{color:var(--ink)}
+.msg-b{background:var(--ink);color:#fff}
+#message .sh{padding-bottom:0;align-items:start}
+#essence .bt{margin-top:clamp(28px,3vw,44px)}
+.fin-foot{margin-top:clamp(48px,4.5vw,80px)}
 </style>
 </head>
 <body>
@@ -1874,7 +1881,7 @@ html:not(.js) .fin-mv{left:0;transform:none;margin-left:auto}
 
 <section class="band" id="values" data-hd="ink">
  <div class="wrap">
-  <div class="sh"><span class="lab">Core value</span><div><h2 class="h2">조절하고, 집중하고, 표현한다</h2></div></div>
+  <div class="sh"><span class="lab">Core value</span></div>
   <div class="cv-g">
    <div class="cv" data-r><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="76" fill="none" stroke="#dedede" stroke-width="30"/><circle class="rot" cx="100" cy="100" r="76" fill="none" stroke="var(--red)" stroke-width="30" stroke-dasharray="300 478" stroke-linecap="butt"/></svg><h3 class="disp">Control</h3><span class="sub">조절</span><p>상황에 맞게 소리의 크기를 스스로 조절한다.</p></div>
    <div class="cv" data-r><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="88" fill="none" stroke="#d4d4d4" stroke-width="2"/><circle cx="100" cy="100" r="62" fill="none" stroke="#b9b9b9" stroke-width="2"/><circle cx="100" cy="100" r="36" fill="none" stroke="var(--blue)" stroke-width="22"/></svg><h3 class="disp">Focus</h3><span class="sub">집중</span><p>불필요한 자극을 줄여 중요한 순간에 집중한다.</p></div>
@@ -1886,8 +1893,7 @@ html:not(.js) .fin-mv{left:0;transform:none;margin-left:auto}
 <section class="band" id="essence" data-hd="ink">
  <div class="wrap">
   <div class="sh"><span class="lab">Brand essence</span><div>
-   <p class="es-h disp" data-r>Clear moment.</p>
-   <p class="es-kr" data-r>소중한 순간을, 더욱 선명하게.</p>
+   <h2 class="h2" data-r>소중한 순간을, 더욱 선명하게.</h2>
    <table class="bt" data-r>
     <tr><th>Brand name</th><td>LOOP(루프) — 원형의 이어플러그 디자인을 상징하는 이름</td></tr>
     <tr><th>Brand vision</th><td>누구나 감각적 환경을 스스로 조절하며, 중요한 순간을 온전히 경험하는 세상</td></tr>
@@ -2064,7 +2070,7 @@ html:not(.js) .fin-mv{left:0;transform:none;margin-left:auto}
 
 <section class="band dark" id="motion" data-hd="light">
  <div class="wrap">
-  <div class="sh"><span class="lab">Motion poster</span><div><h2 class="h2">링이 지나간 자리만 선명해진다</h2><p>흐린 화면 위로 링이 지나가며 순간을 비추는 디지털 사이니지용 모션 포스터.</p></div></div>
+  <div class="sh"><span class="lab">Motion poster</span><div><h2 class="h2">링이 지나간 자리만 선명해진다</h2><p>흐린 화면 위로 링이 지나가며 순간을 비추는 디지털 사이니지용 모션 포스터</p></div></div>
   <div class="mp-g" role="img" aria-label="세 장의 모션 포스터: 흐린 사진 위를 링이 움직이며 선명하게 비추고, 화면 전체가 선명해지면 슬로건이 나타난다"><figure class="mp" data-r><div class="mp-c" style="--ax:34%;--ay:30%;--bx:62%;--by:62%;--d:9s;--dl:0s"><img class="bl" src="assets/car.jpg" alt="" loading="lazy" style="object-position:30% 40%"><img class="sp" src="assets/car.jpg" alt="" loading="lazy" style="object-position:30% 40%"><i class="rg"></i><svg class="wm apw" viewBox="0 0 678 180" aria-hidden="true"><use href="#wm"/></svg></div><figcaption><span class="lab">Clarity</span><span class="sub">선명함</span></figcaption></figure><figure class="mp" data-r><div class="mp-c" style="--ax:30%;--ay:36%;--bx:66%;--by:48%;--d:9s;--dl:-3s"><img class="bl" src="assets/trio.jpg" alt="" loading="lazy" style="object-position:52% 30%"><img class="sp" src="assets/trio.jpg" alt="" loading="lazy" style="object-position:52% 30%"><i class="rg"></i><svg class="wm apw b" viewBox="0 0 678 180" aria-hidden="true"><use href="#wm"/></svg><span class="s">Focus on your moment.</span></div><figcaption><span class="lab">Individuality</span><span class="sub">개성</span></figcaption></figure><figure class="mp" data-r><div class="mp-c" style="--ax:58%;--ay:26%;--bx:40%;--by:60%;--d:9s;--dl:-6s"><img class="bl" src="assets/green.jpg" alt="" loading="lazy" style="object-position:60% 30%"><img class="sp" src="assets/green.jpg" alt="" loading="lazy" style="object-position:60% 30%"><i class="rg"></i><svg class="wm apw" viewBox="0 0 678 180" aria-hidden="true"><use href="#wm"/></svg></div><figcaption><span class="lab">Immersion</span><span class="sub">몰입</span></figcaption></figure></div>
  </div>
 </section>
