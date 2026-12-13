@@ -1233,15 +1233,309 @@ input[type=range]{width:100%;accent-color:var(--ink);min-height:44px}
  *,*::before,*::after{animation:none!important;transition-duration:.01s!important}
  .js [data-r]{opacity:1;transform:none}
 }
+
+
+/* motion posters */
+.mp-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,36px)}
+.mp{margin:0;display:grid;gap:14px}
+.mp-c{position:relative;aspect-ratio:2/3;border-radius:6px;overflow:hidden;background:#111;container-type:inline-size;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+.mp-c img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mp-c .bl{filter:blur(10px) grayscale(.5) brightness(.8);transform:scale(1.08)}
+.mp-c .sp{animation:mpl var(--d,9s) cubic-bezier(.6,0,.3,1) infinite var(--dl,0s)}
+.mp-c .rg{position:absolute;width:79%;aspect-ratio:1;border-radius:50%;border:1.5px solid rgba(255,255,255,.9);transform:translate(-50%,-50%);animation:mpr var(--d,9s) cubic-bezier(.6,0,.3,1) infinite var(--dl,0s);pointer-events:none}
+.mp-c .apw{position:absolute;left:50%;top:6%;width:17cqw;transform:translateX(-50%);color:#fff}
+.mp-c .apw.b{top:auto;bottom:6%}
+.mp-c .s{position:absolute;left:4%;right:4%;top:50%;transform:translateY(-50%);text-align:center;font-family:var(--disp);font-weight:700;font-size:6.6cqw;letter-spacing:-.02em;text-transform:uppercase;line-height:1;animation:mps var(--d,9s) ease infinite var(--dl,0s);text-shadow:0 2px 18px rgba(0,0,0,.3)}
+@keyframes mpl{0%{clip-path:circle(31% at var(--ax) var(--ay))}32%{clip-path:circle(31% at var(--bx) var(--by))}52%,78%{clip-path:circle(90% at 50% 50%)}100%{clip-path:circle(31% at var(--ax) var(--ay))}}
+@keyframes mpr{0%{left:var(--ax);top:var(--ay);opacity:1}32%{left:var(--bx);top:var(--by);opacity:1}44%,86%{left:50%;top:50%;opacity:0}100%{left:var(--ax);top:var(--ay);opacity:1}}
+@keyframes mps{0%,40%{opacity:.15;filter:blur(8px)}55%,80%{opacity:1;filter:none}100%{opacity:.15;filter:blur(8px)}}
+.mp figcaption{display:flex;justify-content:space-between}
+@media (max-width:760px){.mp-g{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(var(--pad) * -1);padding:0 var(--pad);scrollbar-width:none}.mp{flex:0 0 72vw;scroll-snap-align:center}}
+
+/* ---------- v7: chapters ---------- */
+.top-l{display:flex;align-items:center;gap:clamp(14px,2vw,28px)}
+.top-ch{font-family:var(--disp);font-size:16px;white-space:nowrap;display:flex;gap:10px;opacity:0;transform:translateY(6px);transition:opacity .4s,transform .4s}
+.top-ch.on{opacity:1;transform:none}
+.top-ch b{font-weight:400;opacity:.6}
+.top-nav a b{font-weight:400;opacity:.55;margin-right:6px}
+[data-v]{--v:0}
+
+/* contents index */
+.idx-l{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.idx-l a{position:relative;display:grid;grid-template-columns:72px minmax(0,1.15fr) minmax(0,1fr) 28px;gap:24px;align-items:center;padding:clamp(18px,2vw,26px) 0;border-bottom:1px solid var(--line);isolation:isolate;transition:color .45s}
+.idx-l a::before{content:"";position:absolute;inset:0 calc(var(--pad) * -1);background:var(--c);transform:scaleY(0);transform-origin:bottom;transition:transform .55s cubic-bezier(.2,.7,.1,1);z-index:-1}
+.idx-l a:hover,.idx-l a:focus-visible{color:var(--fg,#fff)}
+.idx-l a:hover::before,.idx-l a:focus-visible::before{transform:none}
+.idx-n{font-family:var(--disp);font-size:16px}
+.idx-t{font-family:var(--disp);font-weight:700;font-size:clamp(28px,3.6vw,56px);letter-spacing:-.035em;line-height:1;text-transform:uppercase;transition:transform .55s cubic-bezier(.2,.7,.1,1)}
+.idx-l a:hover .idx-t{transform:translateX(14px)}
+.idx-s{display:grid;gap:2px;font-size:16px}
+.idx-s span{color:var(--mute);transition:color .45s}
+.idx-l a:hover .idx-s span{color:inherit;opacity:.8}
+.idx-a{width:28px;height:28px;transition:transform .55s cubic-bezier(.2,.7,.1,1)}
+.idx-l a:hover .idx-a{transform:rotate(-45deg)}
+.idx-a path{fill:none;stroke:currentColor;stroke-width:1.5}
+
+/* chapter opener */
+.ch{position:relative;min-height:92vh;min-height:92svh;padding:clamp(104px,11vw,160px) var(--pad) clamp(48px,6vw,88px);display:grid;align-content:end;overflow:hidden;background:var(--paper)}
+.ch .wrap{width:100%;display:grid;gap:clamp(40px,7vh,96px);position:relative;z-index:1}
+.ch-top{display:flex;justify-content:space-between;gap:16px;border-top:1px solid var(--ink);padding-top:14px}
+.ch-h{font-size:clamp(44px,12.6vw,236px);line-height:.84;letter-spacing:-.055em}
+.ch-h span{display:block;overflow:hidden;padding-bottom:.04em}
+.ch-h i{display:block;font-style:normal;transform:translateY(105%);transition:transform 1.2s cubic-bezier(.2,.7,.1,1)}
+.ch.in .ch-h i{transform:none}
+.ch-h span:nth-child(2) i{transition-delay:.12s}
+.ch-kr{font-size:clamp(20px,2vw,28px);font-weight:600;letter-spacing:-.02em}
+.ch-l{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px 24px}
+.ch-l li{display:grid;gap:4px;border-top:1px solid var(--line);padding-top:12px;font-family:var(--disp);font-size:16px;opacity:0;transform:translateY(14px);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.1,1)}
+.ch.in .ch-l li{opacity:1;transform:none}
+.ch.in .ch-l li:nth-child(2){transition-delay:.08s}.ch.in .ch-l li:nth-child(3){transition-delay:.16s}.ch.in .ch-l li:nth-child(4){transition-delay:.24s}.ch.in .ch-l li:nth-child(5){transition-delay:.32s}.ch.in .ch-l li:nth-child(6){transition-delay:.4s}
+.ch-l li span{font-family:var(--kr);color:var(--mute)}
+.ch-ring{position:absolute;right:max(-14vw,-220px);top:46%;width:min(74vw,960px);height:auto;transform:translateY(-50%) rotate(var(--rot,0deg));overflow:visible;pointer-events:none}
+.ch-ring circle.o{fill:none;stroke:var(--ink);stroke-width:1;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2.4s cubic-bezier(.4,0,.2,1)}
+.ch.in .ch-ring circle.o{stroke-dashoffset:0}
+.ch-ring circle.d{fill:var(--c);transform-box:fill-box;transform-origin:center;transform:scale(0);transition:transform .8s 1.6s cubic-bezier(.2,.7,.1,1)}
+.ch.in .ch-ring circle.d{transform:none}
+
+/* stats */
+.stat-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,24px)}
+.stat{background:#fff;border-radius:22px;padding:clamp(22px,2.6vw,40px);display:grid;gap:18px;align-content:space-between;min-height:360px}
+.stat-n{font-size:clamp(64px,7.4vw,128px);line-height:.9;letter-spacing:-.05em;text-transform:none}
+.stat-n small{font-size:.42em;letter-spacing:-.02em;margin-left:.06em}
+.stat .sub{border-top:1px solid var(--line);padding-top:12px}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2vw,24px);margin-top:clamp(16px,2vw,24px)}
+.duo>div{border-top:1px solid var(--ink);padding-top:16px;display:grid;gap:12px;align-content:start}
+.src{margin-top:clamp(32px,4vw,56px);font-size:16px;color:var(--mute)}
+.dark .src{color:#8f8f8f}
+
+/* positioning map + comparison */
+.cmp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(32px,5vw,88px);align-items:start}
+.pm{position:relative;aspect-ratio:1;margin:28px 0 40px 28px}
+.pm::before,.pm::after{content:"";position:absolute;background:rgba(255,255,255,.28)}
+.pm::before{left:50%;top:0;bottom:0;width:1px}
+.pm::after{top:50%;left:0;right:0;height:1px}
+.pm-box{position:absolute;inset:0;border:1px solid rgba(255,255,255,.16)}
+.pm-ax{position:absolute;font-family:var(--disp);font-size:16px;color:#8f8f8f;white-space:nowrap}
+.pm-ax.t{top:-28px;left:50%;transform:translateX(-50%)}.pm-ax.b{bottom:-30px;left:50%;transform:translateX(-50%)}
+.pm-ax.l{left:-28px;top:50%;transform:translate(-50%,-50%) rotate(-90deg)}.pm-ax.r{right:-28px;top:50%;transform:translate(50%,-50%) rotate(90deg)}
+.pm-d{position:absolute;left:calc(var(--x) * 100%);bottom:calc(var(--y) * 100%);transform:translate(-50%,50%);display:grid;justify-items:center;gap:8px}
+.pm-d i{width:14px;height:14px;border-radius:50%;background:#8f8f8f;transform:scale(0);transition:transform .7s cubic-bezier(.2,.7,.1,1) var(--dl,0s)}
+.pm-d b{font-weight:500;font-size:16px;white-space:nowrap;color:#cfcfcf;opacity:0;transition:opacity .6s var(--dl,0s)}
+.pm.in .pm-d i{transform:none}.pm.in .pm-d b{opacity:1}
+.pm-d.loop i{width:64px;height:64px;background:none;border:14px solid var(--olive)}
+.pm-d.loop b{color:#fff;font-family:var(--disp);font-weight:700}
+.vs-w{overflow-x:auto;scrollbar-width:thin}
+.vs{width:100%;min-width:560px;border-collapse:collapse;font-size:16px}
+.vs th,.vs td{text-align:left;vertical-align:top;padding:16px 12px 16px 0;border-bottom:1px solid rgba(255,255,255,.16);word-break:keep-all}
+.vs thead th{font-family:var(--disp);font-weight:400;color:#8f8f8f;border-bottom-color:rgba(255,255,255,.5)}
+.vs tbody th{font-weight:500;color:#8f8f8f;width:18%}
+.vs .me{color:#fff;font-weight:600}
+.vs thead .me{color:var(--olive);font-weight:700}
+.sw2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2vw,24px);margin-top:clamp(48px,6vw,96px)}
+.sw2>div{border:1px solid rgba(255,255,255,.2);border-radius:22px;padding:clamp(22px,2.6vw,36px);display:grid;gap:14px}
+.sw2 p{color:#cfcfcf}
+
+/* brand status */
+.fact-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink)}
+.fact{padding:20px 24px 28px 0;display:grid;gap:10px;align-content:start}
+.fact+.fact{padding-left:24px;border-left:1px solid var(--line)}
+.fact b{font-family:var(--disp);font-weight:700;font-size:clamp(40px,4.4vw,76px);line-height:.95;letter-spacing:-.045em}
+.str-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,24px);margin-top:clamp(48px,6vw,96px)}
+.str{background:#fff;border-radius:22px;padding:clamp(22px,2.6vw,36px);display:grid;gap:18px;min-height:380px;align-content:space-between}
+.str-h{display:flex;justify-content:space-between;gap:16px;font-weight:600}
+.str svg{width:min(58%,190px);margin:8px auto;display:block;overflow:visible}
+
+/* goals */
+.gl{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.gl li{display:grid;grid-template-columns:96px minmax(0,1fr) minmax(0,1.6fr);gap:24px;align-items:baseline;padding:clamp(22px,2.6vw,34px) 0;border-bottom:1px solid var(--line)}
+.gl .n{font-family:var(--disp);font-weight:700;font-size:clamp(34px,3.4vw,56px);line-height:1;letter-spacing:-.04em;color:var(--c,var(--ink))}
+.gl h3{font-size:clamp(20px,1.8vw,26px);font-weight:600;letter-spacing:-.02em}
+
+/* message */
+.msg-b{background:var(--blue);color:#fff}
+.msg-h{font-weight:600;font-size:clamp(30px,4.2vw,68px);line-height:1.24;letter-spacing:-.035em;word-break:keep-all;max-width:18em}
+.msg-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,24px);margin-top:clamp(56px,7vw,112px)}
+.msg-g>div{border-top:1px solid rgba(255,255,255,.5);padding-top:16px;display:grid;gap:12px}
+.msg-g p{color:#d6dcf0}
+
+/* design direction */
+.dir-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,24px)}
+.dir{display:grid;gap:18px;align-content:start}
+.dir-v{position:relative;aspect-ratio:4/5;border-radius:22px;overflow:hidden;background:#111}
+.dir-h{display:flex;justify-content:space-between;gap:12px;font-weight:600}
+.lens{--x:50%;--y:42%;cursor:none}
+.lens img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.lens .bl{filter:blur(14px) grayscale(.6) brightness(.8);transform:scale(1.08)}
+.lens .sh2{clip-path:circle(22% at var(--x) var(--y));transition:clip-path .25s}
+.lens .rg{position:absolute;left:var(--x);top:var(--y);width:48%;aspect-ratio:1;border-radius:50%;border:2px solid rgba(255,255,255,.85);transform:translate(-50%,-50%);pointer-events:none}
+.lens:not(:hover) .sh2,.lens:not(:hover) .rg{transition:clip-path .8s,left .8s,top .8s}
+.bars3{display:flex;height:100%}
+.bars3 i{flex:1;background:var(--c);transition:flex .8s cubic-bezier(.2,.7,.1,1)}
+.bars3 i:hover{flex:2.6}
+.chrome img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.1,1)}
+.chrome:hover img{transform:scale(1.08) rotate(-2deg)}
+
+/* interview */
+.iv{border-top:1px solid var(--ink)}
+.iv details{border-bottom:1px solid var(--line)}
+.iv summary{list-style:none;display:grid;grid-template-columns:56px minmax(0,1fr) 24px;gap:16px;align-items:center;padding:20px 0;cursor:pointer;min-height:64px}
+.iv summary::-webkit-details-marker{display:none}
+.iv summary b{font-weight:600;font-size:16px}
+.iv summary i{width:14px;height:14px;position:relative;justify-self:end}
+.iv summary i::before,.iv summary i::after{content:"";position:absolute;left:0;right:0;top:50%;height:1.5px;margin-top:-.75px;background:currentColor;transition:transform .4s}
+.iv summary i::after{transform:rotate(90deg)}
+.iv details[open] summary i::after{transform:none}
+.iv details p{padding:0 40px 24px 72px;color:#444;max-width:62em}
+.iv-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px 32px}
+
+/* core values */
+.cv-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,4vw,64px)}
+.cv{display:grid;gap:14px;align-content:start}
+.cv svg{width:min(100%,280px);aspect-ratio:1;display:block;margin-bottom:18px;overflow:visible}
+.cv h3{font-size:clamp(34px,3.6vw,58px)}
+.cv p{color:#cfcfcf}
+.cv .rot{transform-box:fill-box;transform-origin:center;animation:spin 14s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* essence */
+.es{display:grid;justify-items:center;text-align:center;gap:clamp(20px,2.4vw,32px);padding:clamp(24px,4vw,72px) 0 clamp(56px,7vw,112px)}
+.es-h{font-size:clamp(64px,11vw,200px);line-height:.88}
+.es-kr{font-size:clamp(22px,2.4vw,36px);font-weight:600;letter-spacing:-.03em}
+.bt{width:100%;border-collapse:collapse;font-size:16px}
+.bt th,.bt td{text-align:left;padding:18px 16px 18px 0;border-top:1px solid var(--ink);vertical-align:top;word-break:keep-all}
+.bt tr:last-child th,.bt tr:last-child td{border-bottom:1px solid var(--ink)}
+.bt th{font-family:var(--disp);font-weight:400;width:28%}
+
+/* design keywords */
+.dk{margin-top:clamp(80px,10vw,160px)}
+.dk-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2vw,24px)}
+.dk-i{display:grid;gap:12px;align-content:start}
+.dk-v{aspect-ratio:1;border-radius:22px;overflow:hidden;background:#1d1d1d;display:grid;place-items:center;position:relative}
+.dk-v svg{width:62%;overflow:visible}
+.dk-v img{width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.7,.1,1)}
+.dk-i:hover .dk-v img{transform:scale(1.07)}
+.dk-v .bars3{width:100%}
+.dk-i h3{font-size:clamp(24px,2.2vw,34px)}
+.dk-i p{color:#cfcfcf}
+.dk-ring circle{transition:stroke-width .8s cubic-bezier(.2,.7,.1,1)}
+.dk-i:hover .dk-ring circle{stroke-width:20}
+
+/* moodboard */
+.mb{columns:4 220px;column-gap:clamp(12px,1.4vw,20px)}
+.mb figure{margin:0 0 clamp(12px,1.4vw,20px);break-inside:avoid;border-radius:14px;overflow:hidden;transition:filter .5s,opacity .5s,transform .6s cubic-bezier(.2,.7,.1,1)}
+.mb img{width:100%;height:auto}
+.mb:hover figure:not(:hover){filter:blur(4px) grayscale(1);opacity:.45}
+.mb figure:hover{transform:scale(1.02)}
+
+/* icons */
+.ic-g{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(12px,1.6vw,24px)}
+.ic{display:grid;gap:14px;justify-items:center;text-align:center;background:#fff;border-radius:22px;padding:clamp(20px,2.4vw,36px) 12px}
+.ic svg{width:min(100%,112px);aspect-ratio:1;overflow:visible}
+.ic .bg{fill:transparent;stroke:var(--ink);stroke-width:2;transition:fill .45s,stroke .45s}
+.ic .gl{fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:stroke .45s}
+.ic .fl{fill:var(--ink);transition:fill .45s}
+.ic:hover .bg{fill:var(--c);stroke:var(--c)}
+.ic:hover .gl{stroke:var(--fg,#fff)}
+.ic:hover .fl{fill:var(--fg,#fff)}
+.ic b{font-family:var(--disp);font-weight:500;font-size:16px}
+.ic span{font-size:16px;color:var(--mute);margin-top:-12px}
+.ic-rule{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:clamp(32px,4vw,56px)}
+.ic-rule div{border-top:1px solid var(--ink);padding-top:14px;display:grid;gap:8px}
+
+/* key visual */
+.kv{position:relative;background:#000;color:#fff;overflow:hidden}
+.kv>img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.kv-wm{position:absolute;left:50%;top:6.5%;width:clamp(64px,6vw,104px);transform:translateX(-50%);color:#fff}
+.kv-sl{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;font-size:clamp(22px,3.6vw,64px);text-shadow:0 2px 24px rgba(0,0,0,.25)}
+.pin{position:absolute;left:calc(var(--x) * 100%);top:calc(var(--y) * 100%);transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;display:grid;place-items:center;z-index:2}
+.pin::before{content:"";position:absolute;inset:6px;border-radius:50%;border:1.5px solid #fff;animation:pulse 2.4s ease-out infinite}
+.pin span{width:26px;height:26px;border-radius:50%;background:#fff;color:#000;display:grid;place-items:center;font-family:var(--disp);font-weight:700;font-size:13px}
+@keyframes pulse{0%{transform:scale(.8);opacity:1}100%{transform:scale(1.9);opacity:0}}
+.pin-c{position:absolute;left:50%;top:calc(100% + 10px);transform:translateX(-50%) translateY(6px);width:min(300px,70vw);background:#fff;color:var(--ink);border-radius:16px;padding:16px 18px;text-align:left;display:grid;gap:6px;opacity:0;pointer-events:none;transition:opacity .35s,transform .35s;font-size:16px;line-height:1.5}
+.pin.up .pin-c{top:auto;bottom:calc(100% + 10px)}
+.pin:hover .pin-c,.pin:focus-visible .pin-c,.pin[aria-expanded=true] .pin-c{opacity:1;transform:translateX(-50%)}
+.pin-c b{font-family:var(--disp);font-weight:700}
+.kv-l{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 24px}
+.kv-l li{border-top:1px solid rgba(255,255,255,.4);padding-top:14px;display:grid;gap:8px;color:#cfcfcf}
+.kv-l b{font-family:var(--disp);color:#fff}
+
+/* application */
+.ap-g{display:grid;grid-template-columns:2.2fr 1fr .78fr;grid-template-rows:auto auto;gap:clamp(16px,2vw,24px);align-items:start}
+.ap{margin:0;display:grid;gap:12px}
+.ap-c{position:relative;border-radius:10px;overflow:hidden;background:#000;color:#fff;container-type:inline-size}
+.ap-c img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ap-c .apw{position:absolute;left:50%;transform:translateX(-50%);width:var(--lw,16cqw);color:#fff}
+.ap.bb{--fs:3.4cqw;--lw:8cqw}.ap.ps{--fs:6.2cqw;--lw:15cqw}.ap.st2{--fs:6.8cqw;--lw:17cqw}.ap.fd,.ap.fd2{--fs:5.6cqw;--lw:13cqw}
+.ap-c .s{position:absolute;left:4%;right:4%;top:50%;transform:translateY(-50%);text-align:center;font-family:var(--disp);font-weight:700;font-size:var(--fs,6cqw);letter-spacing:-.02em;line-height:1;text-transform:uppercase;text-shadow:0 2px 18px rgba(0,0,0,.3)}
+.ap-c .gd2{position:absolute;inset:0;opacity:0;transition:opacity .45s;pointer-events:none;background:
+ linear-gradient(rgba(255,255,255,.75),rgba(255,255,255,.75)) 50% 0/1px 100% no-repeat,
+ linear-gradient(rgba(255,255,255,.75),rgba(255,255,255,.75)) 0 50%/100% 1px no-repeat}
+.ap-c .gd2::after{content:"";position:absolute;inset:6%;border:1px dashed rgba(255,255,255,.85)}
+.ap:hover .gd2{opacity:1}
+.ap figcaption{display:flex;justify-content:space-between;gap:12px}
+.ap.bb{grid-column:1/3}.ap.bb .ap-c{aspect-ratio:16/9}
+.ap.ps .ap-c{aspect-ratio:2/3}.ap.st2 .ap-c{aspect-ratio:9/16}.ap.fd .ap-c{aspect-ratio:1}
+.ap.ps{grid-column:3;grid-row:1}
+.ap.st2{grid-column:3;grid-row:2}
+.ap.fd{grid-column:1;grid-row:2}
+.ap.fd2{grid-column:2;grid-row:2}
+.ap.fd2 .ap-c{aspect-ratio:1}
+
+/* offline + goods */
+.jr{list-style:none;margin:clamp(40px,5vw,72px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,24px);counter-reset:j}
+.jr li{border-top:1px solid rgba(255,255,255,.5);padding-top:16px;display:grid;gap:10px;align-content:start}
+.jr b{font-family:var(--disp);font-size:clamp(24px,2.2vw,34px);font-weight:700;letter-spacing:-.03em;line-height:1.05}
+.jr p{color:#cfcfcf}
+.note{margin-top:clamp(32px,4vw,56px);border:1px solid rgba(255,255,255,.2);border-radius:22px;padding:clamp(20px,2.4vw,32px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:16px 32px}
+.note p{color:#cfcfcf}
+.gd-l{list-style:none;margin:clamp(40px,5vw,72px) 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid rgba(255,255,255,.5)}
+.gd-l li{padding:16px 16px 0 0;display:grid;gap:6px}
+.gd-l li+li{padding-left:16px;border-left:1px solid rgba(255,255,255,.16)}
+.gd-l b{font-family:var(--disp);font-weight:500}
+.gd-l span{color:#8f8f8f}
+.webhd{padding-bottom:clamp(24px,3vw,48px)}
+
+@media (max-width:1240px){.top-nav{display:none}}
+@media (max-width:960px){
+ .idx-l a{grid-template-columns:48px minmax(0,1fr) 24px}
+ .idx-s{display:none}
+ .stat-g,.str-g,.dir-g,.cv-g,.msg-g,.jr{grid-template-columns:minmax(0,1fr)}
+ .stat{min-height:0}
+ .duo,.sw2,.cmp,.iv-g,.note{grid-template-columns:minmax(0,1fr)}
+ .pm{max-width:460px;margin-left:34px;margin-right:34px}
+ .fact-g{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .fact:nth-child(3){padding-left:0;border-left:0}
+ .fact:nth-child(n+3){border-top:1px solid var(--line)}
+ .gl li{grid-template-columns:64px minmax(0,1fr)}
+ .gl li p{grid-column:2}
+ .dk-g{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ic-g{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .ic-rule{grid-template-columns:minmax(0,1fr)}
+ .kv-l{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ap-g{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ap.bb{grid-column:1/-1}.ap.ps{grid-column:1;grid-row:auto}.ap.st2{grid-column:2;grid-row:auto}.ap.fd{grid-column:1;grid-row:auto}.ap.fd2{grid-column:2;grid-row:auto}
+ .gd-l{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .gd-l li,.gd-l li+li{padding:14px 12px 14px 0;border-left:0;border-bottom:1px solid rgba(255,255,255,.16)}
+ .iv details p{padding:0 0 22px 72px}
+ .top-ch b{display:none}
+}
+@media (max-width:560px){
+ .ch-ring{width:130vw;right:-60vw;top:38%}
+ .pin-c{width:min(260px,64vw)}
+ .kv-l{grid-template-columns:minmax(0,1fr)}
+ .iv details p{padding-left:0}
+ .iv summary{grid-template-columns:40px minmax(0,1fr) 20px}
+ .top-ch{font-size:14px}
+}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="wm" viewBox="0 0 678 180"><path d="M 6.915,171.22 L 6.915,8.78 L 25.585,8.78 L 25.585,153.55 L 115.451,153.55 L 115.451,171.22 L 6.915,171.22 Z"/><path d="M 218.483,173.18 C 206.036,173.18 194.668,171.06 184.379,166.8 C 174.09,162.55 165.211,156.58 157.743,148.89 C 150.441,141.2 144.798,132.37 140.815,122.39 C 136.832,112.25 134.841,101.45 134.841,90 C 134.841,78.38 136.832,67.59 140.815,57.61 C 144.798,47.63 150.441,38.8 157.743,31.11 C 165.211,23.42 174.09,17.45 184.379,13.2 C 194.668,8.94 206.036,6.82 218.483,6.82 C 230.93,6.82 242.298,8.94 252.587,13.2 C 262.877,17.45 271.673,23.42 278.975,31.11 C 286.443,38.8 292.168,47.63 296.151,57.61 C 300.134,67.59 302.126,78.38 302.126,90 C 302.126,101.45 300.134,112.25 296.151,122.39 C 292.168,132.37 286.443,141.2 278.975,148.89 C 271.673,156.58 262.877,162.55 252.587,166.8 C 242.298,171.06 230.93,173.18 218.483,173.18 Z M 218.483,155.27 C 231.926,155.27 243.46,152.41 253.085,146.68 C 262.877,140.79 270.345,132.94 275.49,123.13 C 280.8,113.15 283.455,102.1 283.455,90 C 283.455,77.73 280.8,66.69 275.49,56.87 C 270.345,47.06 262.877,39.29 253.085,33.56 C 243.46,27.67 231.926,24.73 218.483,24.73 C 205.207,24.73 193.673,27.67 183.881,33.56 C 174.09,39.29 166.539,47.06 161.228,56.87 C 156.083,66.69 153.511,77.73 153.511,90 C 153.511,102.1 156.083,113.15 161.228,123.13 C 166.539,132.94 174.09,140.79 183.881,146.68 C 193.673,152.41 205.207,155.27 218.483,155.27 Z"/><path d="M 415.558,173.18 C 403.111,173.18 391.743,171.06 381.454,166.8 C 371.165,162.55 362.286,156.58 354.818,148.89 C 347.516,141.2 341.873,132.37 337.89,122.39 C 333.907,112.25 331.916,101.45 331.916,90 C 331.916,78.38 333.907,67.59 337.89,57.61 C 341.873,47.63 347.516,38.8 354.818,31.11 C 362.286,23.42 371.165,17.45 381.454,13.2 C 391.743,8.94 403.111,6.82 415.558,6.82 C 428.005,6.82 439.373,8.94 449.663,13.2 C 459.952,17.45 468.748,23.42 476.05,31.11 C 483.518,38.8 489.243,47.63 493.23,57.61 C 497.21,67.59 499.2,78.38 499.2,90 C 499.2,101.45 497.21,112.25 493.23,122.39 C 489.243,132.37 483.518,141.2 476.05,148.89 C 468.748,156.58 459.952,162.55 449.663,166.8 C 439.373,171.06 428.005,173.18 415.558,173.18 Z M 415.558,155.27 C 429.001,155.27 440.535,152.41 450.16,146.68 C 459.952,140.79 467.42,132.94 472.565,123.13 C 477.875,113.15 480.531,102.1 480.531,90 C 480.531,77.73 477.875,66.69 472.565,56.87 C 467.42,47.06 459.952,39.29 450.16,33.56 C 440.535,27.67 429.001,24.73 415.558,24.73 C 402.282,24.73 390.748,27.67 380.956,33.56 C 371.165,39.29 363.614,47.06 358.303,56.87 C 353.158,66.69 350.586,77.73 350.586,90 C 350.586,102.1 353.158,113.15 358.303,123.13 C 363.614,132.94 371.165,140.79 380.956,146.68 C 390.748,152.41 402.282,155.27 415.558,155.27 Z"/><path d="M 532.45,171.22 L 532.45,8.78 L 614.33,8.78 C 631.92,8.78 645.78,13.52 655.9,23.01 C 666.02,32.34 671.08,45.01 671.08,61.04 C 671.08,77.08 666.02,89.84 655.9,99.32 C 645.78,108.65 631.92,113.31 614.33,113.31 L 551.12,113.31 L 551.12,171.22 L 532.45,171.22 Z M 551.12,96.13 L 613.08,96.13 C 626.03,96.13 635.82,93.03 642.46,86.81 C 649.1,80.59 652.41,72 652.41,61.04 C 652.41,50.25 649.1,41.74 642.46,35.53 C 635.82,29.31 626.03,26.2 613.08,26.2 L 551.12,26.2 L 551.12,96.13 Z"/></symbol></svg>
 
 <header class="top">
- <a href="#hero" class="top-logo" aria-label="LOOP 처음으로"><svg viewBox="0 0 678 180" class="wm"><use href="#wm"/></svg></a>
+ <div class="top-l"><a href="#hero" class="top-logo" aria-label="LOOP 처음으로"><svg viewBox="0 0 678 180" class="wm"><use href="#wm"/></svg></a><span class="top-ch" id="topCh" aria-live="polite"></span></div>
  <div class="top-r">
-  <nav class="top-nav" aria-label="섹션"><a href="#concept">Concept</a><a href="#identity">Identity</a><a href="#campaign">Campaign</a><a href="#social">Social</a><a href="#web">Website</a></nav>
+  <nav class="top-nav" aria-label="챕터"><a href="#ch1"><b>01</b>Overview</a><a href="#ch2"><b>02</b>Plan</a><a href="#ch3"><b>03</b>Brand</a><a href="#ch4"><b>04</b>Logo</a><a href="#ch5"><b>05</b>Visual</a><a href="#ch6"><b>06</b>Key visual</a><a href="#ch7"><b>07</b>Contents</a></nav>
  </div>
 </header>
 <div class="cur" id="cur" aria-hidden="true"></div>
@@ -1253,9 +1547,25 @@ input[type=range]{width:100%;accent-color:var(--ink);min-height:44px}
  <a class="hv-cue lab" href="#overview"><span>Scroll</span><i></i></a>
 </section>
 
+<section class="band" id="index" data-hd="ink">
+ <div class="wrap">
+  <div class="sh"><span class="lab">Contents</span><div><h2 class="h2">일곱 개의 장으로 본 LOOP 캠페인</h2><p>브랜드 분석에서 시작해 캠페인의 언어와 비주얼을 정하고, 포스터부터 플래그십 스토어까지 모든 접점에 적용했다.</p></div></div>
+  <ol class="idx-l"><li><a href="#ch1" style="--c:var(--red);--fg:#fff"><span class="idx-n">01</span><span class="idx-t">Overview</span><span class="idx-s"><b>오버뷰</b><span>캠페인 배경 · 시장 조사 · 경쟁 비교 · 브랜드 현황</span></span><svg class="idx-a" viewBox="0 0 28 28" aria-hidden="true"><path d="M6 14h16M15 7l7 7-7 7"/></svg></a></li><li><a href="#ch2" style="--c:var(--blue);--fg:#fff"><span class="idx-n">02</span><span class="idx-t">Plan &amp; Concept</span><span class="idx-s"><b>캠페인 기획 &amp; 디자인 컨셉</b><span>목표 · 메시지 · 디자인 방향 · 프로젝트 인터뷰</span></span><svg class="idx-a" viewBox="0 0 28 28" aria-hidden="true"><path d="M6 14h16M15 7l7 7-7 7"/></svg></a></li><li><a href="#ch3" style="--c:var(--olive);--fg:var(--ink)"><span class="idx-n">03</span><span class="idx-t">Brand Language</span><span class="idx-s"><b>브랜드 언어 요소</b><span>코어밸류 · 브랜드 에센스 · 슬로건 · 키워드</span></span><svg class="idx-a" viewBox="0 0 28 28" aria-hidden="true"><path d="M6 14h16M15 7l7 7-7 7"/></svg></a></li><li><a href="#ch4" style="--c:var(--red);--fg:#fff"><span class="idx-n">04</span><span class="idx-t">Logo &amp; Symbol</span><span class="idx-s"><b>로고 &amp; 심볼</b><span>심볼 · 로고타입 · 로고 모션</span></span><svg class="idx-a" viewBox="0 0 28 28" aria-hidden="true"><path d="M6 14h16M15 7l7 7-7 7"/></svg></a></li><li><a href="#ch5" style="--c:var(--blue);--fg:#fff"><span class="idx-n">05</span><span class="idx-t">Visual Guide</span><span class="idx-s"><b>비주얼 가이드</b><span>컬러 · 타이포그래피 · AI 무드보드 · 아이콘</span></span><svg class="idx-a" viewBox="0 0 28 28" aria-hidden="true"><path d="M6 14h16M15 7l7 7-7 7"/></svg></a></li><li><a href="#ch6" style="--c:var(--olive);--fg:var(--ink)"><span class="idx-n">06</span><span class="idx-t">Key Visual</span><span class="idx-s"><b>키비주얼 &amp; 시각 아이덴티티</b><span>메인 키비주얼 · 적용 방식</span></span><svg class="idx-a" viewBox="0 0 28 28" aria-hidden="true"><path d="M6 14h16M15 7l7 7-7 7"/></svg></a></li><li><a href="#ch7" style="--c:var(--red);--fg:#fff"><span class="idx-n">07</span><span class="idx-t">Contents &amp; Mockup</span><span class="idx-s"><b>콘텐츠 디자인 &amp; 목업</b><span>패키지 · 포스터 · SNS · 웹·앱 · 오프라인 · 굿즈</span></span><svg class="idx-a" viewBox="0 0 28 28" aria-hidden="true"><path d="M6 14h16M15 7l7 7-7 7"/></svg></a></li></ol>
+ </div>
+</section>
+
+<section class="ch" id="ch1" data-v data-hd="ink" data-ch="01" data-name="Overview" style="--c:var(--red)">
+ <div class="wrap">
+  <div class="ch-top"><span class="lab">Chapter 01 / 07</span><span class="ch-kr">오버뷰</span></div>
+  <h2 class="ch-h disp" aria-label="01 Overview"><span><i>Overview</i></span></h2>
+  <ol class="ch-l"><li>1.1 Background<span>캠페인 배경</span></li><li>1.2 Market<span>시장 조사</span></li><li>1.3 Competitor<span>경쟁사 대비 차별점</span></li><li>1.4 Brand status<span>브랜드 현황</span></li></ol>
+ </div>
+ <svg class="ch-ring" viewBox="0 0 200 200" aria-hidden="true"><circle class="o" cx="100" cy="100" r="98" pathLength="1"/><circle class="d" cx="176.62" cy="38.90" r="5"/></svg>
+</section>
+
 <section class="band" id="overview" data-hd="ink">
  <div class="wrap">
-  <div class="sh"><span class="lab">Overview</span><span class="sub">캠페인 방향성</span></div>
+  <div class="sh"><span class="lab">1.1 Campaign background</span><span class="sub">캠페인 배경</span></div>
   <h2 class="ov-h" data-r>단순한 소음 차단을 넘어, 소중한 순간을 더욱 선명하게.</h2>
   <div class="ov-g">
    <p class="ov-en disp" data-r>Focus on<br>your moment.</p>
@@ -1267,9 +1577,175 @@ input[type=range]{width:100%;accent-color:var(--ink);min-height:44px}
  </div>
 </section>
 
+<section class="band" id="market" data-hd="ink">
+ <div class="wrap">
+  <div class="sh"><span class="lab">1.2 Market research</span><div><h2 class="h2">소음은 늘고, 이어플러그는 일상이 된다</h2><p>큰 소리에 노출되는 일상이 늘면서 청각 보호에 대한 관심이 커지고 있다. 이어플러그의 쓰임도 작업장과 수면을 넘어 공연, 업무, 이동까지 일상 전반으로 넓어지고 있다.</p></div></div>
+  <div class="stat-g">
+   <div class="stat" data-r><span class="stat-n disp"><b data-count="10">10</b><small>억+</small></span><p>12–35세 청년 10억 명 이상이 공연, 이어폰 등 여가 속 큰 소리 노출로 청력 손실 위험에 놓여 있다.</p><span class="sub">WHO · Make Listening Safe</span></div>
+   <div class="stat" data-r><span class="stat-n disp"><small>$</small><b data-count="2.7" data-dec="1">2.7</b><small>B</small></span><p>글로벌 이어플러그 시장은 2024년 16억 달러에서 2033년 27억 달러 규모로 성장할 전망이다.</p><span class="sub">Grand View Research · 2025</span></div>
+   <div class="stat" data-r><span class="stat-n disp"><b data-count="6.6" data-dec="1">6.6</b><small>%</small></span><p>그중 일상·여가용 소비자 부문은 2033년까지 연평균 6.6% 성장이 예상된다. 청각 보호 도구가 라이프스타일 제품으로 옮겨 가고 있다.</p><span class="sub">Grand View Research · CAGR 2025–2033</span></div>
+  </div>
+  <div class="duo">
+   <div data-r><span class="lab">Trend</span><p>청각 보호를 넘어 개인의 감각적 편안함과 집중을 고려하는 제품 경험이 중요해지고 있다. 기능성과 디자인을 결합한 라이프스타일형 이어플러그가 주목받고 있다.</p></div>
+   <div data-r><span class="lab">Problem</span><p>소음 감소의 필요성은 여전히 단순한 소리 차단이나 청각 보호로만 인식된다. 캠페인은 이를 자신에게 중요한 순간에 집중하기 위한 일상의 선택으로 넓힌다.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band dark" id="compete" data-hd="light">
+ <div class="wrap">
+  <div class="sh"><span class="lab">1.3 Competitor</span><div><h2 class="h2">막는 도구에서, 조절하는 액세서리로</h2><p>이어플러그 카테고리를 '기능–스타일', '차단–조절' 두 축으로 비교했다. LOOP는 소리를 필요한 만큼만 줄이고, 착용 자체가 스타일이 되는 자리에 있다.</p></div></div>
+  <div class="cmp">
+   <div class="pm" data-r role="img" aria-label="포지셔닝 맵: 폼 이어플러그와 실리콘 이어플러그는 기능·차단 쪽, 노이즈캔슬링 이어폰은 중앙, LOOP는 스타일·조절 쪽">
+    <div class="pm-box"></div>
+    <span class="pm-ax t">Control 조절</span><span class="pm-ax b">Block 차단</span><span class="pm-ax l">Function 기능</span><span class="pm-ax r">Style 스타일</span>
+    <span class="pm-d" style="--x:.16;--y:.16;--dl:.1s"><i></i><b>폼 이어플러그</b></span>
+    <span class="pm-d" style="--x:.3;--y:.3;--dl:.25s"><i></i><b>실리콘 이어플러그</b></span>
+    <span class="pm-d" style="--x:.5;--y:.64;--dl:.4s"><i></i><b>노이즈캔슬링 이어폰</b></span>
+    <span class="pm-d loop" style="--x:.8;--y:.8;--dl:.7s"><i></i><b>LOOP</b></span>
+   </div>
+   <div class="vs-w" data-r>
+    <table class="vs">
+     <thead><tr><th></th><th>일반 이어플러그</th><th>노이즈캔슬링 이어폰</th><th class="me">LOOP</th></tr></thead>
+     <tbody>
+      <tr><th>형태</th><td>폼·실리콘의 단순한 형태</td><td>충전이 필요한 전자기기</td><td class="me">원형 링, 주얼리 같은 디자인</td></tr>
+      <tr><th>소리</th><td>대부분 차단</td><td>능동 차단, 주변음 모드</td><td class="me">필요한 만큼 줄여 대화는 남김</td></tr>
+      <tr><th>장면</th><td>수면, 작업장</td><td>이동, 음악 감상</td><td class="me">공연, 업무, 수면, 일상 전반</td></tr>
+      <tr><th>인식</th><td>청각 보호 도구</td><td>음향 기기</td><td class="me">취향을 드러내는 라이프스타일 아이템</td></tr>
+     </tbody>
+    </table>
+   </div>
+  </div>
+  <div class="sw2">
+   <div data-r><span class="lab">Strength</span><p>기하학적인 제품 디자인과 감각적인 브랜드 이미지로, 소음 감소의 가치를 시각적으로 매력 있게 전달할 수 있다.</p></div>
+   <div data-r><span class="lab">Weakness</span><p>집중이라는 추상적인 경험을 다루기 때문에, 제품의 실제 기능이나 소음 감소 효과가 직관적으로 드러나지 않을 수 있다.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="brand" data-hd="ink">
+ <div class="wrap">
+  <div class="sh"><span class="lab">1.4 Brand status</span><div><h2 class="h2">벨기에에서 시작된 라이프스타일 이어플러그</h2><p>LOOP(루프)는 일상 속 불필요한 소음을 줄이고, 원하는 순간에 더 집중하도록 돕는 벨기에의 이어플러그 브랜드다. 원 형태의 디자인과 다채로운 컬러로 이어플러그를 취향을 표현하는 패션 아이템으로 넓혔다.</p></div></div>
+  <div class="fact-g" data-r>
+   <div class="fact"><span class="lab">Founded</span><b>2016</b><span class="sub">벨기에 앤트워프에서 설립</span></div>
+   <div class="fact"><span class="lab">Revenue 2023</span><b>€126.5M</b><span class="sub">전년 대비 약 3배 성장</span></div>
+   <div class="fact"><span class="lab">Sets sold</span><b>8M+</b><span class="sub">전 세계 누적 판매</span></div>
+   <div class="fact"><span class="lab">Fast Company 2024</span><b>No.1</b><span class="sub">혁신 기업 디자인 부문</span></div>
+  </div>
+  <div class="str-g">
+   <div class="str" data-r><div class="str-h"><span>독창적인 형태의 브랜드 정체성</span><span class="lab">01</span></div><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="72" fill="none" stroke="currentColor" stroke-width="34" opacity="1"/></svg><p>원형의 기하학적 제품 디자인으로, 기존 이어플러그와 차별화되는 LOOP만의 시각적 아이덴티티를 만든다.</p></div>
+   <div class="str" data-r><div class="str-h"><span>기능과 패션의 경계를 허무는 포지셔닝</span><span class="lab">02</span></div><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="76" cy="100" r="56" fill="none" stroke="currentColor" stroke-width="22"/><circle cx="124" cy="100" r="56" fill="none" stroke="var(--red)" stroke-width="22"/></svg><p>기능적인 이어플러그의 이미지를 벗고, 취향과 개성을 표현하는 라이프스타일 아이템으로 자리매김한다.</p></div>
+   <div class="str" data-r><div class="str-h"><span>명확한 브랜드 가치와 방향성</span><span class="lab">03</span></div><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="80" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="100" cy="100" r="52" fill="none" stroke="currentColor" stroke-width="2" opacity=".5"/><circle cx="100" cy="100" r="16" fill="var(--blue)"/></svg><p>소음을 무조건 막는 대신, 자신에게 필요한 소리와 경험을 고른다는 일관된 철학을 전한다.</p></div>
+  </div>
+  <p class="src">Source — WHO, Make Listening Safe · Grand View Research, Earplugs Market Report (2025) · Loop Earplugs Press (2024) · Fast Company, World's Most Innovative Companies (2024)</p>
+ </div>
+</section>
+
+<section class="ch" id="ch2" data-v data-hd="ink" data-ch="02" data-name="Plan &amp; Concept" style="--c:var(--blue)">
+ <div class="wrap">
+  <div class="ch-top"><span class="lab">Chapter 02 / 07</span><span class="ch-kr">캠페인 기획 &amp; 디자인 컨셉</span></div>
+  <h2 class="ch-h disp" aria-label="02 Plan &amp; Concept"><span><i>Plan &amp;</i></span><span><i>Concept</i></span></h2>
+  <ol class="ch-l"><li>2.1 Goal<span>캠페인 목표</span></li><li>2.2 Message<span>메시지</span></li><li>2.3 Direction<span>디자인 방향</span></li><li>2.4 Interview<span>프로젝트 인터뷰</span></li></ol>
+ </div>
+ <svg class="ch-ring" viewBox="0 0 200 200" aria-hidden="true"><circle class="o" cx="100" cy="100" r="98" pathLength="1"/><circle class="d" cx="195.54" cy="121.81" r="5"/></svg>
+</section>
+
+<section class="band" id="goal" data-hd="ink">
+ <div class="wrap">
+  <div class="sh"><span class="lab">2.1 Campaign goal</span><div><h2 class="h2">인지에서 구매까지, 다섯 가지 목표</h2><p>체크리스트로 캠페인 기획을 최종 점검하며, 캠페인이 도달해야 할 목표를 다섯 가지로 정리했다.</p></div></div>
+  <ol class="gl"><li data-r style="--c:var(--red)"><span class="n">01</span><h3>브랜드 인지도 재고</h3><p>단순한 소음 차단 제품을 넘어, 자신에게 중요한 순간에 온전히 집중하도록 돕는 라이프스타일 브랜드로 LOOP의 인식을 넓힌다.</p></li><li data-r style="--c:var(--blue)"><span class="n">02</span><h3>일관된 브랜드 메시지 전달</h3><p>슬로건을 중심으로 포스터, 스토리, 피드에 같은 시각 언어를 적용해 소음 감소와 몰입의 관계를 분명하게 전한다.</p></li><li data-r style="--c:var(--olive)"><span class="n">03</span><h3>고객과의 감정적 연결 강화</h3><p>외부 소음으로 집중이 흐트러지는 순간에 공감하고, 소음이 줄어들며 나만의 순간에 몰입하는 경험으로 감정적 연결을 만든다.</p></li><li data-r style="--c:var(--red)"><span class="n">04</span><h3>시장 차별화</h3><p>소음 감소 수치나 기능을 앞세우는 대신, 소음이 줄어든 뒤 더 선명해지는 나만의 순간을 시각화해 차별화된 경험을 준다.</p></li><li data-r style="--c:var(--blue)"><span class="n">05</span><h3>장기적 매출 효과</h3><p>LOOP를 일상 속 집중을 위한 자연스러운 선택으로 인식시키고, 공감과 선호도를 높여 꾸준한 관심과 구매로 이어지게 한다.</p></li></ol>
+ </div>
+</section>
+
+<section class="band msg-b" id="message" data-hd="light">
+ <div class="wrap">
+  <div class="sh"><span class="lab">2.2 Message</span><span class="sub" style="color:#b8c3e6">핵심 메시지</span></div>
+  <p class="msg-h" id="msgText">LOOP를 통해 불필요한 소음을 줄이고, 놓치고 싶지 않은 나만의 순간에 온전히 몰입하는 것의 가치를 전한다.</p>
+  <div class="msg-g">
+   <div data-r><span class="lab">Insight</span><p>일상의 소음과 방해 요소에서 벗어나, 자신만의 순간에 집중하고 싶은 욕구에 공감한다.</p></div>
+   <div data-r><span class="lab">Benefit</span><p>소음 감소를 단순한 청각 보호가 아닌, 자신에게 집중하기 위한 선택으로 받아들이게 된다.</p></div>
+   <div data-r><span class="lab">Experience</span><p>포스터, SNS, 웹사이트에서 소음이 줄어들며 자신에게 집중하게 되는 변화를 직접 체감한다.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="direction" data-hd="ink">
+ <div class="wrap">
+  <div class="sh"><span class="lab">2.3 Design direction</span><div><h2 class="h2">링 안의 순간만이 선명해진다</h2><p>제품의 소음 감소 기능보다, 소음이 줄어든 뒤 더 선명해지는 개인의 순간에 주목한다. 기능을 감각적인 시각 경험으로 바꾸는 세 가지 방향을 정했다.</p></div></div>
+  <div class="dir-g">
+   <div class="dir" data-r>
+    <div class="dir-v lens" id="lens"><img class="bl" src="assets/car.jpg" alt="" style="object-position:32% 40%"><img class="sh2" src="assets/car.jpg" alt="빨간 차에 기대 눈을 감은 사람. 링 안쪽만 선명하게 보인다" style="object-position:32% 40%"><i class="rg"></i></div>
+    <div class="dir-h"><span>Ring lens</span><span class="lab">01</span></div>
+    <p>원형 링을 렌즈처럼 쓴다. 링 바깥은 흐릿한 소음, 링 안쪽만 선명한 순간으로 보여준다. 이미지 위에서 커서를 움직여 보세요.</p>
+   </div>
+   <div class="dir" data-r>
+    <div class="dir-v"><div class="bars3"><i style="--c:var(--red)"></i><i style="--c:var(--blue)"></i><i style="--c:var(--olive)"></i></div></div>
+    <div class="dir-h"><span>Deep primary</span><span class="lab">02</span></div>
+    <p>가볍고 산뜻한 톤 대신, 선명하고 무거운 원색으로 몰입의 순간을 극대화한다.</p>
+   </div>
+   <div class="dir" data-r>
+    <div class="dir-v chrome"><img src="assets/mb_chrome_blue.jpg" alt="파란 크롬 질감의 LOOP 오브젝트" loading="lazy"></div>
+    <div class="dir-h"><span>Low angle · Chrome</span><span class="lab">03</span></div>
+    <p>하늘을 올려다보는 낮은 앵글의 인물과 리퀴드 크롬 질감의 오브젝트로 감각적인 비주얼을 만든다.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="interview" data-hd="ink" style="padding-top:0">
+ <div class="wrap iv-g">
+  <div class="sh" style="grid-template-columns:minmax(0,1fr);align-content:start"><span class="lab">2.4 Project interview</span><div><h2 class="h2">열 가지 질문으로 다시 본 캠페인</h2><p>프로젝트 인터뷰로 캠페인의 존재 이유부터 온·오프라인 경험까지 방향성을 검토했다.</p></div></div>
+  <div class="iv" data-r><details open><summary><span class="lab">01</span><b>캠페인의 존재 이유는 무엇인가?</b><i aria-hidden="true"></i></summary><p>소음이 가득한 일상에서 자신에게 중요한 순간을 놓치지 않도록, 불필요한 외부 자극을 줄이는 것이 온전한 집중으로 이어진다는 가치를 전하기 위해서다.</p></details><details><summary><span class="lab">02</span><b>어떤 확장 계획을 가지고 있는가?</b><i aria-hidden="true"></i></summary><p>포스터 3종, 릴스 3종, 인스타그램 9피드로 캠페인의 메시지를 일관되게 전하고, 웹 인터랙션으로 사용자가 소음 감소와 집중의 변화를 직접 경험하도록 확장한다.</p></details><details><summary><span class="lab">03</span><b>고객이 찾는 이유는 무엇인가?</b><i aria-hidden="true"></i></summary><p>일상의 소음과 방해 요소에서 벗어나 자신만의 순간에 집중하고 싶은 욕구에 공감하며, LOOP로 이러한 경험을 실현할 수 있다는 가치를 발견하기 때문이다.</p></details><details><summary><span class="lab">04</span><b>캠페인에 남다른 특징이 있다면?</b><i aria-hidden="true"></i></summary><p>제품의 소음 감소 기능 자체보다, 소음이 줄어든 이후 더욱 선명해지는 개인의 순간에 주목한다. 기능적 효과를 감각적인 시각 경험으로 전환하는 것이 특징이다.</p></details><details><summary><span class="lab">05</span><b>외부 고객들이 얻는 혜택은 무엇인가?</b><i aria-hidden="true"></i></summary><p>소음 감소를 단순한 청각 보호가 아닌 자신에게 집중하기 위한 선택으로 인식하게 되며, 일상 속 몰입의 가치를 새롭게 발견할 수 있다.</p></details><details><summary><span class="lab">06</span><b>캠페인이 사라진다면 어떤 점이 달라질까?</b><i aria-hidden="true"></i></summary><p>소음 감소가 가져오는 변화를 기능적인 수치가 아닌, 자신의 일상과 감정에 연결해 공감할 수 있는 경험이 줄어든다.</p></details><details><summary><span class="lab">07</span><b>어떤 문제를 해결할 수 있는가?</b><i aria-hidden="true"></i></summary><p>소음 감소의 필요성이 단순한 소리 차단이나 청각 보호에 한정되어 인식되는 문제를 넘어, 자신에게 중요한 순간에 집중하기 위한 일상적 선택으로 인식을 확장한다.</p></details><details><summary><span class="lab">08</span><b>경쟁사 대비 강점과 약점은 무엇인가?</b><i aria-hidden="true"></i></summary><p>강점은 기하학적인 제품 디자인과 감각적인 브랜드 이미지로 소음 감소의 가치를 시각적으로 매력 있게 전달할 수 있다는 점이다. 약점은 집중이라는 추상적인 경험을 다루기 때문에 제품의 실제 기능이나 효과가 직관적으로 드러나지 않을 수 있다는 점이다.</p></details><details><summary><span class="lab">09</span><b>속한 산업 카테고리의 트렌드는 무엇인가?</b><i aria-hidden="true"></i></summary><p>청각 보호를 넘어 개인의 감각적 편안함과 집중을 고려하는 제품 경험이 중요해지고 있으며, 기능성과 디자인을 결합한 라이프스타일형 이어플러그가 주목받고 있다.</p></details><details><summary><span class="lab">10</span><b>온·오프라인에서 가장 중요한 경험은?</b><i aria-hidden="true"></i></summary><p>포스터와 SNS 콘텐츠, 웹사이트를 통해 소음이 줄어들며 자신에게 집중하게 되는 변화를 사용자가 인지하고 직접 체감하는 경험이다.</p></details></div>
+ </div>
+</section>
+
+<section class="ch" id="ch3" data-v data-hd="ink" data-ch="03" data-name="Brand Language" style="--c:var(--olive)">
+ <div class="wrap">
+  <div class="ch-top"><span class="lab">Chapter 03 / 07</span><span class="ch-kr">브랜드 언어 요소</span></div>
+  <h2 class="ch-h disp" aria-label="03 Brand Language"><span><i>Brand</i></span><span><i>Language</i></span></h2>
+  <ol class="ch-l"><li>3.1 Core value<span>코어밸류</span></li><li>3.2 Brand essence<span>브랜드 에센스</span></li><li>3.3 Slogan<span>슬로건</span></li><li>3.4 Keywords<span>컨셉 · 디자인 키워드</span></li></ol>
+ </div>
+ <svg class="ch-ring" viewBox="0 0 200 200" aria-hidden="true"><circle class="o" cx="100" cy="100" r="98" pathLength="1"/><circle class="d" cx="142.52" cy="188.29" r="5"/></svg>
+</section>
+
+<section class="band dark" id="values" data-hd="light">
+ <div class="wrap">
+  <div class="sh"><span class="lab">3.1 Core value</span><div><h2 class="h2">조절하고, 집중하고, 표현한다</h2><p>브랜드의 핵심 가치를 세 단어로 정리했다. 모든 캠페인 언어와 비주얼은 이 세 가지에서 출발한다.</p></div></div>
+  <div class="cv-g">
+   <div class="cv" data-r><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="76" fill="none" stroke="#3a3a3a" stroke-width="30"/><circle class="rot" cx="100" cy="100" r="76" fill="none" stroke="var(--red)" stroke-width="30" stroke-dasharray="300 478" stroke-linecap="butt"/></svg><h3 class="disp">Control</h3><span class="sub">조절</span><p>상황과 목적에 맞게 소리의 강도를 스스로 조절한다. 모든 소리를 막는 대신, 필요한 소리만 남긴다.</p></div>
+   <div class="cv" data-r><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="88" fill="none" stroke="#3a3a3a" stroke-width="2"/><circle cx="100" cy="100" r="62" fill="none" stroke="#5a5a5a" stroke-width="2"/><circle cx="100" cy="100" r="36" fill="none" stroke="var(--blue)" stroke-width="22"/></svg><h3 class="disp">Focus</h3><span class="sub">집중</span><p>불필요한 자극을 줄여, 자신에게 중요한 순간에 온전히 집중한다.</p></div>
+   <div class="cv" data-r><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="70" cy="80" r="46" fill="none" stroke="var(--red)" stroke-width="16"/><circle cx="130" cy="80" r="46" fill="none" stroke="var(--blue)" stroke-width="16"/><circle cx="100" cy="132" r="46" fill="none" stroke="var(--olive)" stroke-width="16"/></svg><h3 class="disp">Expression</h3><span class="sub">표현</span><p>원형의 디자인과 다채로운 컬러로, 이어플러그를 개인의 취향을 드러내는 패션 아이템으로 만든다.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="essence" data-hd="ink">
+ <div class="wrap">
+  <div class="sh"><span class="lab">3.2 Brand essence</span><span class="sub">브랜드 에센스</span></div>
+  <div class="es">
+   <p class="es-h disp" data-r>Clear<br>moment.</p>
+   <p class="es-kr" data-r>단순한 소음 차단을 넘어, 소중한 순간을 더욱 선명하게.</p>
+  </div>
+  <table class="bt" data-r>
+   <tr><th>Brand name</th><td>LOOP(루프) — 원형의 이어플러그 디자인을 상징하는 브랜드명</td></tr>
+   <tr><th>Brand vision</th><td>누구나 주변의 감각적 환경을 스스로 조절하며, 자신에게 중요한 순간을 온전히 경험할 수 있는 세상을 지향한다.</td></tr>
+   <tr><th>Brand mission</th><td>혁신적인 소음 조절 기술과 편안하고 감각적인 디자인을 결합해, 일상 속 불필요한 자극을 줄이고 개인에게 맞는 감각적 경험을 제공한다.</td></tr>
+  </table>
+ </div>
+</section>
+
+<section class="slogan" id="slogan" data-hd="light" aria-label="Campaign slogan">
+ <div class="sl-pin">
+  <div class="sl-clip"><img class="sl-img" src="assets/green.jpg" alt="초록 니트를 입고 머리칼을 휘날리며 웃는 사람, 귀에 초록 LOOP"></div>
+  <div class="sl-text disp" aria-hidden="true"><span class="l1">Focus on</span><span class="l2">your</span><span class="l3">moment.</span></div>
+  <div class="sl-ring"></div>
+  <div class="sl-cap"><span class="lab">3.3 Slogan — Focus on your moment.</span><p>놓치고 싶지 않은 나만의 순간에, 온전히.</p></div>
+ </div>
+</section>
+
 <section class="band dark" id="concept" data-hd="light">
  <div class="wrap">
-  <div class="sh"><span class="lab">Campaign keywords</span><div><h2 class="h2">몰입, 선명함, 그리고 개성.</h2><p>브랜드의 가치를 바탕으로 캠페인이 전할 세 가지 키워드를 도출했다. 링 안의 순간만이 선명해진다.</p></div></div>
+  <div class="sh"><span class="lab">3.4 Concept keywords</span><div><h2 class="h2">몰입, 선명함, 그리고 개성.</h2><p>브랜드의 가치를 바탕으로 캠페인이 전할 세 가지 키워드를 도출했다. 링 안의 순간만이 선명해진다.</p></div></div>
   <div class="kw" id="kw">
    <article class="kw-i" style="--c:var(--blue)" tabindex="0" data-r>
     <div class="ring"><img src="assets/green.jpg" alt="바람에 머리칼을 날리며 눈을 감고 웃는 사람" style="object-position:60% 30%"><span class="ko">몰입</span></div>
@@ -1287,21 +1763,30 @@ input[type=range]{width:100%;accent-color:var(--ink);min-height:44px}
     <p>모두가 같은 소리에 집중할 필요 없이, 각자가 중요하게 여기는 순간에 자신만의 방식으로 몰입할 수 있다는 가치를 전달한다.</p>
    </article>
   </div>
+  <div class="dk">
+   <div class="sh"><span class="lab">Design keywords</span><div><h2 class="h2">원형, 딥 톤, 크롬, 로우 앵글</h2><p>컨셉 키워드를 화면 위의 언어로 옮긴 네 가지 디자인 키워드.</p></div></div>
+   <div class="dk-g">
+    <div class="dk-i" data-r><div class="dk-v"><svg class="dk-ring" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="70" fill="none" stroke="#fff" stroke-width="34"/></svg></div><h3 class="disp">Circle</h3><span class="sub">원형</span><p>제품과 심볼의 원형 링을 모든 그래픽의 기본 형태로 쓴다.</p></div>
+    <div class="dk-i" data-r><div class="dk-v"><div class="bars3"><i style="--c:var(--red)"></i><i style="--c:var(--blue)"></i><i style="--c:var(--olive)"></i></div></div><h3 class="disp">Deep tone</h3><span class="sub">딥 톤</span><p>Deep Red, Deep Blue, Deep Olive. 무겁고 선명한 원색.</p></div>
+    <div class="dk-i" data-r><div class="dk-v"><img src="assets/mb_chrome_red.jpg" alt="빨간 크롬 질감의 LOOP 오브젝트" loading="lazy"></div><h3 class="disp">Liquid chrome</h3><span class="sub">리퀴드 크롬</span><p>빛을 머금은 크롬 질감으로 제품의 존재감을 강조한다.</p></div>
+    <div class="dk-i" data-r><div class="dk-v"><img src="assets/green.jpg" alt="하늘을 배경으로 올려다본 인물" loading="lazy" style="object-position:62% 30%"></div><h3 class="disp">Low angle</h3><span class="sub">로우 앵글</span><p>하늘을 배경으로 올려다본 시선, 소음에서 벗어난 해방감.</p></div>
+   </div>
+  </div>
  </div>
 </section>
 
-<section class="slogan" id="slogan" data-hd="light" aria-label="Campaign slogan">
- <div class="sl-pin">
-  <div class="sl-clip"><img class="sl-img" src="assets/green.jpg" alt="초록 니트를 입고 머리칼을 휘날리며 웃는 사람, 귀에 초록 LOOP"></div>
-  <div class="sl-text disp" aria-hidden="true"><span class="l1">Focus on</span><span class="l2">your</span><span class="l3">moment.</span></div>
-  <div class="sl-ring"></div>
-  <div class="sl-cap"><span class="lab">Campaign slogan — Focus on your moment.</span><p>놓치고 싶지 않은 나만의 순간에, 온전히.</p></div>
+<section class="ch" id="ch4" data-v data-hd="ink" data-ch="04" data-name="Logo &amp; Symbol" style="--c:var(--red)">
+ <div class="wrap">
+  <div class="ch-top"><span class="lab">Chapter 04 / 07</span><span class="ch-kr">로고 &amp; 심볼</span></div>
+  <h2 class="ch-h disp" aria-label="04 Logo &amp; Symbol"><span><i>Logo &amp;</i></span><span><i>Symbol</i></span></h2>
+  <ol class="ch-l"><li>4.1 Symbol<span>심볼</span></li><li>4.2 Logo type<span>로고타입</span></li><li>4.3 Motion<span>로고 모션</span></li></ol>
  </div>
+ <svg class="ch-ring" viewBox="0 0 200 200" aria-hidden="true"><circle class="o" cx="100" cy="100" r="98" pathLength="1"/><circle class="d" cx="57.48" cy="188.29" r="5"/></svg>
 </section>
 
 <section class="band" id="identity" data-hd="ink">
  <div class="wrap">
-  <div class="sh"><span class="lab">Logo</span><div><h2 class="h2">링은 그대로, 로고타입은 새롭게.</h2><p>기존 로고의 원형 심볼은 유지하고, 대문자를 이용해 원형 링의 형태에 맞춘 로고타입을 새로 제작했다.</p></div></div>
+  <div class="sh"><span class="lab">4.1 Logo &amp; Symbol</span><div><h2 class="h2">링은 그대로, 로고타입은 새롭게.</h2><p>기존 로고의 원형 심볼은 유지하고, 대문자를 이용해 원형 링의 형태에 맞춘 로고타입을 새로 제작했다.</p></div></div>
   <div class="logo-g">
    <div class="card" data-r>
     <span class="lab">Symbol</span>
@@ -1326,8 +1811,17 @@ input[type=range]{width:100%;accent-color:var(--ink);min-height:44px}
  </div>
 </section>
 
+<section class="ch" id="ch5" data-v data-hd="ink" data-ch="05" data-name="Visual Guide" style="--c:var(--blue)">
+ <div class="wrap">
+  <div class="ch-top"><span class="lab">Chapter 05 / 07</span><span class="ch-kr">비주얼 가이드</span></div>
+  <h2 class="ch-h disp" aria-label="05 Visual Guide"><span><i>Visual</i></span><span><i>Guide</i></span></h2>
+  <ol class="ch-l"><li>5.1 Color<span>컬러</span></li><li>5.2 Typography<span>타이포그래피</span></li><li>5.3 Moodboard<span>AI 이미지 무드보드</span></li><li>5.4 Icon<span>아이콘</span></li></ol>
+ </div>
+ <svg class="ch-ring" viewBox="0 0 200 200" aria-hidden="true"><circle class="o" cx="100" cy="100" r="98" pathLength="1"/><circle class="d" cx="4.46" cy="121.81" r="5"/></svg>
+</section>
+
 <section class="band col" id="color" data-hd="ink">
- <div class="wrap"><div class="sh"><span class="lab">Color</span><div><h2 class="h2">선명한 몰입의 순간</h2><p>가볍고 산뜻한 톤 대신, 선명하고 무거운 톤의 세 가지 컬러로 몰입의 순간을 극대화한다.</p></div></div></div>
+ <div class="wrap"><div class="sh"><span class="lab">5.1 Color</span><div><h2 class="h2">선명한 몰입의 순간</h2><p>가볍고 산뜻한 톤 대신, 선명하고 무거운 톤의 세 가지 컬러로 몰입의 순간을 극대화한다.</p></div></div></div>
  <div class="sw" id="sw" data-hd="light">
   <div class="sw-i" style="--c:#BC0D0D" tabindex="0"><span class="sw-hex">#BC0D0D</span><span class="sw-b"><b>Deep Red</b><span>선명</span></span></div>
   <div class="sw-i" style="--c:#012C73" tabindex="0"><span class="sw-hex">#012C73</span><span class="sw-b"><b>Deep Blue</b><span>몰입</span></span></div>
@@ -1337,7 +1831,7 @@ input[type=range]{width:100%;accent-color:var(--ink);min-height:44px}
 
 <section class="band" id="type" data-hd="ink">
  <div class="wrap">
-  <div class="sh"><span class="lab">Typography</span><div><h2 class="h2">Helvetica &amp; Pretendard</h2><p>간결하고 정제된 형태와 높은 가독성으로, 불필요한 소음을 줄이고 중요한 순간에 집중한다는 메시지를 명확하게 전달한다. 두 서체의 균형 잡힌 형태는 리퀴드 크롬의 유기적인 비주얼과 조화를 이룬다.</p></div></div>
+  <div class="sh"><span class="lab">5.2 Typography</span><div><h2 class="h2">Helvetica &amp; Pretendard</h2><p>간결하고 정제된 형태와 높은 가독성으로, 불필요한 소음을 줄이고 중요한 순간에 집중한다는 메시지를 명확하게 전달한다. 두 서체의 균형 잡힌 형태는 리퀴드 크롬의 유기적인 비주얼과 조화를 이룬다.</p></div></div>
   <div class="tt-ctrl" data-r>
    <div><label class="sub" for="ttIn">Sample</label><input id="ttIn" type="text" value="Focus on your moment. 지금, 나의 순간." maxlength="60" autocomplete="off"></div>
    <div><label class="sub" for="ttW">Weight <output id="ttWo">500</output></label><input id="ttW" type="range" min="100" max="900" step="1" value="500"></div>
@@ -1359,11 +1853,76 @@ input[type=range]{width:100%;accent-color:var(--ink);min-height:44px}
  </div>
 </section>
 
-<section class="band dark" id="package" data-hd="light">
+<section class="band" id="mood" data-hd="ink">
  <div class="wrap">
-  <div class="sh"><span class="lab">Packaging · Signage</span><div><h2 class="h2">손에 쥐는 순간부터, 거리의 사인까지</h2><p>세 가지 메인 컬러와 원형 링, 로고를 패키지와 사이니지에 동일하게 적용했다. 제품을 처음 손에 쥐는 순간부터 공간에서 마주치는 사인까지, 모든 접점에서 같은 경험이 이어진다.</p></div></div>
+  <div class="sh"><span class="lab">5.3 AI image moodboard</span><div><h2 class="h2">하늘, 크롬, 그리고 귀</h2><p>AI 이미지로 캠페인의 비주얼 무드를 탐색했다. 하늘을 배경으로 한 인물, 리퀴드 크롬 오브젝트, 귀 클로즈업 세 갈래로 정리했다. 이미지에 커서를 올리면 그 장면만 선명해진다.</p></div></div>
+  <div class="mb" data-r><figure><img src="assets/green.jpg" width="2200" height="1555" alt="초록 니트를 입고 하늘 아래 웃는 인물" loading="lazy"></figure><figure><img src="assets/mb_ear_red.jpg" width="244" height="301" alt="빨간 크롬 LOOP를 낀 귀 클로즈업" loading="lazy"></figure><figure><img src="assets/mb_chrome_blue.jpg" width="244" height="300" alt="파란 크롬 LOOP 오브젝트" loading="lazy"></figure><figure><img src="assets/trio.jpg" width="2000" height="1504" alt="서로 다른 색의 LOOP를 낀 세 사람" loading="lazy"></figure><figure><img src="assets/mb_ear_green.jpg" width="244" height="290" alt="초록 크롬 LOOP를 낀 귀 클로즈업" loading="lazy"></figure><figure><img src="assets/car.jpg" width="2200" height="1471" alt="빨간 차에 기대 하늘을 향한 인물" loading="lazy"></figure><figure><img src="assets/mb_chrome_red.jpg" width="242" height="301" alt="빨간 크롬 LOOP 오브젝트" loading="lazy"></figure><figure><img src="assets/story_ear.jpg" width="744" height="1230" alt="파란 LOOP를 낀 귀" loading="lazy"></figure><figure><img src="assets/mb_ear_blue.jpg" width="242" height="300" alt="파란 크롬 LOOP를 낀 귀 클로즈업" loading="lazy"></figure><figure><img src="assets/mb_chrome_green.jpg" width="242" height="290" alt="초록 크롬 LOOP 오브젝트" loading="lazy"></figure></div>
  </div>
 </section>
+
+<section class="band" id="icons" data-hd="ink" style="padding-top:0">
+ <div class="wrap">
+  <div class="sh"><span class="lab">5.4 Icon</span><div><h2 class="h2">링에서 시작한 아이콘</h2><p>원형 링을 기본 틀로, LOOP를 사용하는 여섯 가지 순간을 단순한 선으로 그렸다. 아이콘에 커서를 올리면 링이 메인 컬러로 채워진다.</p></div></div>
+  <div class="ic-g"><div class="ic" data-r style="--c:var(--red);--fg:#fff"><svg viewBox="0 0 64 64" aria-hidden="true"><circle class="bg" cx="32" cy="32" r="29"/><circle class="gl" cx="32" cy="32" r="12"/><circle class="fl" cx="32" cy="32" r="4"/></svg><b>Focus</b><span>집중</span></div><div class="ic" data-r style="--c:var(--blue);--fg:#fff"><svg viewBox="0 0 64 64" aria-hidden="true"><circle class="bg" cx="32" cy="32" r="29"/><path class="gl" d="M36 19a13 13 0 1 0 9 22a10.5 10.5 0 0 1 -9 -22z"/></svg><b>Sleep</b><span>수면</span></div><div class="ic" data-r style="--c:var(--olive);--fg:var(--ink)"><svg viewBox="0 0 64 64" aria-hidden="true"><circle class="bg" cx="32" cy="32" r="29"/><circle class="gl" cx="27" cy="41" r="4.5"/><path class="gl" d="M31.5 41V20l10 3.5v6.5l-10-3.5"/></svg><b>Live</b><span>공연</span></div><div class="ic" data-r style="--c:var(--red);--fg:#fff"><svg viewBox="0 0 64 64" aria-hidden="true"><circle class="bg" cx="32" cy="32" r="29"/><rect class="gl" x="21" y="22" width="22" height="15" rx="2"/><path class="gl" d="M17 42h30"/></svg><b>Work</b><span>업무</span></div><div class="ic" data-r style="--c:var(--blue);--fg:#fff"><svg viewBox="0 0 64 64" aria-hidden="true"><circle class="bg" cx="32" cy="32" r="29"/><rect class="gl" x="23" y="18" width="18" height="22" rx="4"/><path class="gl" d="M23 30h18M26 40l-3 5M38 40l3 5"/><circle class="fl" cx="28" cy="35" r="1.6"/><circle class="fl" cx="36" cy="35" r="1.6"/></svg><b>Commute</b><span>이동</span></div><div class="ic" data-r style="--c:var(--olive);--fg:var(--ink)"><svg viewBox="0 0 64 64" aria-hidden="true"><circle class="bg" cx="32" cy="32" r="29"/><path class="gl" d="M32 17c1.6 0 2.4 1.6 2.4 4v6.6l10.6 6v3l-10.6-3.2v6.4l3.6 2.8v2.6L32 43.6l-6 1.6v-2.6l3.6-2.8v-6.4L19 36.6v-3l10.6-6V21c0-2.4.8-4 2.4-4z"/></svg><b>Travel</b><span>여행</span></div></div>
+  <div class="ic-rule">
+   <div data-r><span class="lab">Grid</span><p>64×64 그리드, 바깥 링 지름 58, 내부 그림은 지름 28 안에 둔다.</p></div>
+   <div data-r><span class="lab">Stroke</span><p>2px 선, 둥근 끝처리. 면은 작은 점에만 쓴다.</p></div>
+   <div data-r><span class="lab">Color</span><p>기본은 잉크 단색, 강조할 때 링을 메인 컬러로 채우고 그림을 흰색으로 바꾼다.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="ch" id="ch6" data-v data-hd="ink" data-ch="06" data-name="Key Visual" style="--c:var(--olive)">
+ <div class="wrap">
+  <div class="ch-top"><span class="lab">Chapter 06 / 07</span><span class="ch-kr">키비주얼 &amp; 시각 아이덴티티</span></div>
+  <h2 class="ch-h disp" aria-label="06 Key Visual"><span><i>Key</i></span><span><i>Visual</i></span></h2>
+  <ol class="ch-l"><li>6.1 Key visual<span>메인 키비주얼</span></li><li>6.2 Application<span>적용 방식</span></li></ol>
+ </div>
+ <svg class="ch-ring" viewBox="0 0 200 200" aria-hidden="true"><circle class="o" cx="100" cy="100" r="98" pathLength="1"/><circle class="d" cx="23.38" cy="38.90" r="5"/></svg>
+</section>
+
+<section class="band dark" id="kv" data-hd="light" style="padding-bottom:clamp(40px,5vw,72px)">
+ <div class="wrap">
+  <div class="sh"><span class="lab">6.1 Key visual</span><div><h2 class="h2">세 사람, 세 개의 링, 하나의 순간</h2><p>하늘을 배경으로 낮은 앵글에서 담은 세 사람의 웃음 위에, 각기 다른 컬러의 LOOP를 더했다. 키비주얼은 캠페인의 모든 접점에서 기준이 되는 이미지다. 번호를 눌러 구성 요소를 확인해 보세요.</p></div></div>
+ </div>
+</section>
+<section class="kv" data-hd="light" aria-label="메인 키비주얼">
+ <img src="assets/hero.jpg" width="1920" height="1080" alt="하늘 아래 웃는 세 사람, 귀에 각각 올리브·블루·레드 LOOP" loading="lazy">
+ <svg class="wm kv-wm" viewBox="0 0 678 180" aria-label="LOOP"><use href="#wm"/></svg>
+ <p class="kv-sl disp" aria-hidden="true">Focus on your moment.</p>
+  <button class="pin " type="button" style="--x:0.62;--y:0.12" aria-expanded="false" aria-label="1. Low angle · Sky"><span>1</span><span class="pin-c" role="tooltip"><b>Low angle · Sky</b>하늘을 배경으로 올려다본 낮은 앵글. 일상의 소음에서 벗어난 해방감을 담는다.</span></button>
+  <button class="pin " type="button" style="--x:0.53;--y:0.44" aria-expanded="false" aria-label="2. Three LOOPs"><span>2</span><span class="pin-c" role="tooltip"><b>Three LOOPs</b>세 사람이 각자 다른 컬러의 LOOP를 착용한다. 각자의 방식으로 몰입하는 개성.</span></button>
+  <button class="pin up" type="button" style="--x:0.46;--y:0.78" aria-expanded="false" aria-label="3. Deep primary"><span>3</span><span class="pin-c" role="tooltip"><b>Deep primary</b>의상의 레드·블루·올리브가 캠페인 컬러와 그대로 이어진다.</span></button>
+  <button class="pin " type="button" style="--x:0.1;--y:0.34" aria-expanded="false" aria-label="4. Motion"><span>4</span><span class="pin-c" role="tooltip"><b>Motion</b>흩날리는 머리칼과 웃음, 움직임 속에서 포착한 몰입의 순간.</span></button>
+</section>
+<section class="band dark" data-hd="light" style="padding-top:clamp(32px,4vw,56px)">
+ <div class="wrap">
+  <ol class="kv-l"><li data-r><b>01 Low angle · Sky</b>하늘을 배경으로 올려다본 낮은 앵글. 일상의 소음에서 벗어난 해방감을 담는다.</li><li data-r><b>02 Three LOOPs</b>세 사람이 각자 다른 컬러의 LOOP를 착용한다. 각자의 방식으로 몰입하는 개성.</li><li data-r><b>03 Deep primary</b>의상의 레드·블루·올리브가 캠페인 컬러와 그대로 이어진다.</li><li data-r><b>04 Motion</b>흩날리는 머리칼과 웃음, 움직임 속에서 포착한 몰입의 순간.</li></ol>
+ </div>
+</section>
+
+<section class="band" id="apply" data-hd="ink">
+ <div class="wrap">
+  <div class="sh"><span class="lab">6.2 Application</span><div><h2 class="h2">하나의 규칙, 여러 개의 화면</h2><p>로고는 상단 중앙, 슬로건은 화면 정중앙에 둔다. 매체의 비율이 바뀌어도 인물의 얼굴과 링이 중심에 오도록 크롭한다. 카드에 커서를 올리면 기준선이 나타난다.</p></div></div>
+  <div class="ap-g"><figure class="ap bb" data-r><div class="ap-c"><img src="assets/hero.jpg" alt="" loading="lazy" style="object-position:50% 40%"><svg class="wm apw" style="top:7%" viewBox="0 0 678 180" aria-hidden="true"><use href="#wm"/></svg><span class="s">Focus on your moment.</span><i class="gd2"></i></div><figcaption><span class="lab">Billboard 16:9</span><span class="sub">전광판 · 웹 메인</span></figcaption></figure><figure class="ap ps" data-r><div class="ap-c"><img src="assets/car.jpg" alt="" loading="lazy" style="object-position:30% 40%"><svg class="wm apw" style="top:6%" viewBox="0 0 678 180" aria-hidden="true"><use href="#wm"/></svg><span class="s">Focus on your moment.</span><i class="gd2"></i></div><figcaption><span class="lab">Poster 2:3</span><span class="sub">포스터</span></figcaption></figure><figure class="ap st2" data-r><div class="ap-c"><img src="assets/green.jpg" alt="" loading="lazy" style="object-position:58% 40%"><svg class="wm apw" style="top:9%" viewBox="0 0 678 180" aria-hidden="true"><use href="#wm"/></svg><span class="s">Focus on your moment.</span><i class="gd2"></i></div><figcaption><span class="lab">Story 9:16</span><span class="sub">인스타 스토리</span></figcaption></figure><figure class="ap fd" data-r><div class="ap-c"><img src="assets/trio.jpg" alt="" loading="lazy" style="object-position:20% 30%"><svg class="wm apw" style="top:8%" viewBox="0 0 678 180" aria-hidden="true"><use href="#wm"/></svg><span class="s">Focus on your moment.</span><i class="gd2"></i></div><figcaption><span class="lab">Feed 1:1</span><span class="sub">인스타 피드</span></figcaption></figure><figure class="ap fd2" data-r><div class="ap-c"><img src="assets/trio.jpg" alt="" loading="lazy" style="object-position:86% 20%"><svg class="wm apw" style="top:8%" viewBox="0 0 678 180" aria-hidden="true"><use href="#wm"/></svg><span class="s">Focus on your moment.</span><i class="gd2"></i></div><figcaption><span class="lab">Feed 1:1</span><span class="sub">인스타 피드</span></figcaption></figure></div>
+ </div>
+</section>
+
+<section class="ch" id="ch7" data-v data-hd="ink" data-ch="07" data-name="Contents &amp; Mockup" style="--c:var(--red)">
+ <div class="wrap">
+  <div class="ch-top"><span class="lab">Chapter 07 / 07</span><span class="ch-kr">콘텐츠 디자인 &amp; 목업</span></div>
+  <h2 class="ch-h disp" aria-label="07 Contents &amp; Mockup"><span><i>Contents &amp;</i></span><span><i>Mockup</i></span></h2>
+  <ol class="ch-l"><li>7.1 Package · Sign<span>패키지 · 사이니지</span></li><li>7.2 Poster<span>포스터 · 모션 포스터</span></li><li>7.3 Instagram<span>스토리 · 피드</span></li><li>7.4 Web · App<span>웹 · 모바일</span></li><li>7.5 Offline<span>플래그십 스토어</span></li><li>7.6 Goods<span>굿즈</span></li></ol>
+ </div>
+ <svg class="ch-ring" viewBox="0 0 200 200" aria-hidden="true"><circle class="o" cx="100" cy="100" r="98" pathLength="1"/><circle class="d" cx="100.00" cy="2.00" r="5"/></svg>
+</section>
+
+<section class="band dark" id="package" data-hd="light">
+ <div class="wrap">
+  <div class="sh"><span class="lab">7.1 Packaging · Signage</span><div><h2 class="h2">손에 쥐는 순간부터, 거리의 사인까지</h2><p>세 가지 메인 컬러와 원형 링, 로고를 패키지와 사이니지에 동일하게 적용했다. 제품을 처음 손에 쥐는 순간부터 공간에서 마주치는 사인까지, 모든 접점에서 같은 경험이 이어진다.</p></div></div>
+ </div>
+</section>
+
 <section class="full" data-hd="ink" aria-label="패키지와 사이니지 목업">
  <img src="assets/mock_pkg_lineup.jpg" width="1920" height="1080" alt="빨강, 파랑, 올리브 세 가지 LOOP 패키지 박스가 나란히 선 목업" loading="lazy">
  <img src="assets/mock_pkg_stack.jpg" width="1920" height="1080" alt="눕혀 쌓은 LOOP 패키지와 세워 둔 파란 패키지 목업" loading="lazy">
@@ -1372,21 +1931,29 @@ input[type=range]{width:100%;accent-color:var(--ink);min-height:44px}
  <img src="assets/mock_sign_banner.jpg" width="1920" height="1080" alt="천장에서 늘어뜨린 LOOP 패브릭 배너 3종" loading="lazy">
  <img src="assets/mock_sign_blade.jpg" width="1920" height="1080" alt="건물 외벽에 걸린 원형 LOOP 돌출 사인" loading="lazy">
 </section>
+
 <section class="band dark" id="campaign" data-hd="light">
  <div class="wrap">
-  <div class="sh"><span class="lab">Poster</span><div><h2 class="h2">세 장의 포스터, 세 개의 순간</h2><p>슬로건을 중심으로 세 장의 포스터에 일관된 시각 언어를 적용했다. 낮은 앵글과 선명한 원색 속에서, 소음에서 벗어나 자신의 순간에 몰입한 얼굴을 담았다.</p></div></div>
+  <div class="sh"><span class="lab">7.2 Poster</span><div><h2 class="h2">세 장의 포스터, 세 개의 순간</h2><p>슬로건을 중심으로 세 장의 포스터에 일관된 시각 언어를 적용했다. 낮은 앵글과 선명한 원색 속에서, 소음에서 벗어나 자신의 순간에 몰입한 얼굴을 담았다.</p></div></div>
  </div>
 </section>
+
 <section class="full" data-hd="light" aria-label="포스터와 빌보드 목업">
  <img src="assets/poster_wall.jpg" width="1920" height="1080" alt="거리 벽면에 나란히 걸린 LOOP 포스터 3종" loading="lazy">
  <img src="assets/ooh_car.jpg" width="1920" height="1080" alt="건물 외벽 전광판에 걸린 빨간 차 키비주얼" loading="lazy">
  <img src="assets/ooh_trio.jpg" width="1920" height="1080" alt="건물 외벽 전광판에 걸린 세 사람 키비주얼" loading="lazy">
 </section>
 
+<section class="band dark" id="motion" data-hd="light">
+ <div class="wrap">
+  <div class="sh"><span class="lab">7.2 Motion poster</span><div><h2 class="h2">링이 지나간 자리만 선명해진다</h2><p>세 장의 포스터를 움직이는 디지털 사이니지용 모션 포스터로 확장했다. 흐릿한 소음 위로 링이 지나가며 순간을 비추고, 마지막에 화면 전체가 선명해지며 슬로건이 떠오른다.</p></div></div>
+  <div class="mp-g" role="img" aria-label="세 장의 모션 포스터: 흐린 사진 위를 링이 움직이며 선명하게 비추고, 화면 전체가 선명해지면 슬로건이 나타난다"><figure class="mp" data-r><div class="mp-c" style="--ax:34%;--ay:30%;--bx:62%;--by:62%;--d:9s;--dl:0s"><img class="bl" src="assets/car.jpg" alt="" loading="lazy" style="object-position:30% 40%"><img class="sp" src="assets/car.jpg" alt="" loading="lazy" style="object-position:30% 40%"><i class="rg"></i><svg class="wm apw" viewBox="0 0 678 180" aria-hidden="true"><use href="#wm"/></svg></div><figcaption><span class="lab">Clarity</span><span class="sub">선명함</span></figcaption></figure><figure class="mp" data-r><div class="mp-c" style="--ax:30%;--ay:36%;--bx:66%;--by:48%;--d:9s;--dl:-3s"><img class="bl" src="assets/trio.jpg" alt="" loading="lazy" style="object-position:52% 30%"><img class="sp" src="assets/trio.jpg" alt="" loading="lazy" style="object-position:52% 30%"><i class="rg"></i><svg class="wm apw b" viewBox="0 0 678 180" aria-hidden="true"><use href="#wm"/></svg><span class="s">Focus on your moment.</span></div><figcaption><span class="lab">Individuality</span><span class="sub">개성</span></figcaption></figure><figure class="mp" data-r><div class="mp-c" style="--ax:58%;--ay:26%;--bx:40%;--by:60%;--d:9s;--dl:-6s"><img class="bl" src="assets/green.jpg" alt="" loading="lazy" style="object-position:60% 30%"><img class="sp" src="assets/green.jpg" alt="" loading="lazy" style="object-position:60% 30%"><i class="rg"></i><svg class="wm apw" viewBox="0 0 678 180" aria-hidden="true"><use href="#wm"/></svg></div><figcaption><span class="lab">Immersion</span><span class="sub">몰입</span></figcaption></figure></div>
+ </div>
+</section>
 <section class="band story" id="social" data-hd="light">
  <div class="wrap st-g">
   <div class="st-txt" data-r>
-   <span class="lab">Instagram story</span>
+   <span class="lab">7.3 Instagram story</span>
    <h2 class="h2">넘기던 손이<br>멈추는 순간</h2>
    <p>빠르게 넘어가는 스토리 위에 슬로건을 올렸다. 리퀴드 크롬처럼 빛나는 그라데이션 타이포가, 소음 같은 피드 속에서 나만의 순간으로 시선을 옮긴다.</p>
   </div>
@@ -1411,7 +1978,7 @@ input[type=range]{width:100%;accent-color:var(--ink);min-height:44px}
 <section class="band" id="feed" data-hd="ink">
  <div class="wrap fd-g">
   <div class="fd-txt" data-r>
-   <span class="lab">Instagram feed</span>
+   <span class="lab">7.3 Instagram feed</span>
    <h2 class="h2">9개의 피드,<br>하나의 흐름</h2>
    <p>불필요한 소음을 덜어내며 사용자가 자신의 순간에 집중하게 되는 과정을 아홉 개의 피드에 기승전결로 담았다. 메인 컬러를 활용해 몰입을 극대화했다.</p>
    <ol class="fd-steps" id="fdSteps">
@@ -1421,6 +1988,12 @@ input[type=range]{width:100%;accent-color:var(--ink);min-height:44px}
    </ol>
   </div>
   <div class="fd-phone" id="fdPhone" data-r><img src="assets/feed.webp" alt="LOOP 인스타그램 프로필과 3×3 피드: 크롬 LOOP 그래픽, 키비주얼 사진, 귀 클로즈업이 번갈아 배치됨"><div class="fd-rows"><i></i><i></i><i></i></div></div>
+ </div>
+</section>
+
+<section class="band webhd" id="webhd" data-hd="ink">
+ <div class="wrap">
+  <div class="sh" style="padding-bottom:0"><span class="lab">7.4 Web · App</span><div><h2 class="h2">화면 안에서 직접 조작하는 캠페인 사이트</h2><p>캠페인 웹사이트를 아이맥과 모바일 화면에 그대로 넣었다. 커서로 스크롤하고 눌러 보세요.</p></div></div>
  </div>
 </section>
 
@@ -1436,7 +2009,7 @@ input[type=range]{width:100%;accent-color:var(--ink);min-height:44px}
 <section class="band mob" id="mobile" data-hd="light">
  <div class="wrap mob-g">
   <div class="mob-txt" data-r>
-   <span class="lab">Mobile</span>
+   <span class="lab">7.4 Mobile</span>
    <h2 class="h2">손안에서도,<br>나만의 순간에</h2>
    <p>캠페인 웹사이트를 세로 화면에 맞춰 재구성한 모바일 화면.</p>
    <span class="sub">화면 안을 스크롤해 보세요</span>
@@ -1448,6 +2021,47 @@ input[type=range]{width:100%;accent-color:var(--ink);min-height:44px}
     <i class="mob-home" aria-hidden="true"></i>
    </div>
   </div>
+ </div>
+</section>
+
+<section class="band dark" id="store" data-hd="light">
+ <div class="wrap">
+  <div class="sh"><span class="lab">7.5 Offline — Flagship store</span><div><h2 class="h2">소음의 홀을 지나, 몰입의 방으로</h2><p>플래그십 스토어는 밝은 홀에서 빛나는 원형 포털을 지나 깊은 블루의 포커스 룸에 이르는 동선으로 구성했다. 공간을 걷는 일 자체가, 소음에서 나만의 순간으로 들어가는 경험이 된다.</p></div></div>
+ </div>
+</section>
+<section class="full" data-hd="ink" aria-label="플래그십 스토어 이미지">
+ <img src="assets/store_hall.jpg" width="1920" height="1080" alt="양쪽 벽에 컬러별 패키지가 진열된 밝은 홀과, 정면의 빛나는 원형 포털 너머 블루 포커스 룸" loading="lazy">
+ <img src="assets/store_wall.jpg" width="1920" height="1080" alt="벽에 뚫린 레드·블루·올리브 원형 니치에 LOOP 패키지를 진열한 디스플레이 월" loading="lazy">
+</section>
+<section class="band dark" data-hd="light" style="padding-top:clamp(56px,6vw,96px)">
+ <div class="wrap">
+  <ol class="jr">
+   <li data-r><span class="lab">01</span><b>Noise hall</b><p>컬러별로 진열된 패키지 사이를 걸으며 제품을 둘러보는 밝은 홀.</p></li>
+   <li data-r><span class="lab">02</span><b>Ring portal</b><p>빛나는 링을 통과하는 전환의 순간. 브랜드 심볼이 그대로 문이 된다.</p></li>
+   <li data-r><span class="lab">03</span><b>Focus room</b><p>소리가 줄어든 깊은 블루의 방. LOOP를 직접 착용하고 소음이 줄어드는 변화를 체험한다.</p></li>
+  </ol>
+  <div class="note" data-r><span class="lab">Pop-up · Event</span><p>같은 링 포털을 공연장과 페스티벌 입구에 세우는 팝업으로 확장한다. 포털을 지나면 LOOP를 착용해 보고, 공연의 소리를 나에게 맞는 크기로 듣는다.</p></div>
+ </div>
+</section>
+
+<section class="band dark" id="goods" data-hd="light">
+ <div class="wrap">
+  <div class="sh"><span class="lab">7.6 Goods</span><div><h2 class="h2">늘 곁에 두는 작은 링</h2><p>패키지의 그래픽을 그대로 옮긴 굿즈로, 캠페인이 끝난 뒤에도 일상에서 LOOP를 떠올리게 한다.</p></div></div>
+ </div>
+</section>
+<section class="full" data-hd="ink" aria-label="굿즈 이미지">
+ <img src="assets/goods_flatlay.jpg" width="1920" height="1080" alt="LOOP 토트백, 포스트카드, 스티커 시트, 컬러별 케이스와 링 키링을 위에서 내려다본 굿즈 플랫레이" loading="lazy">
+ <img src="assets/goods_trio.jpg" width="1920" height="1080" alt="레드·블루·올리브 LOOP 케이스를 두 개씩 쌓고 같은 색 링 키링을 곁들인 굿즈 목업" loading="lazy">
+</section>
+<section class="band dark" data-hd="light" style="padding-top:clamp(40px,5vw,72px)">
+ <div class="wrap">
+  <ul class="gd-l">
+   <li data-r><b>Tote bag</b><span>캔버스 토트백</span></li>
+   <li data-r><b>Carry case</b><span>이어플러그 케이스</span></li>
+   <li data-r><b>Ring keyring</b><span>링 키링</span></li>
+   <li data-r><b>Sticker</b><span>스티커 시트</span></li>
+   <li data-r><b>Postcard</b><span>키비주얼 엽서</span></li>
+  </ul>
  </div>
 </section>
 
@@ -1543,13 +2157,13 @@ fdB.forEach((b,i)=>{b.addEventListener('focus',()=>fdSet(i));b.addEventListener(
 
 /* cursor */
 const curEl=$('#cur');let cx=-99,cy=-99,px=-99,py=-99;
-if(FINE)addEventListener('pointermove',e=>{cx=e.clientX;cy=e.clientY;const t=e.target.closest&&e.target.closest('a,button,input,.kw-i,.sw-i,.fd-rows i,.hv');curEl.classList.toggle('big',!!t);},{passive:true});
+if(FINE)addEventListener('pointermove',e=>{cx=e.clientX;cy=e.clientY;const t=e.target.closest&&e.target.closest('a,button,input,summary,.kw-i,.sw-i,.fd-rows i,.hv,.ic,.ap,.mb figure');curEl.classList.toggle('big',!!t);},{passive:true});
 
 /* reveal + visibility */
 const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target);}}),{threshold:.12});
 $$('[data-r]').forEach(el=>ro.observe(el));
 /* visibility by measuring (works even where IntersectionObserver is throttled) */
-const pend=$$('[data-r]'),watch=['hero','concept','slogan','social','feed'].map(id=>$('#'+id));let mvOn=false;
+const pend=$$('[data-r],[data-v]'),watch=['hero','concept','slogan','social','feed'].map(id=>$('#'+id));let mvOn=false;
 function checkVis(){
  for(let i=pend.length-1;i>=0;i--){const r=pend[i].getBoundingClientRect();if(r.top<H*.94&&r.bottom>0){pend[i].classList.add('in');pend.splice(i,1);}}
  for(const el of watch){const r=el.getBoundingClientRect(),v=r.bottom>-60&&r.top<H+60;if(vis[el.id]!==v){const was=vis[el.id];vis[el.id]=v;if(el.id==='hero'&&v&&was===false)heroPlay();}}
@@ -1581,12 +2195,40 @@ function measure(){W=innerWidth;H=innerHeight;docH=Math.max(1,document.documentE
 addEventListener('resize',measure);measure();addEventListener('scroll',()=>{checkVis();hdr();},{passive:true});
 addEventListener('load',measure);
 
+
+/* ---------- v7 ---------- */
+/* chapter openers: ring rotates with scroll, header shows the current chapter */
+const chs=$$('.ch'),topCh=$('#topCh');let curCh='';
+function chapters(){
+ let c=null;
+ for(const el of chs){const r=el.getBoundingClientRect();if(r.bottom>-200&&r.top<H+200){el.style.setProperty('--rot',(r.top/H*-28).toFixed(2)+'deg');}if(r.top<H*.45)c=el;}
+ const k=c?c.dataset.ch:'';
+ if(k!==curCh){curCh=k;if(c){topCh.innerHTML=`<span>${k}</span><b>${c.dataset.name}</b>`;topCh.classList.add('on');}else topCh.classList.remove('on');}
+}
+/* count-up numbers */
+const cnts=$$('[data-count]').map(el=>({el,to:+el.dataset.count,dec:+(el.dataset.dec||0),t0:0}));
+cnts.forEach(c=>{c.el.textContent=(0).toFixed(c.dec);});
+function counts(t){for(const c of cnts){if(c.done)continue;const host=c.el.closest('[data-r]');if(!host||!host.classList.contains('in'))continue;if(!c.t0)c.t0=t;const p=RM?1:clamp((t-c.t0)/1600,0,1),e=1-Math.pow(1-p,3);c.el.textContent=(c.to*e).toFixed(c.dec);if(p>=1)c.done=true;}}
+/* message words come into focus */
+const mt=$('#msgText');
+if(mt){const parts=mt.textContent.trim().split(/\s+/);mt.textContent='';parts.forEach((w,i)=>{const s=document.createElement('span');s.className='w';s.textContent=w;mt.appendChild(s);if(i<parts.length-1)mt.appendChild(document.createTextNode(' '));});}
+const mws=mt?$$('.w',mt):[];
+function msgFocus(){if(!mt)return;const b=mt.getBoundingClientRect();if(b.top>H||b.bottom<0)return;const p=clamp((H*.85-b.top)/(b.height+H*.3),0,1);mws.forEach((w,i)=>w.classList.toggle('on',i<p*mws.length*1.15));}
+/* ring lens follows the pointer */
+const lens=$('#lens');
+if(lens){lens.addEventListener('pointermove',e=>{const r=lens.getBoundingClientRect();lens.style.setProperty('--x',((e.clientX-r.left)/r.width*100).toFixed(1)+'%');lens.style.setProperty('--y',((e.clientY-r.top)/r.height*100).toFixed(1)+'%');});
+ lens.addEventListener('pointerleave',()=>{lens.style.setProperty('--x','50%');lens.style.setProperty('--y','42%');});}
+/* key visual pins */
+const pins=$$('.pin');
+pins.forEach(p=>p.addEventListener('click',()=>{const on=p.getAttribute('aria-expanded')!=='true';pins.forEach(q=>q.setAttribute('aria-expanded','false'));p.setAttribute('aria-expanded',String(on));}));
+document.addEventListener('click',e=>{if(!e.target.closest('.pin'))pins.forEach(q=>q.setAttribute('aria-expanded','false'));});
+
 /* main loop */
 let last=performance.now(),tick=0;
 function frame(t){
  if(tick++%8===0)checkVis();
  const dt=Math.min(64,t-last);last=t;
- slogan();focusText();hdr();
+ slogan();focusText();hdr();chapters();counts(t);msgFocus();
  if(vis.social&&!paused&&!RM){sp+=dt/DUR;if(sp>=1)stShow(si+1);else sbars[si].style.transform=`scaleX(${sp.toFixed(3)})`;}
  if(FINE){px=lerp(px,cx,.28);py=lerp(py,cy,.28);curEl.style.transform=`translate(${px.toFixed(1)}px,${py.toFixed(1)}px)`;}
  requestAnimationFrame(frame);
