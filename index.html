@@ -2295,7 +2295,8 @@ addEventListener('load',measure);
 
 /* flagship + goods slider: current image large in the middle, neighbours small at the sides */
 const sld=$('#sld'),sSt=$('.sld-st',sld),sIt=$$('.sld-i',sld);let sCur=0;const SN=sIt.length;
-function sSet(i){sCur=(i%SN+SN)%SN;sIt.forEach((el,j)=>{let o=j-sCur;if(o>SN/2)o-=SN;if(o<-SN/2)o+=SN;o=clamp(o,-2,2);el.dataset.o=o;el.style.setProperty('--o',o);el.setAttribute('aria-hidden',String(o!==0));});}
+let sHov=false,sLast=0;
+function sSet(i){sLast=performance.now();sCur=(i%SN+SN)%SN;sIt.forEach((el,j)=>{let o=j-sCur;if(o>SN/2)o-=SN;if(o<-SN/2)o+=SN;o=clamp(o,-2,2);el.dataset.o=o;el.style.setProperty('--o',o);el.setAttribute('aria-hidden',String(o!==0));});}
 let wLock=0,wAcc=0;
 sSt.addEventListener('wheel',e=>{const hz=Math.abs(e.deltaX)>Math.abs(e.deltaY),d=hz?e.deltaX:e.deltaY;if(!d)return;const dir=d>0?1:-1;
  if(!hz&&((dir>0&&sCur===SN-1)||(dir<0&&sCur===0)))return;
@@ -2305,6 +2306,11 @@ sld.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();sS
 addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,textarea,#sld'))return;const r=sld.getBoundingClientRect();if(r.top<H*.6&&r.bottom>H*.4){if(e.key==='ArrowLeft')sSet(sCur-1);if(e.key==='ArrowRight')sSet(sCur+1);}});
 let sx=null;sld.addEventListener('pointerdown',e=>{sx=e.clientX;});sld.addEventListener('pointerup',e=>{if(sx===null)return;const d=e.clientX-sx;sx=null;if(Math.abs(d)>50)sSet(sCur+(d<0?1:-1));});
 sSet(0);
+/* autoplay: next image every 3s unless the pointer is on the images or they were just touched */
+sSt.addEventListener('pointerenter',()=>{sHov=true;sLast=performance.now();});
+sSt.addEventListener('pointerleave',()=>{sHov=false;sLast=performance.now();});
+['pointerdown','wheel','focusin'].forEach(ev=>sld.addEventListener(ev,()=>{sLast=performance.now();},{passive:true}));
+setInterval(()=>{if(RM||sHov||document.hidden)return;const r=sld.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;if(performance.now()-sLast>=3000)sSet(sCur+1);},200);
 
 /* ---------- v7 ---------- */
 /* chapter openers: ring rotates with scroll, header shows the current chapter */

@@ -1506,6 +1506,9 @@ function frame(t){
 }
 requestAnimationFrame(frame);
 }
+
+/* logo: back to the top and start the site over, like a refresh */
+document.querySelectorAll('.top-logo').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();try{history.scrollRestoration='manual';}catch(_){}document.documentElement.style.scrollBehavior='auto';scrollTo(0,0);location.reload();}));
 </script>
 </body>
 </html>
