@@ -1765,6 +1765,12 @@ html:not(.js) .fin-mv{left:0;transform:none;margin-left:auto}
 .stat-n b{letter-spacing:-.04em}
 .stat-n b+small{margin-left:.22em}
 .stat-n small:first-child{margin:0 .1em 0 0}
+
+/* ---------- v17: phone straddles the red band and the flagship store band ---------- */
+.mob{z-index:2;padding:clamp(64px,7vw,120px) var(--pad) 0}
+.mob-g{grid-template-columns:minmax(0,1fr);justify-items:center}
+.mob-stage{margin-bottom:calc(var(--mobO,440px) * -1);position:relative;z-index:2}
+#store{z-index:1;padding-top:calc(var(--mobO,440px) + clamp(64px,7vw,120px))}
 </style>
 </head>
 <body>
@@ -2124,14 +2130,8 @@ html:not(.js) .fin-mv{left:0;transform:none;margin-left:auto}
  </div>
 </section>
 
-<section class="band mob" id="mobile" data-hd="light">
+<section class="band mob" id="mobile" data-hd="light" aria-label="캠페인 웹사이트 모바일 화면">
  <div class="wrap mob-g">
-  <div class="mob-txt" data-r>
-   <span class="lab">Mobile</span>
-   <h2 class="h2">손안에서도,<br>나만의 순간에</h2>
-   <p>캠페인 웹사이트를 세로 화면에 맞춰 재구성한 모바일 화면.</p>
-   <span class="sub">화면 안을 스크롤해 보세요</span>
-  </div>
   <div class="mob-stage" id="mobStage">
    <div class="mob-phone" id="mobPhone">
     <iframe id="mobFrame" title="LOOP 캠페인 웹사이트 모바일 화면"></iframe>
@@ -2261,7 +2261,7 @@ function checkVis(){
 
 /* mobile phone with the live page inside */
 const mobStage=$('#mobStage'),mobFrame=$('#mobFrame'),web=$('#web'),imac=$('#imac'),webFrame=$('#webFrame');
-function mobFit(){if(!mobStage)return;const s=Math.min(1,(innerHeight-120)/956.6,(mobStage.parentElement.clientWidth)/440.76);mobStage.style.setProperty('--s',Math.max(.5,s).toFixed(3));}
+function mobFit(){if(!mobStage)return;const s=Math.min(1,(innerHeight-120)/956.6,(mobStage.parentElement.clientWidth)/440.76);const k=Math.max(.5,s);mobStage.style.setProperty('--s',k.toFixed(3));document.documentElement.style.setProperty('--mobO',Math.round(956.6*k*.46)+'px');}
 function webFit(){
  const avail=web.clientWidth-2*Math.max(innerWidth*.05,20);
  const w=Math.max(280,Math.min(1200,avail,(innerHeight-90)/.82));
